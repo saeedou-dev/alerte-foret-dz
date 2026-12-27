@@ -56,10 +56,9 @@
     }
     .header h1 { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
     .header p { font-size: 11px; opacity: 0.85; margin-top: 2px; }
-    .hdr-actions { display: flex; gap: 6px; align-items: center; }
     .pill-btn {
       background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-      color: #fff; padding: 6px 11px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer;
+      color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
     .page { display: none; padding: 12px; animation: fadeIn 0.18s ease; }
@@ -82,8 +81,8 @@
       padding: 10px 13px; border-radius: 14px; margin-bottom: 11px; font-size: 12.5px; font-weight: 700;
     }
     .edit-pill {
-      background: var(--primary); color: #fff; border: none; padding: 5px 10px;
-      border-radius: 10px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      background: var(--primary); color: #fff; border: none; padding: 6px 11px;
+      border-radius: 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
 
     .card-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
@@ -197,17 +196,17 @@
       <h1 id="hdr-title">🌲 Alerte Forêt DZ</h1>
       <p id="hdr-sub">Surveillance Satellite & Citoyenne</p>
     </div>
-    <div class="hdr-actions">
-      <button class="pill-btn" onclick="haptic('light'); loadDashboard()" title="Actualiser">🔄</button>
-      <button class="pill-btn" onclick="haptic('medium'); toggleLang()" id="lang-btn">🇩🇿 العربية</button>
-    </div>
+    <button class="pill-btn" onclick="haptic('medium'); toggleLang()" id="lang-btn">🇩🇿 العربية</button>
   </div>
 
   <!-- TAB 1: LIVE MAP & ZONE SETUP -->
   <div id="tab-map" class="page active">
     <!-- COMPACT ACTIVE BAR (SHOWN ONCE SUBSCRIBED) -->
     <div id="active-bar" class="active-bar" style="display: none;">
-      <span id="active-bar-txt">✅ Zone active</span>
+      <div>
+        <div id="active-bar-txt">✅ Zone active</div>
+        <div id="sync-lbl" style="font-size: 11px; opacity: 0.78; margin-top: 2px;">🟢 Synchronisé en direct</div>
+      </div>
       <button class="edit-pill" onclick="toggleWelcomeCard(true)" id="btn-edit-zone">Modifier</button>
     </div>
 
@@ -425,6 +424,7 @@
         welDesc: "Activez votre position GPS et votre rayon de surveillance pour recevoir les alertes satellites et citoyens en temps réel.",
         lblSlider: "Rayon :", btnAct: "Activer / Enregistrer ma zone", editZone: "Modifier",
         activeBar: (lat, lon, r) => `✅ Surveillance active (${lat.toFixed(3)}, ${lon.toFixed(3)} • ${r} km)`,
+        syncLive: "🟢 Synchronisé en direct",
         lyrStreet: "🗺️ Plan", lyrSat: "🛰️ Satellite", lyrDark: "🌑 Sombre",
         sat: "Points NASA (24h)", rep: "Alertes Citoyens", rad: "Votre Rayon",
         wTitle: "🌡️ Indice Météo Feux (En direct)", temp: "Température", hum: "Humidité", wind: "Vent & Sens",
@@ -456,6 +456,7 @@
         welDesc: "فعّل موقعك الجغرافي ونطاق المراقبة لتلقي تنبيهات الأقمار الصناعية والمواطنين تلقائياً.",
         lblSlider: "النطاق :", btnAct: "تفعيل / حفظ منطقتي", editZone: "تعديل",
         activeBar: (lat, lon, r) => `✅ المراقبة مفعّلة (${lat.toFixed(3)}, ${lon.toFixed(3)} • ${r} كم)`,
+        syncLive: "🟢 محدّث تلقائياً الآن",
         lyrStreet: "🗺️ خريطة", lyrSat: "🛰️ قمر صناعي", lyrDark: "🌑 ليلي",
         sat: "نقاط ناسا (24 سا)", rep: "بلاغات مؤكدة", rad: "نطاق التنبيه",
         wTitle: "🌡️ مؤشر خطر الحرائق (مباشر)", temp: "الحرارة", hum: "الرطوبة", wind: "الرياح والاتجاه",
@@ -541,6 +542,7 @@
       document.getElementById("btn-act-txt").textContent = t.btnAct;
       document.getElementById("btn-edit-zone").textContent = t.editZone;
       document.getElementById("active-bar-txt").textContent = t.activeBar(userLat, userLon, userRadius);
+      document.getElementById("sync-lbl").textContent = t.syncLive;
       document.getElementById("lyr-street").textContent = t.lyrStreet;
       document.getElementById("lyr-sat").textContent = t.lyrSat;
       document.getElementById("lyr-dark").textContent = t.lyrDark;
@@ -590,7 +592,10 @@
       document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
       document.getElementById("tab-" + name).classList.add("active");
       el.classList.add("active");
-      if (name === "map") setTimeout(() => map.invalidateSize(), 200);
+      if (name === "map") {
+        setTimeout(() => map.invalidateSize(), 200);
+        loadDashboard();
+      }
       if (name === "report" && reportMap) setTimeout(() => reportMap.invalidateSize(), 200);
     }
 
@@ -677,7 +682,6 @@
         document.getElementById("w-hum").textContent = hum + "%";
         document.getElementById("w-wind").textContent = `${wind} km/h → ${dirLabel}`;
 
-        // Update 30-30-30 Visual Bars
         document.getElementById("m-temp-val").textContent = temp + "°C";
         const tPct = Math.max(5, Math.min(100, (temp / 45) * 100));
         const tBar = document.getElementById("m-temp-bar");
@@ -842,6 +846,7 @@
       );
     }
 
+    setInterval(loadDashboard, 60000);
     loadDashboard();
   </script>
 </body>
