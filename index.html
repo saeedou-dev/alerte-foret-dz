@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Alerte Forêt DZ — حارس الغابة</title>
+  <script src="https://telegram.org"></script>
+  <link rel="stylesheet" href="https://unpkg.com" />
+  <script src="https://unpkg.com"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #f4f6f8);
+      --card: var(--tg-theme-secondary-bg-color, #ffffff);
+      --text: var(--tg-theme-text-color, #1a202c);
+      --hint: var(--tg-theme-hint-color, #64748b);
+      --primary: #15803d;
+      --danger: #dc2626;
+      --warn: #ea580c;
+      --border: rgba(0, 0, 0, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    .header {
+      background: linear-gradient(135deg, #14532d, #166534);
+      color: #fff; padding: 16px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header h1 { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .header p { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+    .lang-btn {
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .page { display: none; padding: 14px; animation: fadeIn 0.2s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px;
+      border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .card-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    #map { height: 310px; width: 100%; border-radius: 14px; z-index: 1; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .stat-box { background: var(--bg); padding: 10px 8px; border-radius: 12px; text-align: center; }
+    .stat-val { font-size: 16px; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 11px; color: var(--hint); margin-top: 2px; }
+    .risk-badge {
+      display: inline-block; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 13px; margin-bottom: 10px;
+    }
+    .risk-low { background: #dcfce7; color: #166534; }
+    .risk-med { background: #ffedd5; color: #9a3412; }
+    .risk-high { background: #fee2e2; color: #991b1b; }
+    .btn-primary {
+      width: 100%; padding: 16px; border: none; border-radius: 14px; font-size: 16px; font-weight: 700;
+      color: #fff; background: linear-gradient(135deg, #dc2626, #b91c1c); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 14px rgba(220,38,38,0.3);
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-call {
+      display: flex; justify-content: space-between; align-items: center; text-decoration: none;
+      background: var(--bg); color: var(--text); padding: 13px 14px; border-radius: 12px;
+      margin-top: 8px; font-weight: 600; font-size: 14px; border: 1px solid var(--border);
+    }
+    .call-pill { background: #15803d; color: #fff; padding: 4px 10px; border-radius: 12px; font-size: 12px; }
+    .rules-list { padding-inline-start: 18px; font-size: 13px; line-height: 1.65; color: var(--text); }
+    .status-box { margin-top: 12px; padding: 12px; border-radius: 12px; font-size: 13px; display: none; }
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); z-index: 1000;
+    }
+    .nav-item {
+      background: none; border: none; color: var(--hint); font-size: 11px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 4px 14px;
+    }
+    .nav-item span.ico { font-size: 20px; }
+    .nav-item.active { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div>
+      <h1 id="hdr-title">🌲 Alerte Forêt DZ</h1>
+      <p id="hdr-sub">Surveillance Satellite & Citoyenne</p>
+    </div>
+    <button class="lang-btn" onclick="toggleLang()" id="lang-btn">🇩🇿 العربية</button>
+  </div>
+
+  <!-- TAB 1: MAP & LIVE HOTSPOTS -->
+  <div id="tab-map" class="page active">
+    <div class="card" style="padding: 10px;">
+      <div id="map"></div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="stat-sat">0</div>
+          <div class="stat-lbl" id="lbl-sat">Points NASA (24h)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-rep">0</div>
+          <div class="stat-lbl" id="lbl-rep">Alertes Citoyens</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-rad">10 km</div>
+          <div class="stat-lbl" id="lbl-rad">Votre Rayon</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" id="weather-title">🌡️ Indice Météo Feux (En direct)</div>
+      <div id="risk-badge" class="risk-badge risk-low">🟢 RISQUE FAIBLE</div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="w-temp">--°C</div>
+          <div class="stat-lbl" id="lbl-temp">Température</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="w-hum">--%</div>
+          <div class="stat-lbl" id="lbl-hum">Humidité</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="w-wind">-- km/h</div>
+          <div class="stat-lbl" id="lbl-wind">Vent</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: ONE-TAP REPORT -->
+  <div id="tab-report" class="page">
+    <div class="card">
+      <div class="card-title" id="rep-title">🔥 Signaler une fumée ou un départ de feu</div>
+      <p id="rep-desc" style="font-size: 13px; color: var(--hint); line-height: 1.55; margin-bottom: 16px;">
+        Votre position GPS est croisée automatiquement avec les satellites NASA FIRMS et les témoins voisins pour éviter les fausses alertes.
+      </p>
+      <button class="btn-primary" onclick="sendGpsReport()" id="btn-report">
+        <span>📍</span> <span id="btn-report-txt">Envoyer ma position GPS maintenant</span>
+      </button>
+      <div id="report-status" class="status-box"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" id="emerg-title">📞 Numéros d'urgence (Appel direct)</div>
+      <a href="tel:14" class="btn-call">
+        <span id="call-pc">🚒 Protection Civile</span>
+        <span class="call-pill">14</span>
+      </a>
+      <a href="tel:1070" class="btn-call">
+        <span id="call-df">🌲 Conservation des Forêts</span>
+        <span class="call-pill">1070</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- TAB 3: PREVENTION -->
+  <div id="tab-prev" class="page">
+    <div class="card">
+      <div class="card-title" id="prev-title">🛡️ Règles essentielles de prévention</div>
+      <ul class="rules-list" id="prev-list">
+        <li>Interdiction stricte d’allumer un feu ou un barbecue en forêt.</li>
+        <li>Ne jetez jamais de mégots ou de verre dans les herbes sèches.</li>
+        <li>En cas de fumée, signalez immédiatement et éloignez-vous dos au vent.</li>
+        <li>Dégagez les broussailles autour des habitations rurales.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <div class="nav">
+    <button class="nav-item active" onclick="switchTab('map', this)">
+      <span class="ico">🗺️</span>
+      <span id="nav-map">Carte</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('report', this)">
+      <span class="ico">🔥</span>
+      <span id="nav-rep">Signaler</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('prev', this)">
+      <span class="ico">🛡️</span>
+      <span id="nav-prev">Prévention</span>
+    </button>
+  </div>
+
+  <script>
+    const API_GET_URL = "https://n8n.safahatt." + "com/webhook/alerte-foret-data";
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    const tgUser = tg?.initDataUnsafe?.user || {};
+    const chatId = tgUser.id || "1818032006";
+    let lang = (tgUser.language_code === "ar") ? "ar" : "fr";
+    let userLat = 36.75, userLon = 3.05, userRadius = 10;
+
+    const i18n = {
+      fr: {
+        dir: "ltr", langBtn: "🇩🇿 العربية", title: "🌲 Alerte Forêt DZ", sub: "Surveillance Satellite & Citoyenne",
+        sat: "Points NASA (24h)", rep: "Alertes Citoyens", rad: "Votre Rayon",
+        wTitle: "🌡️ Indice Météo Feux (En direct)", temp: "Température", hum: "Humidité", wind: "Vent",
+        repTitle: "🔥 Signaler une fumée ou un départ de feu",
+        repDesc: "Votre position GPS est croisée automatiquement avec les satellites NASA FIRMS et les témoins voisins pour éviter les fausses alertes.",
+        btnRep: "Envoyer ma position GPS maintenant",
+        emergTitle: "📞 Numéros d'urgence (Appel direct)", callPc: "🚒 Protection Civile", callDf: "🌲 Conservation des Forêts",
+        prevTitle: "🛡️ Règles essentielles de prévention",
+        rules: [
+          "Interdiction stricte d’allumer un feu ou un barbecue en forêt.",
+          "Ne jetez jamais de mégots ou de verre dans les herbes sèches.",
+          "En cas de fumée, signalez immédiatement et éloignez-vous dos au vent.",
+          "Dégagez les broussailles autour des habitations rurales."
+        ],
+        navMap: "Carte", navRep: "Signaler", navPrev: "Prévention",
+        low: "🟢 RISQUE FAIBLE", med: "🟠 RISQUE ÉLEVÉ", high: "🔴 RISQUE EXTRÊME"
+      },
+      ar: {
+        dir: "rtl", langBtn: "🇫🇷 Français", title: "🌲 حارس الغابة DZ", sub: "مراقبة بالأقمار الصناعية وتبليغ المواطنين",
+        sat: "نقاط ناسا (24 سا)", rep: "بلاغات مؤكدة", rad: "نطاق التنبيه",
+        wTitle: "🌡️ مؤشر خطر الحرائق (مباشر)", temp: "الحرارة", hum: "الرطوبة", wind: "الرياح",
+        repTitle: "🔥 الإبلاغ عن دخان أو بداية حريق",
+        repDesc: "تتم مطابقة موقعك الجغرافي تلقائياً مع أقمار ناسا الصناعية وشهود الجوار لمنع البلاغات الكاذبة.",
+        btnRep: "إرسال موقعي الجغرافي الآن",
+        emergTitle: "📞 أرقام الطوارئ (اتصال مباشر)", callPc: "🚒 الحماية المدنية", callDf: "🌲 محافظة الغابات",
+        prevTitle: "🛡️ قواعد الوقاية الأساسية",
+        rules: [
+          "ممنوع منعاً باتاً إشعال النار أو الشواء داخل الغابات.",
+          "لا ترمِ أعقاب السجائر أو الزجاج في الأعشاب الجافة.",
+          "عند رؤية دخان، أبلغ فوراً وابتعد عكس اتجاه الريح.",
+          "قم بتنظيف الأعشاب اليابسة المحيطة بالمنازل الريفية."
+        ],
+        navMap: "الخريطة", navRep: "إبلاغ", navPrev: "الوقاية",
+        low: "🟢 خطر منخفض", med: "🟠 خطر مرتفع", high: "🔴 خطر مرتفع جداً"
+      }
+    };
+
+    const map = L.map("map").setView([userLat, userLon], 7);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(map);
+    let markersLayer = L.layerGroup().addTo(map);
+
+    function applyLang() {
+      const t = i18n[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.getElementById("lang-btn").textContent = t.langBtn;
+      document.getElementById("hdr-title").textContent = t.title;
+      document.getElementById("hdr-sub").textContent = t.sub;
+      document.getElementById("lbl-sat").textContent = t.sat;
+      document.getElementById("lbl-rep").textContent = t.rep;
+      document.getElementById("lbl-rad").textContent = t.rad;
+      document.getElementById("weather-title").textContent = t.wTitle;
+      document.getElementById("lbl-temp").textContent = t.temp;
+      document.getElementById("lbl-hum").textContent = t.hum;
+      document.getElementById("lbl-wind").textContent = t.wind;
+      document.getElementById("rep-title").textContent = t.repTitle;
+      document.getElementById("rep-desc").textContent = t.repDesc;
+      document.getElementById("btn-report-txt").textContent = t.btnRep;
+      document.getElementById("emerg-title").textContent = t.emergTitle;
+      document.getElementById("call-pc").textContent = t.callPc;
+      document.getElementById("call-df").textContent = t.callDf;
+      document.getElementById("prev-title").textContent = t.prevTitle;
+      document.getElementById("prev-list").innerHTML = t.rules.map(r => `<li>${r}</li>`).join("");
+      document.getElementById("nav-map").textContent = t.navMap;
+      document.getElementById("nav-rep").textContent = t.navRep;
+      document.getElementById("nav-prev").textContent = t.navPrev;
+    }
+
+    function toggleLang() {
+      lang = (lang === "fr") ? "ar" : "fr";
+      applyLang();
+      loadWeather();
+    }
+
+    function switchTab(name, el) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      el.classList.add("active");
+      if (name === "map") setTimeout(() => map.invalidateSize(), 150);
+    }
+
+    async function loadWeather() {
+      try {
+        const weatherUrl = "https://api.open-meteo." + "com/v1/forecast?latitude=" + userLat + "&longitude=" + userLon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m";
+        const res = await fetch(weatherUrl);
+        const data = await res.json();
+        const c = data.current || {};
+        const temp = c.temperature_2m ?? 22, hum = c.relative_humidity_2m ?? 50, wind = c.wind_speed_10m ?? 10;
+        document.getElementById("w-temp").textContent = temp + "°C";
+        document.getElementById("w-hum").textContent = hum + "%";
+        document.getElementById("w-wind").textContent = wind + " km/h";
+
+        const badge = document.getElementById("risk-badge");
+        const t = i18n[lang];
+        badge.className = "risk-badge ";
+        if ((temp >= 35 && hum <= 25) || (temp >= 30 && hum <= 30 && wind >= 30)) {
+          badge.className += "risk-high"; badge.textContent = t.high;
+        } else if (temp >= 22 && (temp >= 28 || hum <= 35 || wind >= 25)) {
+          badge.className += "risk-med"; badge.textContent = t.med;
+        } else {
+          badge.className += "risk-low"; badge.textContent = t.low;
+        }
+      } catch (e) {}
+    }
+
+    async function loadDashboard() {
+      try {
+        const res = await fetch(`${API_GET_URL}?chat_id=${chatId}`);
+        const data = await res.json();
+        if (data.user) {
+          userLat = parseFloat(data.user.lat) || userLat;
+          userLon = parseFloat(data.user.lon) || userLon;
+          userRadius = parseFloat(data.user.radius_km) || 10;
+          if (data.user.lang) lang = data.user.lang;
+        }
+        applyLang();
+        document.getElementById("stat-rad").textContent = userRadius + " km";
+        document.getElementById("stat-sat").textContent = (data.hotspots || []).length;
+        document.getElementById("stat-rep").textContent = (data.reports || []).length;
+
+        markersLayer.clearLayers();
+        map.setView([userLat, userLon], 9);
+        L.circle([userLat, userLon], { radius: userRadius * 1000, color: "#15803d", fillOpacity: 0.08 }).addTo(markersLayer);
+        L.marker([userLat, userLon]).addTo(markersLayer).bindPopup("📍 Votre zone");
+
+        (data.hotspots || []).forEach(h => {
+          L.circleMarker([h.lat, h.lon], { radius: 7, color: "#dc2626", fillColor: "#ef4444", fillOpacity: 0.85 })
+            .addTo(markersLayer).bindPopup(`🛰️ NASA FIRMS<br>FRP: ${h.frp} MW<br>${h.date}`);
+        });
+        (data.reports || []).forEach(r => {
+          L.circleMarker([r.lat, r.lon], { radius: 7, color: "#ea580c", fillColor: "#f97316", fillOpacity: 0.85 })
+            .addTo(markersLayer).bindPopup(`👥 Signalement vérifié`);
+        });
+      } catch (e) {
+        applyLang();
+      }
+      loadWeather();
+    }
+
+    function sendGpsReport() {
+      const box = document.getElementById("report-status");
+      box.style.display = "block";
+      box.style.background = "#fef3c7";
+      box.style.color = "#92400e";
+      box.textContent = (lang === "ar") ? "⏳ جاري تحديد موقعك عبر GPS..." : "⏳ Acquisition de votre position GPS...";
+
+      if (!navigator.geolocation) {
+        box.textContent = (lang === "ar") ? "❌ المتصفح لا يدعم GPS. استخدم زر البوت في المحادثة." : "❌ GPS non supporté. Utilisez le bouton dans le chat.";
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(5);
+          const lon = pos.coords.longitude.toFixed(5);
+          box.style.background = "#dcfce7";
+          box.style.color = "#166534";
+          box.innerHTML = (lang === "ar")
+            ? `✅ تم التقاط إحداثياتك (${lat}, ${lon}). أرسل الموقع في المحادثة أو اتصل بـ <b>14</b> للطوارئ.`
+            : `✅ Position GPS capturée (${lat}, ${lon}). Partagez-la dans le chat ou appelez le <b>14</b> en cas d'urgence.`;
+          if (tg) tg.sendData(JSON.stringify({ action: "report_fire", lat, lon }));
+        },
+        () => {
+          box.style.background = "#fee2e2";
+          box.style.color = "#991b1b";
+          box.textContent = (lang === "ar") ? "❌ يرجى تفعيل خدمة الموقع (GPS) والمحاولة مجدداً." : "❌ Veuillez activer la localisation GPS et réessayer.";
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    loadDashboard();
+  </script>
+</body>
+</html>
