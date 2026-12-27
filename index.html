@@ -708,7 +708,12 @@
         const c = data.current || {};
         const temp = c.temperature_2m ?? 22, hum = c.relative_humidity_2m ?? 50, wind = c.wind_speed_10m ?? 10;
         const spreadDeg = ((c.wind_direction_10m ?? 0) + 180) % 360;
-        const dirs = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+        const dirs = (lang === "ar")
+  ? ["شمال", "شمال شرق", "شرق", "جنوب شرق", "جنوب", "جنوب غرب", "غرب", "شمال غرب"]
+  : ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+const unitWind = (lang === "ar") ? " كم/سا ← " : " km/h → ";
+document.getElementById("w-wind").textContent = wind + unitWind + dirLabel;
+
         const dirLabel = dirs[Math.round(spreadDeg / 45) % 8];
 
         document.getElementById("w-temp").textContent = temp + "°C";
