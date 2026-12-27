@@ -649,6 +649,16 @@
           .addTo(markersLayer).bindPopup(`👥 Signalement vérifié`);
       });
     }
+    
+function focusIncident(lat, lon) {
+  haptic("medium");
+  const mapNavBtn = document.querySelector(".nav-item");
+  switchTab("map", mapNavBtn);
+  setTimeout(() => {
+    map.setView([lat, lon], 14);
+    map.invalidateSize();
+  }, 220);
+}
 
     function renderAlertsFeed() {
       const container = document.getElementById("alerts-feed-list");
