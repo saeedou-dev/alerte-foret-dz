@@ -7,7 +7,7 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <style>
+   <style>
     :root {
       --bg: var(--tg-theme-bg-color, #0f172a);
       --card: var(--tg-theme-secondary-bg-color, #1e293b);
@@ -100,8 +100,9 @@
     .layer-btn.active { background: #16a34a; color: #fff; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    .stat-box { background: var(--bg); padding: 10px 6px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
-    .stat-val { font-size: 14.5px; font-weight: 800; color: var(--primary); }
+    .stat-box { background: var(--bg); padding: 10px 6px; border-radius: 12px; text-align: center; border: 1px solid var(--border); cursor: pointer; }
+    .stat-box:active { transform: scale(0.97); }
+    .stat-val { font-size: 15px; font-weight: 800; color: var(--primary); }
     .stat-lbl { font-size: 11px; color: var(--hint); margin-top: 2px; }
 
     .risk-badge {
@@ -240,22 +241,21 @@
         </div>
         <div id="map"></div>
       </div>
-          <div class="stats-grid">
-        <div class="stat-box" style="cursor: pointer;" onclick="switchTab('alerts', document.querySelectorAll('.nav-item')[2])">
+      <div class="stats-grid">
+        <div class="stat-box" onclick="switchTab('alerts')">
           <div class="stat-val" dir="ltr" id="stat-sat">0</div>
           <div class="stat-lbl" id="lbl-sat">Alertes actives</div>
         </div>
-        <div class="stat-box" style="cursor: pointer;" onclick="switchTab('report', document.querySelectorAll('.nav-item')[1])">
+        <div class="stat-box" onclick="switchTab('report')">
           <div class="stat-val" style="color: #ef4444;">🔥</div>
           <div class="stat-lbl" id="lbl-rep">Signaler un feu</div>
         </div>
-        <div class="stat-box" style="cursor: pointer;" onclick="toggleWelcomeCard(true)">
+        <div class="stat-box" onclick="toggleWelcomeCard(true)">
           <div class="stat-val" dir="ltr" id="stat-rad">10 km</div>
           <div class="stat-lbl" id="lbl-rad">Votre zone</div>
         </div>
       </div>
-
-
+    </div>
 
     <div class="card">
       <div class="card-title">
@@ -263,15 +263,15 @@
       </div>
       <div id="risk-badge" class="risk-badge risk-low">🟢 RISQUE FAIBLE</div>
       <div class="stats-grid">
-        <div class="stat-box">
+        <div class="stat-box" style="cursor: default;">
           <div class="stat-val" dir="ltr" id="w-temp">--°C</div>
           <div class="stat-lbl" id="lbl-temp">Température</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box" style="cursor: default;">
           <div class="stat-val" dir="ltr" id="w-hum">--%</div>
           <div class="stat-lbl" id="lbl-hum">Humidité</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box" style="cursor: default;">
           <div class="stat-val" dir="ltr" id="w-wind">-- km/h</div>
           <div class="stat-lbl" id="lbl-wind">Vent &amp; Sens</div>
         </div>
@@ -359,20 +359,20 @@
 
   <!-- 4-TAB BOTTOM NAVIGATION -->
   <div class="nav">
-    <button class="nav-item active" onclick="switchTab('map', this)">
+    <button class="nav-item active" id="nav-btn-map" onclick="switchTab('map', this)">
       <span class="ico">🗺️</span>
       <span id="nav-map">Carte</span>
     </button>
-    <button class="nav-item" onclick="switchTab('report', this)">
+    <button class="nav-item" id="nav-btn-report" onclick="switchTab('report', this)">
       <span class="ico">🔥</span>
       <span id="nav-rep">Signaler</span>
     </button>
-    <button class="nav-item" onclick="switchTab('alerts', this)">
+    <button class="nav-item" id="nav-btn-alerts" onclick="switchTab('alerts', this)">
       <span class="ico">🚨</span>
       <span class="nav-badge" dir="ltr" id="alert-badge">0</span>
       <span id="nav-alerts">Alertes</span>
     </button>
-    <button class="nav-item" onclick="switchTab('prev', this)">
+    <button class="nav-item" id="nav-btn-prev" onclick="switchTab('prev', this)">
       <span class="ico">🛡️</span>
       <span id="nav-prev">Prévention</span>
     </button>
@@ -569,8 +569,7 @@
       const badge = document.getElementById("alert-badge");
       if (badge) badge.style.display = "none";
 
-      const mapNavBtn = document.querySelector(".nav-item");
-      switchTab("map", mapNavBtn, true);
+      switchTab("map", document.getElementById("nav-btn-map"), true);
       setTimeout(function() {
         map.setView([lat, lon], 14);
         map.invalidateSize();
@@ -634,10 +633,12 @@
 
     function switchTab(name, el, skipAutoZoom) {
       haptic("light");
+      const targetBtn = (el && el.classList) ? el : document.getElementById("nav-btn-" + name);
       document.querySelectorAll(".page").forEach(function(p) { p.classList.remove("active"); });
       document.querySelectorAll(".nav-item").forEach(function(n) { n.classList.remove("active"); });
-      document.getElementById("tab-" + name).classList.add("active");
-      el.classList.add("active");
+      const targetPage = document.getElementById("tab-" + name);
+      if (targetPage) targetPage.classList.add("active");
+      if (targetBtn) targetBtn.classList.add("active");
       if (name === "map") {
         setTimeout(function() { map.invalidateSize(); }, 200);
         if (!skipAutoZoom) loadDashboard();
@@ -760,7 +761,7 @@
           toggleWelcomeCard(false);
         }
         document.getElementById("stat-rad").textContent = userRadius + " km";
-       document.getElementById("stat-sat").textContent = latestHotspots.length + latestReports.length;
+        document.getElementById("stat-sat").textContent = latestHotspots.length + latestReports.length;
       } catch (e) {}
 
       applyLang();
