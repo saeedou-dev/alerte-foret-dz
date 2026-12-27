@@ -240,21 +240,21 @@
         </div>
         <div id="map"></div>
       </div>
-      <div class="stats-grid">
-        <div class="stat-box" style="cursor: pointer;" onclick="switchTab('alerts', document.querySelectorAll('.nav-item')[2])">
-          <div class="stat-val" dir="ltr" id="stat-sat">0</div>
-          <div class="stat-lbl" id="lbl-sat">Feux (24h)</div>
-        </div>
-        <div class="stat-box" style="cursor: pointer;" onclick="switchTab('alerts', document.querySelectorAll('.nav-item')[2])">
-          <div class="stat-val" dir="ltr" id="stat-rep">0</div>
-          <div class="stat-lbl" id="lbl-rep">Signalements</div>
-        </div>
-        <div class="stat-box" style="cursor: pointer;" onclick="toggleWelcomeCard(true)">
-          <div class="stat-val" dir="ltr" id="stat-rad">10 km</div>
-          <div class="stat-lbl" id="lbl-rad">Votre zone</div>
-        </div>
-      </div>
-    </div>
+     <div class="stats-grid">
+  <div class="stat-box" style="cursor: pointer;" onclick="switchTab('alerts', document.querySelectorAll('.nav-item')[2])">
+    <div class="stat-val" dir="ltr" id="stat-sat">0</div>
+    <div class="stat-lbl" id="lbl-sat">Alertes actives</div>
+  </div>
+  <div class="stat-box" style="cursor: pointer;" onclick="switchTab('report', document.querySelectorAll('.nav-item')[1])">
+    <div class="stat-val" style="color: #ef4444;">🔥</div>
+    <div class="stat-lbl" id="lbl-rep">Signaler un feu</div>
+  </div>
+  <div class="stat-box" style="cursor: pointer;" onclick="toggleWelcomeCard(true)">
+    <div class="stat-val" dir="ltr" id="stat-rad">10 km</div>
+    <div class="stat-lbl" id="lbl-rad">Votre zone</div>
+  </div>
+</div>
+
 
     <div class="card">
       <div class="card-title">
@@ -419,7 +419,7 @@
         activeBar: function(r) { return "✅ Protection active • Rayon de " + r + " km"; },
         syncLive: "🟢 Synchronisé en direct",
         lyrStreet: "🗺️ Plan", lyrSat: "🛰️ Satellite", lyrDark: "🌑 Sombre",
-        sat: "Feux (24h)", rep: "Signalements", rad: "Votre zone",
+        sat: "Alertes actives", rep: "Signaler un feu", rad: "Votre zone",
         wTitle: "🌡️ Indice Météo Feux (En direct)", temp: "Température", hum: "Humidité", wind: "Vent & Sens",
         repTitle: "🔥 Signaler une fumée ou un départ de feu",
         repDesc: "Signalez une fumée ou un feu pour alerter rapidement les secours et les habitants voisins (max 15 km) :",
@@ -448,7 +448,7 @@
         activeBar: function(r) { return "✅ الحماية مفعّلة • نطاق " + r + " كم"; },
         syncLive: "🟢 محدّث تلقائياً الآن",
         lyrStreet: "🗺️ خريطة", lyrSat: "🛰️ قمر صناعي", lyrDark: "🌑 ليلي",
-        sat: "حرائق (24 سا)", rep: "بلاغات السكان", rad: "نطاق منطقتك",
+        sat: "تنبيهات نشطة", rep: "أبلغ عن حريق", rad: "نطاق منطقتك",
         wTitle: "🌡️ مؤشر خطر الحرائق (مباشر)", temp: "الحرارة", hum: "الرطوبة", wind: "الرياح والاتجاه",
         repTitle: "🔥 الإبلاغ عن دخان أو بداية حريق",
         repDesc: "أبلغ عن دخان أو حريق لتنبيه الحماية المدنية والسكان المجاورين بسرعة (الحد الأقصى 15 كم) :",
@@ -759,8 +759,7 @@
           toggleWelcomeCard(false);
         }
         document.getElementById("stat-rad").textContent = userRadius + " km";
-        document.getElementById("stat-sat").textContent = latestHotspots.length;
-        document.getElementById("stat-rep").textContent = latestReports.length;
+       document.getElementById("stat-sat").textContent = latestHotspots.length + latestReports.length;
       } catch (e) {}
 
       applyLang();
