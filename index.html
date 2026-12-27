@@ -7,7 +7,7 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-   <style>
+  <style>
     :root {
       --bg: var(--tg-theme-bg-color, #0f172a);
       --card: var(--tg-theme-secondary-bg-color, #1e293b);
@@ -405,6 +405,7 @@
     const chatId = tgUser.id ? String(tgUser.id) : "1818032006";
     const userName = tgUser.first_name || "Citoyen";
     let lang = (tgUser.language_code === "ar") ? "ar" : "fr";
+    let userChoseLang = false;
     let userLat = 36.75, userLon = 3.05, userRadius = 10;
     let isSubscribed = false;
     let latestHotspots = [], latestReports = [];
@@ -624,6 +625,7 @@
     }
 
     function toggleLang() {
+      userChoseLang = true;
       lang = (lang === "fr") ? "ar" : "fr";
       document.getElementById("report-status").style.display = "none";
       document.getElementById("sub-status").style.display = "none";
@@ -755,7 +757,7 @@
           userLat = parseFloat(data.user.lat);
           userLon = parseFloat(data.user.lon);
           userRadius = parseFloat(data.user.radius_km) || 10;
-          if (data.user.lang) lang = data.user.lang;
+          if (data.user.lang && !userChoseLang) lang = data.user.lang;
           document.getElementById("rad-slider").value = userRadius;
           document.getElementById("rad-val-tag").textContent = userRadius + " km";
           toggleWelcomeCard(false);
