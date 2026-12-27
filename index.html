@@ -14,7 +14,6 @@
       --text: var(--tg-theme-text-color, #f8fafc);
       --hint: var(--tg-theme-hint-color, #94a3b8);
       --primary: #16a34a;
-      --primary-dark: #14532d;
       --primary-light: rgba(22, 163, 74, 0.16);
       --danger: #ef4444;
       --warn: #f97316;
@@ -74,7 +73,6 @@
       border: 1px solid rgba(22,163,74,0.38);
     }
 
-    /* COMPACT ACTIVE BAR */
     .active-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: rgba(22,163,74,0.15); border: 1px solid rgba(22,163,74,0.4);
@@ -87,7 +85,6 @@
 
     .card-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
 
-    /* MAP + LAYER SWITCHER */
     .map-wrap { position: relative; border-radius: 13px; overflow: hidden; }
     #map { height: 315px; width: 100%; z-index: 1; }
     #report-map { height: 215px; width: 100%; border-radius: 12px; z-index: 1; margin-top: 10px; }
@@ -142,7 +139,6 @@
       font-size: 12px; font-weight: 800; text-decoration: none;
     }
 
-    /* 30-30-30 BARS */
     .meter-row { margin-top: 10px; }
     .meter-hdr { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
     .meter-track { width: 100%; height: 8px; background: var(--bg); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
@@ -188,13 +184,13 @@
 <body>
 
   <!-- SPLASH SCREEN -->
-  <div id="splash" onclick="hideSplash()">
+  <div id="splash" onclick="this.classList.add('hide')">
     <img id="splash-bg" src="banner.jpg" alt="Alerte Forêt DZ" onerror="this.style.display='none'" />
     <div class="splash-content">
-      <div class="splash-badge">🛰️ NASA FIRMS + AI + CITOYENS</div>
+      <div class="splash-badge">🔥 ALERTE &amp; PRÉVENTION FEUX</div>
       <div class="splash-title">🌲 Alerte Forêt DZ</div>
       <div class="splash-ar">حارس الغابة الجزائري</div>
-      <div class="splash-sub">Détection précoce des feux de forêt • الكشف المبكر عن حرائق الغابات</div>
+      <div class="splash-sub">Protection Citoyenne des Forêts • حماية الغابات وتبليغ المواطنين</div>
       <div class="loader-bar"><div class="loader-fill"></div></div>
     </div>
   </div>
@@ -202,7 +198,7 @@
   <div class="header">
     <div>
       <h1 id="hdr-title">🌲 Alerte Forêt DZ</h1>
-      <p id="hdr-sub">Alerte & Prévention Feux</p>
+      <p id="hdr-sub">Protection Citoyenne des Forêts</p>
     </div>
     <button class="pill-btn" onclick="haptic('medium'); toggleLang()" id="lang-btn">🇩🇿 العربية</button>
   </div>
@@ -211,7 +207,7 @@
   <div id="tab-map" class="page active">
     <div id="active-bar" class="active-bar" style="display: none;">
       <div>
-        <div id="active-bar-txt">✅ Zone active</div>
+        <div id="active-bar-txt">✅ Protection active</div>
         <div id="sync-lbl" style="font-size: 11px; opacity: 0.78; margin-top: 2px;">🟢 Synchronisé en direct</div>
       </div>
       <button class="edit-pill" onclick="toggleWelcomeCard(true)" id="btn-edit-zone">Modifier</button>
@@ -222,7 +218,7 @@
         <span id="wel-title">👋 Bienvenue sur Alerte Forêt DZ !</span>
       </div>
       <p id="wel-desc" style="font-size: 12.5px; color: var(--hint); line-height: 1.5;">
-        Choisissez votre zone pour être alerté en cas de feu à proximité
+        Activez votre position pour recevoir les alertes incendie près de chez vous.
       </p>
       <div class="slider-row">
         <span style="font-size: 12px; font-weight: 700;" id="lbl-slider">Rayon :</span>
@@ -244,7 +240,7 @@
         </div>
         <div id="map"></div>
       </div>
-           <div class="stats-grid">
+      <div class="stats-grid">
         <div class="stat-box" style="cursor: pointer;" onclick="switchTab('alerts', document.querySelectorAll('.nav-item')[2])">
           <div class="stat-val" dir="ltr" id="stat-sat">0</div>
           <div class="stat-lbl" id="lbl-sat">Feux (24h)</div>
@@ -258,7 +254,7 @@
           <div class="stat-lbl" id="lbl-rad">Votre zone</div>
         </div>
       </div>
-
+    </div>
 
     <div class="card">
       <div class="card-title">
@@ -276,7 +272,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-val" dir="ltr" id="w-wind">-- km/h</div>
-          <div class="stat-lbl" id="lbl-wind">Vent & Sens</div>
+          <div class="stat-lbl" id="lbl-wind">Vent &amp; Sens</div>
         </div>
       </div>
     </div>
@@ -286,9 +282,9 @@
   <div id="tab-report" class="page">
     <div class="card">
       <div class="card-title" id="rep-title">🔥 Signaler une fumée ou un départ de feu</div>
-    <p id="rep-desc" style="font-size: 12.5px; color: var(--hint); line-height: 1.5;">
-  Signalez une fumée ou un feu pour alerter rapidement les secours et les habitants voisins (max 15 km) :
-</p>
+      <p id="rep-desc" style="font-size: 12.5px; color: var(--hint); line-height: 1.5;">
+        Signalez une fumée ou un feu pour alerter rapidement les secours et les habitants voisins (max 15 km) :
+      </p>
       <div id="report-map"></div>
       <div id="pin-dist-bar" style="font-size: 12px; font-weight: 700; color: var(--hint); margin-top: 8px; text-align: center;">
         📍 Votre position GPS actuelle (0.0 km)
@@ -319,7 +315,7 @@
   <div id="tab-alerts" class="page">
     <div class="card">
       <div class="card-title">
-       <span id="feed-title">🚨 Alertes incendie à proximité (24h)</span>
+        <span id="feed-title">🚨 Alertes incendie à proximité (24h)</span>
       </div>
       <p id="feed-sub" style="font-size: 12.5px; color: var(--hint); margin-bottom: 8px;">
         Triées par distance depuis votre position enregistrée.
@@ -328,34 +324,34 @@
     </div>
   </div>
 
-  <!-- TAB 4: PREVENTION & VISUAL 30-30-30 METERS -->
+  <!-- TAB 4: PREVENTION & PLAIN DANGER METERS -->
   <div id="tab-prev" class="page">
     <div class="card">
-      <div class="card-title" id="rule30-title">⚠️ La Règle Météo 30-30-30 (En direct)</div>
+      <div class="card-title" id="rule30-title">🔥 Danger d'incendie aujourd'hui</div>
       <p id="rule30-desc" style="font-size: 12.5px; color: var(--hint); line-height: 1.55;">
-        Danger critique lorsque : <b>Température &gt; 30°C</b>, <b>Humidité &lt; 30%</b> et <b>Vent &gt; 30 km/h</b>.
+        Le risque devient très élevé quand il fait <b>chaud (&gt;30°C)</b>, <b>sec (&lt;30%)</b> et <b>venteux (&gt;30 km/h)</b> :
       </p>
       <div class="meter-row">
-        <div class="meter-hdr"><span id="m-temp-lbl">🌡️ Température (Seuil 30°C)</span><span dir="ltr" id="m-temp-val">--°C</span></div>
+        <div class="meter-hdr"><span id="m-temp-lbl">🌡️ Chaleur (danger à 30°C)</span><span dir="ltr" id="m-temp-val">--°C</span></div>
         <div class="meter-track"><div id="m-temp-bar" class="meter-fill" style="width: 10%; background: #22c55e;"></div></div>
       </div>
       <div class="meter-row">
-        <div class="meter-hdr"><span id="m-hum-lbl">💧 Sécheresse (Seuil &lt; 30%)</span><span dir="ltr" id="m-hum-val">--%</span></div>
+        <div class="meter-hdr"><span id="m-hum-lbl">💧 Air sec (danger sous 30%)</span><span dir="ltr" id="m-hum-val">--%</span></div>
         <div class="meter-track"><div id="m-hum-bar" class="meter-fill" style="width: 10%; background: #22c55e;"></div></div>
       </div>
       <div class="meter-row">
-        <div class="meter-hdr"><span id="m-wind-lbl">💨 Vitesse du vent (Seuil 30 km/h)</span><span dir="ltr" id="m-wind-val">-- km/h</span></div>
+        <div class="meter-hdr"><span id="m-wind-lbl">💨 Vent (danger à 30 km/h)</span><span dir="ltr" id="m-wind-val">-- km/h</span></div>
         <div class="meter-track"><div id="m-wind-bar" class="meter-fill" style="width: 10%; background: #22c55e;"></div></div>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title" id="prev-title">🛡️ Règles essentielles de prévention</div>
+      <div class="card-title" id="prev-title">🛡️ Gestes qui sauvent la forêt</div>
       <ul class="rules-list" id="prev-list">
-        <li>Interdiction stricte d’allumer un feu ou un barbecue en forêt.</li>
-        <li>Ne jetez jamais de mégots ou de verre dans les herbes sèches.</li>
-        <li>En cas de fumée, signalez immédiatement et éloignez-vous dos au vent.</li>
-        <li>Dégagez les broussailles autour des habitations rurales.</li>
+        <li>🚫 Zéro feu ou barbecue en forêt.</li>
+        <li>🚬 Ne jetez aucun mégot ni bouteille en verre.</li>
+        <li>📞 Fumée ? Signalez ici et appelez le 14 ou 1070.</li>
+        <li>🌿 Débroussaillez autour des maisons rurales.</li>
       </ul>
     </div>
   </div>
@@ -386,7 +382,7 @@
       const el = document.getElementById("splash");
       if (el) el.classList.add("hide");
     }
-    setTimeout(hideSplash, 1750);
+    setTimeout(hideSplash, 1650);
 
     const BASE_WEBHOOK = "https://n8n.safahatt." + "com/webhook/";
     const API_GET_URL = BASE_WEBHOOK + "alerte-foret-data";
@@ -416,11 +412,11 @@
 
     const i18n = {
       fr: {
-        dir: "ltr", langBtn: "🇩🇿 العربية", title: "🌲 Alerte Forêt DZ", sub: "Alerte & Prévention Feux",
-        welTitle: `👋 Bienvenue ${userName} !`,
-        welDesc: "Choisissez votre zone pour être alerté en cas de feu à proximité",
+        dir: "ltr", langBtn: "🇩🇿 العربية", title: "🌲 Alerte Forêt DZ", sub: "Protection Citoyenne des Forêts",
+        welTitle: "👋 Bienvenue " + userName + " !",
+        welDesc: "Activez votre position pour recevoir les alertes incendie près de chez vous.",
         lblSlider: "Rayon :", btnAct: "Activer / Enregistrer ma zone", editZone: "Modifier",
-        activeBar: (lat, lon, r) => \✅ Protection active • Rayon de ${r} km`,`
+        activeBar: function(r) { return "✅ Protection active • Rayon de " + r + " km"; },
         syncLive: "🟢 Synchronisé en direct",
         lyrStreet: "🗺️ Plan", lyrSat: "🛰️ Satellite", lyrDark: "🌑 Sombre",
         sat: "Feux (24h)", rep: "Signalements", rad: "Votre zone",
@@ -429,30 +425,27 @@
         repDesc: "Signalez une fumée ou un feu pour alerter rapidement les secours et les habitants voisins (max 15 km) :",
         btnRep: "Envoyer le signalement",
         emergTitle: "📞 Numéros d'urgence (Appel direct)", callPc: "🚒 Protection Civile", callDf: "🌲 Conservation des Forêts",
-        feedTitle: "🚨 Alertes incendie à proximité (24h)",
+        feedTitle: "🚨 Alertes incendie à proximité (24h)", feedSub: "Triées par distance depuis votre position enregistrée.",
         noAlerts: "✅ Aucun foyer actif détecté en ce moment.", viewMap: "Voir carte",
-       rule30Title: "🔥 Danger d'incendie aujourd'hui",
-rule30Desc: "Le risque devient très élevé quand il fait <b>chaud (&gt;30°C)</b>, <b>sec (&lt;30%)</b> et <b>venteux (&gt;30 km/h)</b> :",
-mTemp: "🌡️ Chaleur (danger à 30°C)",
-mHum: "💧 Air sec (danger sous 30%)",
-mWind: "💨 Vent (danger à 30 km/h)",
-prevTitle: "🛡️ Gestes qui sauvent la forêt",
-rules: [
-  "🚫 Zéro feu ou barbecue en forêt.",
-  "🚬 Ne jetez aucun mégot ni bouteille en verre.",
-  "📞 Fumée ? Signalez ici et appelez le 14 ou 1070.",
-  "🌿 Débroussaillez autour des maisons rurales."
-],
-
+        rule30Title: "🔥 Danger d'incendie aujourd'hui",
+        rule30Desc: "Le risque devient très élevé quand il fait <b>chaud (&gt;30°C)</b>, <b>sec (&lt;30%)</b> et <b>venteux (&gt;30 km/h)</b> :",
+        mTemp: "🌡️ Chaleur (danger à 30°C)", mHum: "💧 Air sec (danger sous 30%)", mWind: "💨 Vent (danger à 30 km/h)",
+        prevTitle: "🛡️ Gestes qui sauvent la forêt",
+        rules: [
+          "🚫 Zéro feu ou barbecue en forêt.",
+          "🚬 Ne jetez aucun mégot ni bouteille en verre.",
+          "📞 Fumée ? Signalez ici et appelez le 14 ou 1070.",
+          "🌿 Débroussaillez autour des maisons rurales."
+        ],
         navMap: "Carte", navRep: "Signaler", navAlerts: "Alertes", navPrev: "Prévention",
         low: "🟢 RISQUE FAIBLE", med: "🟠 RISQUE ÉLEVÉ", high: "🔴 RISQUE EXTRÊME"
       },
       ar: {
-        dir: "rtl", langBtn: "🇫🇷 Français", title: "🌲 حارس الغابة DZ", sub: "تنبيه والوقاية من الحرائق",
-        welTitle: `👋 مرحباً بك ${userName} في حارس الغابة !`,
-        welDesc: "حدد منطقتك ليصلك تنبيه فوري عند وجود حريق بالقرب منك.",
+        dir: "rtl", langBtn: "🇫🇷 Français", title: "🌲 حارس الغابة DZ", sub: "حماية الغابات وتبليغ المواطنين",
+        welTitle: "👋 مرحباً بك " + userName + " في حارس الغابة !",
+        welDesc: "فعّل موقعك لتلقي تنبيهات الحرائق القريبة منك فوراً.",
         lblSlider: "النطاق :", btnAct: "تفعيل / حفظ منطقتي", editZone: "تعديل",
-        activeBar: (lat, lon, r) => \✅ الحماية مفعّلة • نطاق ${r} كم`,`
+        activeBar: function(r) { return "✅ الحماية مفعّلة • نطاق " + r + " كم"; },
         syncLive: "🟢 محدّث تلقائياً الآن",
         lyrStreet: "🗺️ خريطة", lyrSat: "🛰️ قمر صناعي", lyrDark: "🌑 ليلي",
         sat: "حرائق (24 سا)", rep: "بلاغات السكان", rad: "نطاق منطقتك",
@@ -461,33 +454,30 @@ rules: [
         repDesc: "أبلغ عن دخان أو حريق لتنبيه الحماية المدنية والسكان المجاورين بسرعة (الحد الأقصى 15 كم) :",
         btnRep: "إرسال البلاغ الآن",
         emergTitle: "📞 أرقام الطوارئ (اتصال مباشر)", callPc: "🚒 الحماية المدنية", callDf: "🌲 محافظة الغابات",
-        feedTitle: "🚨 تنبيهات الحرائق القريبة (24 سا)",
+        feedTitle: "🚨 تنبيهات الحرائق القريبة (24 سا)", feedSub: "مرتبة حسب المسافة عن موقعك المسجل.",
         noAlerts: "✅ لا توجد بؤر حرائق نشطة حالياً.", viewMap: "عرض الخريطة",
-       rule30Title: "🔥 خطر الحرائق اليوم",
-rule30Desc: "يرتفع الخطر جداً عندما يكون الجو <b>حاراً (&gt;30°C)</b>، <b>جافاً (&lt;30%)</b> و<b>عاصفاً (&gt;30 كم/سا)</b> :",
-mTemp: "🌡️ الحرارة (الخطر فوق 30°C)",
-mHum: "💧 جفاف الجو (الخطر تحت 30%)",
-mWind: "💨 الرياح (الخطر فوق 30 كم/سا)",
-prevTitle: "🛡️ كيف تحمي الغابة؟",
-rules: [
-  "🚫 ممنوع إشعال النار أو الشواء في الغابة.",
-  "🚬 لا ترمِ أعقاب السجائر أو الزجاج.",
-  "📞 رأيت دخاناً؟ أبلغ هنا واتصل بـ 14 أو 1070.",
-  "🌿 نظّف الأعشاب اليابسة حول المنازل."
-],
-
+        rule30Title: "🔥 خطر الحرائق اليوم",
+        rule30Desc: "يرتفع الخطر جداً عندما يكون الجو <b>حاراً (&gt;30°C)</b>، <b>جافاً (&lt;30%)</b> و<b>عاصفاً (&gt;30 كم/سا)</b> :",
+        mTemp: "🌡️ الحرارة (الخطر فوق 30°C)", mHum: "💧 جفاف الجو (الخطر تحت 30%)", mWind: "💨 الرياح (الخطر فوق 30 كم/سا)",
+        prevTitle: "🛡️ كيف تحمي الغابة؟",
+        rules: [
+          "🚫 ممنوع إشعال النار أو الشواء في الغابة.",
+          "🚬 لا ترمِ أعقاب السجائر أو الزجاج.",
+          "📞 رأيت دخاناً؟ أبلغ هنا واتصل بـ 14 أو 1070.",
+          "🌿 نظّف الأعشاب اليابسة حول المنازل."
+        ],
         navMap: "الخريطة", navRep: "إبلاغ", navAlerts: "التنبيهات", navPrev: "الوقاية",
         low: "🟢 خطر منخفض", med: "🟠 خطر مرتفع", high: "🔴 خطر مرتفع جداً"
       }
     };
 
     const tileLayers = {
-      street: L.tileLayer("https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png", { attribution: "&copy; OSM" }),
-      sat: L.tileLayer("https://server.arcgisonline." + "com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { attribution: "&copy; Esri" }),
-      dark: L.tileLayer("https://{s}.basemaps.cartocdn." + "com/dark_all/{z}/{x}/{y}{r}.png", { attribution: "&copy; CARTO" })
+      street: L.tileLayer("https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png"),
+      sat: L.tileLayer("https://server.arcgisonline." + "com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"),
+      dark: L.tileLayer("https://{s}.basemaps.cartocdn." + "com/dark_all/{z}/{x}/{y}{r}.png")
     };
 
-   const map = L.map("map", { zoomControl: false, attributionControl: false }).setView([userLat, userLon], 9);
+    const map = L.map("map", { zoomControl: false, attributionControl: false }).setView([userLat, userLon], 9);
     tileLayers.street.addTo(map);
     let currentLayer = tileLayers.street;
     let markersLayer = L.layerGroup().addTo(map);
@@ -497,7 +487,7 @@ rules: [
       map.removeLayer(currentLayer);
       currentLayer = tileLayers[type];
       currentLayer.addTo(map);
-      document.querySelectorAll(".layer-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".layer-btn").forEach(function(b) { b.classList.remove("active"); });
       btn.classList.add("active");
     }
 
@@ -505,7 +495,7 @@ rules: [
       haptic("light");
       document.getElementById("welcome-card").style.display = show ? "block" : "none";
       document.getElementById("active-bar").style.display = show ? "none" : "flex";
-      setTimeout(() => map.invalidateSize(), 150);
+      setTimeout(function() { map.invalidateSize(); }, 150);
     }
 
     function getDistanceKm(lat1, lon1, lat2, lon2) {
@@ -535,13 +525,13 @@ rules: [
         bar.style.color = "var(--hint)";
       } else if (d > 15) {
         bar.textContent = (lang === "ar")
-          ? `⚠️ بعيد جداً عن موقعك (${d.toFixed(1)} كم — الحد الأقصى 15 كم)`
-          : `⚠️ Trop loin de votre GPS (${d.toFixed(1)} km — max 15 km)`;
+          ? "⚠️ بعيد جداً عن موقعك (" + d.toFixed(1) + " كم — الحد الأقصى 15 كم)"
+          : "⚠️ Trop loin de votre GPS (" + d.toFixed(1) + " km — max 15 km)";
         bar.style.color = "#ef4444";
       } else {
         bar.textContent = (lang === "ar")
-          ? `📍 المسافة عن موقعك : ${d.toFixed(1)} كم`
-          : `📍 Distance de votre position : ${d.toFixed(1)} km`;
+          ? "📍 المسافة عن موقعك : " + d.toFixed(1) + " كم"
+          : "📍 Distance de votre position : " + d.toFixed(1) + " km";
         bar.style.color = "#4ade80";
       }
     }
@@ -549,16 +539,16 @@ rules: [
     function initReportMap() {
       pinLat = userLat; pinLon = userLon;
       if (!reportMap) {
-        reportMap = L.map("report-map", { zoomControl: false }).setView([pinLat, pinLon], 13);
+        reportMap = L.map("report-map", { zoomControl: false, attributionControl: false }).setView([pinLat, pinLon], 13);
         L.tileLayer("https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png").addTo(reportMap);
         pinMarker = L.marker([pinLat, pinLon], { draggable: true }).addTo(reportMap);
-        pinMarker.on("dragend", () => {
+        pinMarker.on("dragend", function() {
           const pos = pinMarker.getLatLng();
           pinLat = pos.lat; pinLon = pos.lng;
           haptic("light");
           updatePinDist();
         });
-        reportMap.on("click", (e) => {
+        reportMap.on("click", function(e) {
           pinLat = e.latlng.lat; pinLon = e.latlng.lng;
           pinMarker.setLatLng([pinLat, pinLon]);
           haptic("light");
@@ -569,7 +559,7 @@ rules: [
         pinMarker.setLatLng([pinLat, pinLon]);
       }
       updatePinDist();
-      setTimeout(() => reportMap.invalidateSize(), 200);
+      setTimeout(function() { reportMap.invalidateSize(); }, 200);
     }
 
     function focusIncident(lat, lon) {
@@ -580,7 +570,7 @@ rules: [
 
       const mapNavBtn = document.querySelector(".nav-item");
       switchTab("map", mapNavBtn, true);
-      setTimeout(() => {
+      setTimeout(function() {
         map.setView([lat, lon], 14);
         map.invalidateSize();
       }, 220);
@@ -598,7 +588,7 @@ rules: [
       document.getElementById("lbl-slider").textContent = t.lblSlider;
       document.getElementById("btn-act-txt").textContent = t.btnAct;
       document.getElementById("btn-edit-zone").textContent = t.editZone;
-      document.getElementById("active-bar-txt").textContent = t.activeBar(userLat, userLon, userRadius);
+      document.getElementById("active-bar-txt").textContent = t.activeBar(userRadius);
       document.getElementById("sync-lbl").textContent = t.syncLive;
       document.getElementById("lyr-street").textContent = t.lyrStreet;
       document.getElementById("lyr-sat").textContent = t.lyrSat;
@@ -624,7 +614,7 @@ rules: [
       document.getElementById("m-hum-lbl").textContent = t.mHum;
       document.getElementById("m-wind-lbl").textContent = t.mWind;
       document.getElementById("prev-title").textContent = t.prevTitle;
-      document.getElementById("prev-list").innerHTML = t.rules.map(r => `<li>${r}</li>`).join("");
+      document.getElementById("prev-list").innerHTML = t.rules.map(function(r) { return "<li>" + r + "</li>"; }).join("");
       document.getElementById("nav-map").textContent = t.navMap;
       document.getElementById("nav-rep").textContent = t.navRep;
       document.getElementById("nav-alerts").textContent = t.navAlerts;
@@ -643,12 +633,12 @@ rules: [
 
     function switchTab(name, el, skipAutoZoom) {
       haptic("light");
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.querySelectorAll(".page").forEach(function(p) { p.classList.remove("active"); });
+      document.querySelectorAll(".nav-item").forEach(function(n) { n.classList.remove("active"); });
       document.getElementById("tab-" + name).classList.add("active");
       el.classList.add("active");
       if (name === "map") {
-        setTimeout(() => map.invalidateSize(), 200);
+        setTimeout(function() { map.invalidateSize(); }, 200);
         if (!skipAutoZoom) loadDashboard();
       }
       if (name === "report") initReportMap();
@@ -662,17 +652,17 @@ rules: [
     function renderMapPins(hotspots, reports) {
       markersLayer.clearLayers();
       map.setView([userLat, userLon], userRadius >= 30 ? 8 : 10);
-      setTimeout(() => map.invalidateSize(), 250);
+      setTimeout(function() { map.invalidateSize(); }, 250);
       L.circle([userLat, userLon], { radius: userRadius * 1000, color: "#16a34a", fillOpacity: 0.12 }).addTo(markersLayer);
       L.marker([userLat, userLon]).addTo(markersLayer).bindPopup("📍 Votre zone");
 
-      (hotspots || []).forEach(h => {
+      (hotspots || []).forEach(function(h) {
         L.circleMarker([h.lat, h.lon], { radius: 7, color: "#dc2626", fillColor: "#ef4444", fillOpacity: 0.85 })
-          .addTo(markersLayer).bindPopup(`🛰️ NASA FIRMS<br>FRP: ${h.frp} MW<br>${h.date}`);
+          .addTo(markersLayer).bindPopup("🔥 Foyer détecté (" + h.date + ")");
       });
-      (reports || []).forEach(r => {
+      (reports || []).forEach(function(r) {
         L.circleMarker([r.lat, r.lon], { radius: 7, color: "#ea580c", fillColor: "#f97316", fillOpacity: 0.85 })
-          .addTo(markersLayer).bindPopup(`👥 Signalement vérifié`);
+          .addTo(markersLayer).bindPopup("👥 Signalement vérifié");
       });
     }
 
@@ -680,9 +670,13 @@ rules: [
       const container = document.getElementById("alerts-feed-list");
       const t = i18n[lang];
       const combined = [
-        ...latestHotspots.map(h => ({ type: "🛰️ NASA FIRMS", lat: h.lat, lon: h.lon, detail: `${h.frp} MW • ${h.date}`, dist: getDistanceKm(userLat, userLon, h.lat, h.lon) })),
-        ...latestReports.map(r => ({ type: "👥 Citoyen Vérifié", lat: parseFloat(r.lat), lon: parseFloat(r.lon), detail: r.verified_by || "verified", dist: getDistanceKm(userLat, userLon, parseFloat(r.lat), parseFloat(r.lon)) }))
-      ].sort((a, b) => a.dist - b.dist).slice(0, 15);
+        ...latestHotspots.map(function(h) {
+          return { type: "🔥 Foyer détecté", lat: h.lat, lon: h.lon, detail: h.date, dist: getDistanceKm(userLat, userLon, h.lat, h.lon) };
+        }),
+        ...latestReports.map(function(r) {
+          return { type: "👥 Signalement citoyen", lat: parseFloat(r.lat), lon: parseFloat(r.lon), detail: r.verified_by || "vérifié", dist: getDistanceKm(userLat, userLon, parseFloat(r.lat), parseFloat(r.lon)) };
+        })
+      ].sort(function(a, b) { return a.dist - b.dist; }).slice(0, 15);
 
       const total = latestHotspots.length + latestReports.length;
       if (total < seenAlertCount) seenAlertCount = total;
@@ -694,17 +688,11 @@ rules: [
       }
 
       if (combined.length === 0) {
-        container.innerHTML = `<p style="font-size:13px; color:var(--hint); padding:8px 0;">${t.noAlerts}</p>`;
+        container.innerHTML = "<p style='font-size:13px; color:var(--hint); padding:8px 0;'>" + t.noAlerts + "</p>";
         return;
       }
-      container.innerHTML = combined.map(item => {
-        return `<div class="feed-item">
-          <div>
-            <div style="font-weight:700; font-size:13px;">${item.type} — <span dir="ltr">${item.dist.toFixed(1)} km</span></div>
-            <div class="feed-meta">${item.detail}</div>
-          </div>
-          <button onclick="focusIncident(${item.lat}, ${item.lon})" class="map-link">${t.viewMap}</button>
-        </div>`;
+      container.innerHTML = combined.map(function(item) {
+        return "<div class='feed-item'><div><div style='font-weight:700; font-size:13px;'>" + item.type + " — <span dir='ltr'>" + item.dist.toFixed(1) + " km</span></div><div class='feed-meta'>" + item.detail + "</div></div><button onclick='focusIncident(" + item.lat + ", " + item.lon + ")' class='map-link'>" + t.viewMap + "</button></div>";
       }).join("");
     }
 
@@ -721,7 +709,7 @@ rules: [
 
         document.getElementById("w-temp").textContent = temp + "°C";
         document.getElementById("w-hum").textContent = hum + "%";
-        document.getElementById("w-wind").textContent = `${wind} km/h → ${dirLabel}`;
+        document.getElementById("w-wind").textContent = wind + " km/h → " + dirLabel;
 
         document.getElementById("m-temp-val").textContent = temp + "°C";
         const tPct = Math.max(5, Math.min(100, (temp / 45) * 100));
@@ -756,7 +744,7 @@ rules: [
 
     async function loadDashboard() {
       try {
-        const res = await fetch(`${API_GET_URL}?chat_id=${chatId}`);
+        const res = await fetch(API_GET_URL + "?chat_id=" + chatId);
         const data = await res.json();
         latestHotspots = data.hotspots || [];
         latestReports = data.reports || [];
@@ -789,14 +777,14 @@ rules: [
       box.textContent = (lang === "ar") ? "⏳ جاري حفظ موقعك وتفعيل التنبيهات..." : "⏳ Enregistrement de votre position GPS...";
 
       navigator.geolocation.getCurrentPosition(
-        async (pos) => {
+        async function(pos) {
           userLat = parseFloat(pos.coords.latitude.toFixed(5));
           userLon = parseFloat(pos.coords.longitude.toFixed(5));
           try {
             await fetch(API_SUB_URL, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ chat_id: chatId, name: userName, lat: userLat, lon: userLon, radius_km: userRadius, lang })
+              body: JSON.stringify({ chat_id: chatId, name: userName, lat: userLat, lon: userLon, radius_km: userRadius, lang: lang })
             });
             haptic("success");
             isSubscribed = true;
@@ -811,7 +799,7 @@ rules: [
             box.textContent = (lang === "ar") ? "❌ تعذر الحفظ في الخادم." : "❌ Erreur d'enregistrement.";
           }
         },
-        () => {
+        function() {
           haptic("error");
           box.style.background = "#fee2e2";
           box.style.color = "#991b1b";
@@ -848,7 +836,7 @@ rules: [
         const res = await fetch(API_REP_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: chatId, lat, lon, lang })
+          body: JSON.stringify({ chat_id: chatId, lat: lat, lon: lon, lang: lang })
         });
         const data = await res.json();
         if (data.blocked) {
@@ -863,14 +851,14 @@ rules: [
           box.style.background = "#fee2e2";
           box.style.color = "#991b1b";
           box.innerHTML = (lang === "ar")
-            ? `🚨 <b>تم تأكيد الحريق (${lat}, ${lon})!</b> تم تسجيل البلاغ الفوري.`
-            : `🚨 <b>ALERTE CONFIRMÉE (${lat}, ${lon}) !</b> Signalement vérifié enregistré.`;
+            ? "🚨 <b>تم تأكيد الحريق!</b> تم تسجيل البلاغ الفوري."
+            : "🚨 <b>ALERTE CONFIRMÉE !</b> Signalement vérifié enregistré.";
         } else {
           box.style.background = "#dcfce7";
           box.style.color = "#166534";
           box.innerHTML = (lang === "ar")
-            ? `✅ <b>تم تسجيل بلاغك (${lat}, ${lon})</b> وهو قيد التحقق عبر الأقمار الصناعية وشهود الجوار.`
-            : `✅ <b>Signalement enregistré (${lat}, ${lon})</b> — en cours de vérification (satellite / témoins voisins).`;
+            ? "✅ <b>تم تسجيل بلاغك</b> وهو قيد التحقق من طرف المصالح المختصة."
+            : "✅ <b>Signalement enregistré</b> — en cours de vérification.";
         }
         loadDashboard();
       } catch (e) {
