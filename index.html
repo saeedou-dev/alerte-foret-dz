@@ -244,21 +244,21 @@
         </div>
         <div id="map"></div>
       </div>
-      <div class="stats-grid">
-        <div class="stat-box">
+           <div class="stats-grid">
+        <div class="stat-box" style="cursor: pointer;" onclick="switchTab('alerts', document.querySelectorAll('.nav-item')[2])">
           <div class="stat-val" dir="ltr" id="stat-sat">0</div>
           <div class="stat-lbl" id="lbl-sat">Feux (24h)</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box" style="cursor: pointer;" onclick="switchTab('alerts', document.querySelectorAll('.nav-item')[2])">
           <div class="stat-val" dir="ltr" id="stat-rep">0</div>
           <div class="stat-lbl" id="lbl-rep">Signalements</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box" style="cursor: pointer;" onclick="toggleWelcomeCard(true)">
           <div class="stat-val" dir="ltr" id="stat-rad">10 km</div>
           <div class="stat-lbl" id="lbl-rad">Votre zone</div>
         </div>
       </div>
-    </div>
+
 
     <div class="card">
       <div class="card-title">
@@ -420,7 +420,7 @@
         welTitle: `👋 Bienvenue ${userName} !`,
         welDesc: "Choisissez votre zone pour être alerté en cas de feu à proximité",
         lblSlider: "Rayon :", btnAct: "Activer / Enregistrer ma zone", editZone: "Modifier",
-        activeBar: (lat, lon, r) => `✅ Surveillance active (${lat.toFixed(3)}, ${lon.toFixed(3)} • ${r} km)`,
+        activeBar: (lat, lon, r) => \✅ Protection active • Rayon de ${r} km`,`
         syncLive: "🟢 Synchronisé en direct",
         lyrStreet: "🗺️ Plan", lyrSat: "🛰️ Satellite", lyrDark: "🌑 Sombre",
         sat: "Feux (24h)", rep: "Signalements", rad: "Votre zone",
@@ -452,7 +452,7 @@ rules: [
         welTitle: `👋 مرحباً بك ${userName} في حارس الغابة !`,
         welDesc: "حدد منطقتك ليصلك تنبيه فوري عند وجود حريق بالقرب منك.",
         lblSlider: "النطاق :", btnAct: "تفعيل / حفظ منطقتي", editZone: "تعديل",
-        activeBar: (lat, lon, r) => `✅ المراقبة مفعّلة (${lat.toFixed(3)}, ${lon.toFixed(3)} • ${r} كم)`,
+        activeBar: (lat, lon, r) => \✅ الحماية مفعّلة • نطاق ${r} كم`,`
         syncLive: "🟢 محدّث تلقائياً الآن",
         lyrStreet: "🗺️ خريطة", lyrSat: "🛰️ قمر صناعي", lyrDark: "🌑 ليلي",
         sat: "حرائق (24 سا)", rep: "بلاغات السكان", rad: "نطاق منطقتك",
@@ -487,7 +487,7 @@ rules: [
       dark: L.tileLayer("https://{s}.basemaps.cartocdn." + "com/dark_all/{z}/{x}/{y}{r}.png", { attribution: "&copy; CARTO" })
     };
 
-    const map = L.map("map", { zoomControl: false }).setView([userLat, userLon], 9);
+   const map = L.map("map", { zoomControl: false, attributionControl: false }).setView([userLat, userLon], 9);
     tileLayers.street.addTo(map);
     let currentLayer = tileLayers.street;
     let markersLayer = L.layerGroup().addTo(map);
