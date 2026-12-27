@@ -280,7 +280,7 @@
 
     async function loadWeather() {
       try {
-        const weatherUrl = "https://api.open-meteo." + "com/v1/forecast?latitude=" + userLat + "&longitude=" + userLon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m";
+        const weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + userLat + "&longitude=" + userLon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m";
         const res = await fetch(weatherUrl);
         const data = await res.json();
         const c = data.current || {};
