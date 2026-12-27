@@ -7,7 +7,7 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
- <style>
+<style>
     :root {
       --bg: var(--tg-theme-bg-color, #0f172a);
       --card: var(--tg-theme-secondary-bg-color, #1e293b);
@@ -90,7 +90,7 @@
     /* MAP + LAYER SWITCHER */
     .map-wrap { position: relative; border-radius: 13px; overflow: hidden; }
     #map { height: 315px; width: 100%; z-index: 1; }
-    #report-map { height: 210px; width: 100%; border-radius: 12px; z-index: 1; margin-top: 10px; }
+    #report-map { height: 215px; width: 100%; border-radius: 12px; z-index: 1; margin-top: 10px; }
     .layer-bar {
       position: absolute; top: 10px; right: 10px; z-index: 500;
       display: flex; gap: 4px; background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(6px);
@@ -128,10 +128,6 @@
       width: 100%; padding: 15px; border: none; border-radius: 14px; font-size: 15px; font-weight: 800;
       color: #fff; background: linear-gradient(135deg, #dc2626, #b91c1c); cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 14px rgba(220,38,38,0.32);
-    }
-    .btn-outline {
-      width: 100%; padding: 11px; border: 1px dashed var(--border); border-radius: 12px; font-size: 13px; font-weight: 700;
-      color: var(--text); background: var(--bg); cursor: pointer; margin-top: 9px;
     }
     .btn-primary:active, .btn-green:active { transform: scale(0.98); }
 
@@ -201,7 +197,6 @@
 
   <!-- TAB 1: LIVE MAP & ZONE SETUP -->
   <div id="tab-map" class="page active">
-    <!-- COMPACT ACTIVE BAR (SHOWN ONCE SUBSCRIBED) -->
     <div id="active-bar" class="active-bar" style="display: none;">
       <div>
         <div id="active-bar-txt">✅ Zone active</div>
@@ -210,7 +205,6 @@
       <button class="edit-pill" onclick="toggleWelcomeCard(true)" id="btn-edit-zone">Modifier</button>
     </div>
 
-    <!-- EXPANDABLE SETUP CARD -->
     <div id="welcome-card" class="card welcome-card">
       <div class="card-title">
         <span id="wel-title">👋 Bienvenue sur Alerte Forêt DZ !</span>
@@ -276,31 +270,20 @@
     </div>
   </div>
 
-  <!-- TAB 2: ONE-TAP REPORT & PINPOINT SMOKE -->
+  <!-- TAB 2: UNIFIED ONE-STEP REPORT & EMERGENCY -->
   <div id="tab-report" class="page">
     <div class="card">
       <div class="card-title" id="rep-title">🔥 Signaler une fumée ou un départ de feu</div>
-      <p id="rep-desc" style="font-size: 13px; color: var(--hint); line-height: 1.55; margin-bottom: 12px;">
-        Votre signalement GPS est croisé instantanément avec les satellites NASA FIRMS et les témoins voisins dans un rayon de 5 km.
+      <p id="rep-desc" style="font-size: 12.5px; color: var(--hint); line-height: 1.5;">
+        Le marqueur est placé sur votre position GPS. Déplacez-le sur la carte si la fumée est au loin (max 15 km) :
       </p>
-      <button class="btn-primary" onclick="sendGpsReport(false)" id="btn-report">
-        <span>🚨</span> <span id="btn-report-txt">Signaler à ma position GPS</span>
-      </button>
-
-      <button class="btn-outline" onclick="togglePinpointMap()" id="btn-pin-toggle">
-        📍 Pointer une fumée au loin sur la carte
-      </button>
-
-      <div id="pinpoint-box" style="display: none; margin-top: 10px;">
-        <p id="pin-hint" style="font-size: 12px; color: var(--hint);">
-          Touchez la carte ou déplacez le marqueur sur la colonne de fumée :
-        </p>
-        <div id="report-map"></div>
-        <button class="btn-green" onclick="sendGpsReport(true)" id="btn-send-pin">
-          <span>🔥</span> <span id="btn-pin-txt">Confirmer la position pointée</span>
-        </button>
+      <div id="report-map"></div>
+      <div id="pin-dist-bar" style="font-size: 12px; font-weight: 700; color: var(--hint); margin-top: 8px; text-align: center;">
+        📍 Votre position GPS actuelle (0.0 km)
       </div>
-
+      <button class="btn-primary" style="margin-top: 10px;" onclick="sendUnifiedReport()" id="btn-report">
+        <span>🚨</span> <span id="btn-report-txt">Envoyer le signalement</span>
+      </button>
       <div id="report-status" class="status-box"></div>
     </div>
 
@@ -429,11 +412,8 @@
         sat: "Points NASA (24h)", rep: "Alertes Citoyens", rad: "Votre Rayon",
         wTitle: "🌡️ Indice Météo Feux (En direct)", temp: "Température", hum: "Humidité", wind: "Vent & Sens",
         repTitle: "🔥 Signaler une fumée ou un départ de feu",
-        repDesc: "Votre signalement GPS est croisé instantanément avec les satellites NASA FIRMS et les témoins voisins dans un rayon de 5 km.",
-        btnRep: "Signaler à ma position GPS",
-        btnPinToggle: "📍 Pointer une fumée au loin sur la carte",
-        pinHint: "Touchez la carte ou déplacez le marqueur sur la colonne de fumée :",
-        btnPinTxt: "Confirmer la position pointée",
+        repDesc: "Le marqueur est placé sur votre position GPS. Déplacez-le sur la carte si la fumée est au loin (max 15 km) :",
+        btnRep: "Envoyer le signalement",
         emergTitle: "📞 Numéros d'urgence (Appel direct)", callPc: "🚒 Protection Civile", callDf: "🌲 Conservation des Forêts",
         feedTitle: "🛰️ Détections Satellites & Citoyens (24h)", feedSub: "Triées par distance depuis votre position enregistrée.",
         noAlerts: "✅ Aucun foyer actif détecté en ce moment.", viewMap: "Carte",
@@ -461,11 +441,8 @@
         sat: "نقاط ناسا (24 سا)", rep: "بلاغات مؤكدة", rad: "نطاق التنبيه",
         wTitle: "🌡️ مؤشر خطر الحرائق (مباشر)", temp: "الحرارة", hum: "الرطوبة", wind: "الرياح والاتجاه",
         repTitle: "🔥 الإبلاغ عن دخان أو بداية حريق",
-        repDesc: "تتم مطابقة موقعك الجغرافي فوراً مع أقمار ناسا الصناعية وشهود الجوار ضمن نطاق 5 كم.",
-        btnRep: "الإبلاغ من موقعي الحالي GPS",
-        btnPinToggle: "📍 تحديد موقع الدخان على الخريطة",
-        pinHint: "اضغط على الخريطة أو اسحب المؤشر نحو مكان الدخان :",
-        btnPinTxt: "تأكيد الموقع المحدد على الخريطة",
+        repDesc: "تم تحديد موقعك GPS تلقائياً. اسحب المؤشر على الخريطة إذا كان الدخان بعيداً (الحد الأقصى 15 كم) :",
+        btnRep: "إرسال البلاغ الآن",
         emergTitle: "📞 أرقام الطوارئ (اتصال مباشر)", callPc: "🚒 الحماية المدنية", callDf: "🌲 محافظة الغابات",
         feedTitle: "🛰️ رصد الأقمار الصناعية والمواطنين (24 سا)", feedSub: "مرتبة حسب المسافة عن موقعك المسجل.",
         noAlerts: "✅ لا توجد بؤر حرائق نشطة حالياً.", viewMap: "الخريطة",
@@ -529,6 +506,52 @@
       renderMapPins(latestHotspots, latestReports);
     }
 
+    function updatePinDist() {
+      const d = getDistanceKm(userLat, userLon, pinLat, pinLon);
+      const bar = document.getElementById("pin-dist-bar");
+      if (!bar) return;
+      if (d < 0.1) {
+        bar.textContent = (lang === "ar") ? "📍 موقعك الحالي GPS (0.0 كم)" : "📍 Votre position GPS actuelle (0.0 km)";
+        bar.style.color = "var(--hint)";
+      } else if (d > 15) {
+        bar.textContent = (lang === "ar")
+          ? `⚠️ بعيد جداً عن موقعك (${d.toFixed(1)} كم — الحد الأقصى 15 كم)`
+          : `⚠️ Trop loin de votre GPS (${d.toFixed(1)} km — max 15 km)`;
+        bar.style.color = "#ef4444";
+      } else {
+        bar.textContent = (lang === "ar")
+          ? `📍 المسافة عن موقعك : ${d.toFixed(1)} كم`
+          : `📍 Distance de votre position : ${d.toFixed(1)} km`;
+        bar.style.color = "#4ade80";
+      }
+    }
+
+    function initReportMap() {
+      pinLat = userLat; pinLon = userLon;
+      if (!reportMap) {
+        reportMap = L.map("report-map", { zoomControl: false }).setView([pinLat, pinLon], 13);
+        L.tileLayer("https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png").addTo(reportMap);
+        pinMarker = L.marker([pinLat, pinLon], { draggable: true }).addTo(reportMap);
+        pinMarker.on("dragend", () => {
+          const pos = pinMarker.getLatLng();
+          pinLat = pos.lat; pinLon = pos.lng;
+          haptic("light");
+          updatePinDist();
+        });
+        reportMap.on("click", (e) => {
+          pinLat = e.latlng.lat; pinLon = e.latlng.lng;
+          pinMarker.setLatLng([pinLat, pinLon]);
+          haptic("light");
+          updatePinDist();
+        });
+      } else {
+        reportMap.setView([pinLat, pinLon], 13);
+        pinMarker.setLatLng([pinLat, pinLon]);
+      }
+      updatePinDist();
+      setTimeout(() => reportMap.invalidateSize(), 200);
+    }
+
     function applyLang() {
       const t = i18n[lang];
       document.documentElement.lang = lang;
@@ -556,9 +579,6 @@
       document.getElementById("rep-title").textContent = t.repTitle;
       document.getElementById("rep-desc").textContent = t.repDesc;
       document.getElementById("btn-report-txt").textContent = t.btnRep;
-      document.getElementById("btn-pin-toggle").textContent = t.btnPinToggle;
-      document.getElementById("pin-hint").textContent = t.pinHint;
-      document.getElementById("btn-pin-txt").textContent = t.btnPinTxt;
       document.getElementById("emerg-title").textContent = t.emergTitle;
       document.getElementById("call-pc").textContent = t.callPc;
       document.getElementById("call-df").textContent = t.callDf;
@@ -575,6 +595,7 @@
       document.getElementById("nav-rep").textContent = t.navRep;
       document.getElementById("nav-alerts").textContent = t.navAlerts;
       document.getElementById("nav-prev").textContent = t.navPrev;
+      updatePinDist();
       renderAlertsFeed();
     }
 
@@ -596,34 +617,7 @@
         setTimeout(() => map.invalidateSize(), 200);
         loadDashboard();
       }
-      if (name === "report" && reportMap) setTimeout(() => reportMap.invalidateSize(), 200);
-    }
-
-    function togglePinpointMap() {
-      haptic("medium");
-      const box = document.getElementById("pinpoint-box");
-      const opening = box.style.display === "none";
-      box.style.display = opening ? "block" : "none";
-      if (opening) {
-        pinLat = userLat; pinLon = userLon;
-        if (!reportMap) {
-          reportMap = L.map("report-map", { zoomControl: false }).setView([pinLat, pinLon], 12);
-          L.tileLayer("https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png").addTo(reportMap);
-          pinMarker = L.marker([pinLat, pinLon], { draggable: true }).addTo(reportMap);
-          pinMarker.on("dragend", () => {
-            const pos = pinMarker.getLatLng();
-            pinLat = pos.lat; pinLon = pos.lng;
-          });
-          reportMap.on("click", (e) => {
-            pinLat = e.latlng.lat; pinLon = e.latlng.lng;
-            pinMarker.setLatLng([pinLat, pinLon]);
-          });
-        } else {
-          reportMap.setView([pinLat, pinLon], 12);
-          pinMarker.setLatLng([pinLat, pinLon]);
-        }
-        setTimeout(() => reportMap.invalidateSize(), 200);
-      }
+      if (name === "report") initReportMap();
     }
 
     function renderMapPins(hotspots, reports) {
@@ -780,8 +774,29 @@
       );
     }
 
-    async function submitReportCoords(lat, lon) {
+    async function sendUnifiedReport() {
+      haptic("medium");
       const box = document.getElementById("report-status");
+      box.style.display = "block";
+
+      const distFromUser = getDistanceKm(userLat, userLon, pinLat, pinLon);
+      if (distFromUser > 15) {
+        haptic("error");
+        box.style.background = "#fee2e2";
+        box.style.color = "#991b1b";
+        box.textContent = (lang === "ar")
+          ? "⚠️ لا يمكنك الإبلاغ عن نقطة تبعد أكثر من 15 كم عن موقعك الحالي."
+          : "⚠️ Impossible de signaler un point à plus de 15 km de votre position GPS.";
+        return;
+      }
+
+      box.style.background = "#fef3c7";
+      box.style.color = "#92400e";
+      box.textContent = (lang === "ar") ? "⏳ جاري إرسال البلاغ والتحقق..." : "⏳ Envoi et vérification en cours...";
+
+      const lat = pinLat.toFixed(5);
+      const lon = pinLon.toFixed(5);
+
       try {
         const res = await fetch(API_REP_URL, {
           method: "POST",
@@ -817,33 +832,6 @@
         box.style.color = "#991b1b";
         box.textContent = (lang === "ar") ? "❌ تعذر الاتصال بالخادم." : "❌ Erreur de connexion au serveur.";
       }
-    }
-
-    function sendGpsReport(usePinned) {
-      haptic("medium");
-      const box = document.getElementById("report-status");
-      box.style.display = "block";
-      box.style.background = "#fef3c7";
-      box.style.color = "#92400e";
-      box.textContent = (lang === "ar") ? "⏳ جاري إرسال البلاغ والتحقق..." : "⏳ Envoi GPS et vérification en cours...";
-
-      if (usePinned) {
-        submitReportCoords(pinLat.toFixed(5), pinLon.toFixed(5));
-        return;
-      }
-
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          submitReportCoords(pos.coords.latitude.toFixed(5), pos.coords.longitude.toFixed(5));
-        },
-        () => {
-          haptic("error");
-          box.style.background = "#fee2e2";
-          box.style.color = "#991b1b";
-          box.textContent = (lang === "ar") ? "❌ يرجى تفعيل GPS والمحاولة مجدداً." : "❌ Veuillez activer le GPS et réessayer.";
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
     }
 
     setInterval(loadDashboard, 60000);
