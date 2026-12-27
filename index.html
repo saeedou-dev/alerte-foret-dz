@@ -6,7 +6,7 @@
   <title>Alerte Forêt DZ — حارس الغابة</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com//leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --bg: var(--tg-theme-bg-color, #f4f6f8);
@@ -231,8 +231,8 @@
       }
     };
 
-    const map = L.map("map").setView([userLat, userLon], 7);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        const map = L.map("map").setView([userLat, userLon], 8);
+    L.tileLayer("https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap"
     }).addTo(map);
     let markersLayer = L.layerGroup().addTo(map);
@@ -275,12 +275,29 @@
       document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
       document.getElementById("tab-" + name).classList.add("active");
       el.classList.add("active");
-      if (name === "map") setTimeout(() => map.invalidateSize(), 150);
+      if (name === "map") setTimeout(() => map.invalidateSize(), 200);
+    }
+
+    function renderMapPins(hotspots, reports) {
+      markersLayer.clearLayers();
+      map.setView([userLat, userLon], 10);
+      setTimeout(() => map.invalidateSize(), 250);
+      L.circle([userLat, userLon], { radius: userRadius * 1000, color: "#15803d", fillOpacity: 0.1 }).addTo(markersLayer);
+      L.marker([userLat, userLon]).addTo(markersLayer).bindPopup("📍 Votre zone");
+
+      (hotspots || []).forEach(h => {
+        L.circleMarker([h.lat, h.lon], { radius: 7, color: "#dc2626", fillColor: "#ef4444", fillOpacity: 0.85 })
+          .addTo(markersLayer).bindPopup(`🛰️ NASA FIRMS<br>FRP: ${h.frp} MW<br>${h.date}`);
+      });
+      (reports || []).forEach(r => {
+        L.circleMarker([r.lat, r.lon], { radius: 7, color: "#ea580c", fillColor: "#f97316", fillOpacity: 0.85 })
+          .addTo(markersLayer).bindPopup(`👥 Signalement vérifié`);
+      });
     }
 
     async function loadWeather() {
       try {
-        const weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + userLat + "&longitude=" + userLon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m";
+        const weatherUrl = "https://api.open-meteo." + "com/v1/forecast?latitude=" + userLat + "&longitude=" + userLon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m";
         const res = await fetch(weatherUrl);
         const data = await res.json();
         const c = data.current || {};
@@ -303,38 +320,35 @@
     }
 
     async function loadDashboard() {
+      let cachedHotspots = [], cachedReports = [];
       try {
         const res = await fetch(`${API_GET_URL}?chat_id=${chatId}`);
         const data = await res.json();
-        if (data.user) {
+        cachedHotspots = data.hotspots || [];
+        cachedReports = data.reports || [];
+        if (data.user && data.user.chat_id) {
           userLat = parseFloat(data.user.lat) || userLat;
           userLon = parseFloat(data.user.lon) || userLon;
           userRadius = parseFloat(data.user.radius_km) || 10;
           if (data.user.lang) lang = data.user.lang;
         }
-        applyLang();
         document.getElementById("stat-rad").textContent = userRadius + " km";
-        document.getElementById("stat-sat").textContent = (data.hotspots || []).length;
-        document.getElementById("stat-rep").textContent = (data.reports || []).length;
+        document.getElementById("stat-sat").textContent = cachedHotspots.length;
+        document.getElementById("stat-rep").textContent = cachedReports.length;
+      } catch (e) {}
 
-        markersLayer.clearLayers();
-        map.setView([userLat, userLon], 9);
-        setTimeout(() => map.invalidateSize(), 300);
-        L.circle([userLat, userLon], { radius: userRadius * 1000, color: "#15803d", fillOpacity: 0.08 }).addTo(markersLayer);
-        L.marker([userLat, userLon]).addTo(markersLayer).bindPopup("📍 Votre zone");
-
-        (data.hotspots || []).forEach(h => {
-          L.circleMarker([h.lat, h.lon], { radius: 7, color: "#dc2626", fillColor: "#ef4444", fillOpacity: 0.85 })
-            .addTo(markersLayer).bindPopup(`🛰️ NASA FIRMS<br>FRP: ${h.frp} MW<br>${h.date}`);
-        });
-        (data.reports || []).forEach(r => {
-          L.circleMarker([r.lat, r.lon], { radius: 7, color: "#ea580c", fillColor: "#f97316", fillOpacity: 0.85 })
-            .addTo(markersLayer).bindPopup(`👥 Signalement vérifié`);
-        });
-      } catch (e) {
-        applyLang();
-      }
+      applyLang();
+      renderMapPins(cachedHotspots, cachedReports);
       loadWeather();
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition((pos) => {
+          userLat = pos.coords.latitude;
+          userLon = pos.coords.longitude;
+          renderMapPins(cachedHotspots, cachedReports);
+          loadWeather();
+        }, () => {}, { timeout: 6000 });
+      }
     }
 
     function sendGpsReport() {
@@ -372,3 +386,4 @@
   </script>
 </body>
 </html>
+
