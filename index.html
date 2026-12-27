@@ -685,7 +685,7 @@ function focusIncident(lat, lon) {
             <div style="font-weight:700; font-size:13px;">${item.type} — <span dir="ltr">${item.dist.toFixed(1)} km</span></div>
             <div class="feed-meta">${item.detail}</div>
           </div>
-          <a href="${gUrl}" target="_blank" rel="noopener noreferrer" class="map-link">${t.viewMap} ↗</a>
+         <button onclick="focusIncident(${item.lat}, ${item.lon})" class="map-link" style="border:none; cursor:pointer;">${t.viewMap} ↗</button>
         </div>`;
       }).join("");
     }
