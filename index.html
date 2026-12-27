@@ -202,7 +202,7 @@
   <div class="header">
     <div>
       <h1 id="hdr-title">🌲 Alerte Forêt DZ</h1>
-      <p id="hdr-sub">Surveillance Satellite & Citoyenne</p>
+      <p id="hdr-sub">Alerte & Prévention Feux</p>
     </div>
     <button class="pill-btn" onclick="haptic('medium'); toggleLang()" id="lang-btn">🇩🇿 العربية</button>
   </div>
@@ -222,7 +222,7 @@
         <span id="wel-title">👋 Bienvenue sur Alerte Forêt DZ !</span>
       </div>
       <p id="wel-desc" style="font-size: 12.5px; color: var(--hint); line-height: 1.5;">
-        Activez votre position GPS et votre rayon de surveillance pour recevoir les alertes satellites et citoyens en temps réel.
+        Choisissez votre zone pour être alerté en cas de feu à proximité
       </p>
       <div class="slider-row">
         <span style="font-size: 12px; font-weight: 700;" id="lbl-slider">Rayon :</span>
@@ -286,9 +286,9 @@
   <div id="tab-report" class="page">
     <div class="card">
       <div class="card-title" id="rep-title">🔥 Signaler une fumée ou un départ de feu</div>
-      <p id="rep-desc" style="font-size: 12.5px; color: var(--hint); line-height: 1.5;">
-        Le marqueur est placé sur votre position GPS. Déplacez-le sur la carte si la fumée est au loin (max 15 km) :
-      </p>
+    <p id="rep-desc" style="font-size: 12.5px; color: var(--hint); line-height: 1.5;">
+  Signalez une fumée ou un feu pour alerter rapidement les secours et les habitants voisins (max 15 km) :
+</p>
       <div id="report-map"></div>
       <div id="pin-dist-bar" style="font-size: 12px; font-weight: 700; color: var(--hint); margin-top: 8px; text-align: center;">
         📍 Votre position GPS actuelle (0.0 km)
@@ -319,7 +319,7 @@
   <div id="tab-alerts" class="page">
     <div class="card">
       <div class="card-title">
-        <span id="feed-title">🛰️ Détections Satellites & Citoyens (24h)</span>
+       <span id="feed-title">🚨 Alertes incendie à proximité (24h)</span>
       </div>
       <p id="feed-sub" style="font-size: 12.5px; color: var(--hint); margin-bottom: 8px;">
         Triées par distance depuis votre position enregistrée.
@@ -416,9 +416,9 @@
 
     const i18n = {
       fr: {
-        dir: "ltr", langBtn: "🇩🇿 العربية", title: "🌲 Alerte Forêt DZ", sub: "Surveillance Satellite & Citoyenne",
+        dir: "ltr", langBtn: "🇩🇿 العربية", title: "🌲 Alerte Forêt DZ", sub: "Alerte & Prévention Feux",
         welTitle: `👋 Bienvenue ${userName} !`,
-        welDesc: "Activez votre position GPS et votre rayon de surveillance pour recevoir les alertes satellites et citoyens en temps réel.",
+        welDesc: "Choisissez votre zone pour être alerté en cas de feu à proximité",
         lblSlider: "Rayon :", btnAct: "Activer / Enregistrer ma zone", editZone: "Modifier",
         activeBar: (lat, lon, r) => `✅ Surveillance active (${lat.toFixed(3)}, ${lon.toFixed(3)} • ${r} km)`,
         syncLive: "🟢 Synchronisé en direct",
@@ -426,10 +426,10 @@
         sat: "Feux (24h)", rep: "Signalements", rad: "Votre zone",
         wTitle: "🌡️ Indice Météo Feux (En direct)", temp: "Température", hum: "Humidité", wind: "Vent & Sens",
         repTitle: "🔥 Signaler une fumée ou un départ de feu",
-        repDesc: "Le marqueur est placé sur votre position GPS. Déplacez-le sur la carte si la fumée est au loin (max 15 km) :",
+        repDesc: "Signalez une fumée ou un feu pour alerter rapidement les secours et les habitants voisins (max 15 km) :",
         btnRep: "Envoyer le signalement",
         emergTitle: "📞 Numéros d'urgence (Appel direct)", callPc: "🚒 Protection Civile", callDf: "🌲 Conservation des Forêts",
-        feedTitle: "🛰️ Détections Satellites & Citoyens (24h)", feedSub: "Triées par distance depuis votre position enregistrée.",
+        feedTitle: "🚨 Alertes incendie à proximité (24h)",
         noAlerts: "✅ Aucun foyer actif détecté en ce moment.", viewMap: "Voir carte",
         rule30Title: "⚠️ La Règle Météo 30-30-30 (En direct)",
         rule30Desc: "Danger critique lorsque : <b>Température > 30°C</b>, <b>Humidité < 30%</b> et <b>Vent > 30 km/h</b>.",
@@ -445,9 +445,9 @@
         low: "🟢 RISQUE FAIBLE", med: "🟠 RISQUE ÉLEVÉ", high: "🔴 RISQUE EXTRÊME"
       },
       ar: {
-        dir: "rtl", langBtn: "🇫🇷 Français", title: "🌲 حارس الغابة DZ", sub: "مراقبة بالأقمار الصناعية وتبليغ المواطنين",
+        dir: "rtl", langBtn: "🇫🇷 Français", title: "🌲 حارس الغابة DZ", sub: "تنبيه والوقاية من الحرائق",
         welTitle: `👋 مرحباً بك ${userName} في حارس الغابة !`,
-        welDesc: "فعّل موقعك الجغرافي ونطاق المراقبة لتلقي تنبيهات الأقمار الصناعية والمواطنين تلقائياً.",
+        welDesc: "حدد منطقتك ليصلك تنبيه فوري عند وجود حريق بالقرب منك.",
         lblSlider: "النطاق :", btnAct: "تفعيل / حفظ منطقتي", editZone: "تعديل",
         activeBar: (lat, lon, r) => `✅ المراقبة مفعّلة (${lat.toFixed(3)}, ${lon.toFixed(3)} • ${r} كم)`,
         syncLive: "🟢 محدّث تلقائياً الآن",
@@ -455,10 +455,10 @@
         sat: "حرائق (24 سا)", rep: "بلاغات السكان", rad: "نطاق منطقتك",
         wTitle: "🌡️ مؤشر خطر الحرائق (مباشر)", temp: "الحرارة", hum: "الرطوبة", wind: "الرياح والاتجاه",
         repTitle: "🔥 الإبلاغ عن دخان أو بداية حريق",
-        repDesc: "تم تحديد موقعك GPS تلقائياً. اسحب المؤشر على الخريطة إذا كان الدخان بعيداً (الحد الأقصى 15 كم) :",
+        repDesc: "أبلغ عن دخان أو حريق لتنبيه الحماية المدنية والسكان المجاورين بسرعة (الحد الأقصى 15 كم) :",
         btnRep: "إرسال البلاغ الآن",
         emergTitle: "📞 أرقام الطوارئ (اتصال مباشر)", callPc: "🚒 الحماية المدنية", callDf: "🌲 محافظة الغابات",
-        feedTitle: "🛰️ رصد الأقمار الصناعية والمواطنين (24 سا)", feedSub: "مرتبة حسب المسافة عن موقعك المسجل.",
+        feedTitle: "🚨 تنبيهات الحرائق القريبة (24 سا)",
         noAlerts: "✅ لا توجد بؤر حرائق نشطة حالياً.", viewMap: "عرض الخريطة",
         rule30Title: "⚠️ قاعدة الطقس 30-30-30 (مباشر)",
         rule30Desc: "خطر حرج عند اجتماع : <b>حرارة > 30°C</b>، <b>رطوبة < 30%</b> و <b>رياح > 30 كم/سا</b>.",
