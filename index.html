@@ -286,7 +286,7 @@
   </div>
 
   <script>
-      setTimeout(() => document.getElementById("splash")?.classList.add("hide"), 1850);
+    setTimeout(() => document.getElementById("splash")?.classList.add("hide"), 1850);
     const BASE_WEBHOOK = "https://n8n.safahatt." + "com/webhook/";
     const API_GET_URL = BASE_WEBHOOK + "alerte-foret-data";
     const API_SUB_URL = BASE_WEBHOOK + "alerte-foret-subscribe";
@@ -586,6 +586,13 @@
               body: JSON.stringify({ chat_id: chatId, lat, lon, lang })
             });
             const data = await res.json();
+            if (data.blocked) {
+  box.style.background = "#fee2e2";
+  box.style.color = "#991b1b";
+  box.innerHTML = data.message;
+  return;
+}
+
             if (data.status === "verified") {
               box.style.background = "#fee2e2";
               box.style.color = "#991b1b";
