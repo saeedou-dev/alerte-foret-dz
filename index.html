@@ -319,6 +319,7 @@
 
         markersLayer.clearLayers();
         map.setView([userLat, userLon], 9);
+        setTimeout(() => map.invalidateSize(), 300);
         L.circle([userLat, userLon], { radius: userRadius * 1000, color: "#15803d", fillOpacity: 0.08 }).addTo(markersLayer);
         L.marker([userLat, userLon]).addTo(markersLayer).bindPopup("📍 Votre zone");
 
