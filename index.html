@@ -7,7 +7,7 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <style>
+ <style>
     :root {
       --bg: var(--tg-theme-bg-color, #0f172a);
       --card: var(--tg-theme-secondary-bg-color, #1e293b);
@@ -68,25 +68,22 @@
       background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 11px;
       border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     }
-    .welcome-card {
-      background: linear-gradient(135deg, rgba(22,163,74,0.16), rgba(20,83,45,0.08));
-      border: 1px solid rgba(22,163,74,0.38);
-    }
 
-    .active-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: rgba(22,163,74,0.15); border: 1px solid rgba(22,163,74,0.4);
-      padding: 10px 13px; border-radius: 14px; margin-bottom: 11px; font-size: 12.5px; font-weight: 700;
+    /* GPS FALLBACK BANNER (ONLY SHOWN IF GPS DENIED) */
+    .gps-warn-bar {
+      display: none; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(234, 88, 12, 0.18); border: 1px solid rgba(234, 88, 12, 0.45);
+      padding: 10px 13px; border-radius: 14px; margin-bottom: 11px; font-size: 12px; font-weight: 700;
     }
-    .edit-pill {
-      background: var(--primary); color: #fff; border: none; padding: 6px 11px;
-      border-radius: 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    .gps-retry-btn {
+      background: #ea580c; color: #fff; border: none; padding: 6px 11px;
+      border-radius: 10px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
 
     .card-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
 
     .map-wrap { position: relative; border-radius: 13px; overflow: hidden; }
-    #map { height: 315px; width: 100%; z-index: 1; }
+    #map { height: 345px; width: 100%; z-index: 1; }
     #report-map { height: 215px; width: 100%; border-radius: 12px; z-index: 1; margin-top: 10px; }
     .layer-bar {
       position: absolute; top: 10px; right: 10px; z-index: 500;
@@ -99,7 +96,23 @@
     }
     .layer-btn.active { background: #16a34a; color: #fff; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .recenter-btn {
+      position: absolute; bottom: 10px; right: 10px; z-index: 500;
+      background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.18); color: #fff;
+      width: 34px; height: 34px; border-radius: 10px; font-size: 15px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+
+    /* INLINE RADIUS CONTROL BAR */
+    .inline-radius {
+      display: flex; align-items: center; gap: 10px; margin-top: 10px;
+      background: var(--bg); padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    input[type="range"] { flex: 1; accent-color: #16a34a; height: 6px; cursor: pointer; }
+    .rad-tag { background: var(--primary-light); color: #4ade80; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 9px; min-width: 60px; text-align: center; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 9px; }
     .stat-box { background: var(--bg); padding: 10px 6px; border-radius: 12px; text-align: center; border: 1px solid var(--border); cursor: pointer; }
     .stat-box:active { transform: scale(0.97); }
     .stat-val { font-size: 15px; font-weight: 800; color: var(--primary); }
@@ -113,21 +126,12 @@
     .risk-med { background: #ffedd5; color: #9a3412; }
     .risk-high { background: #fee2e2; color: #991b1b; }
 
-    .slider-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-    input[type="range"] { flex: 1; accent-color: #16a34a; height: 6px; cursor: pointer; }
-    .rad-tag { background: var(--primary-light); color: #4ade80; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 10px; min-width: 58px; text-align: center; }
-
-    .btn-green {
-      width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 14px; font-weight: 800;
-      color: #fff; background: linear-gradient(135deg, #16a34a, #15803d); cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px;
-    }
     .btn-primary {
       width: 100%; padding: 15px; border: none; border-radius: 14px; font-size: 15px; font-weight: 800;
       color: #fff; background: linear-gradient(135deg, #dc2626, #b91c1c); cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 14px rgba(220,38,38,0.32);
     }
-    .btn-primary:active, .btn-green:active { transform: scale(0.98); }
+    .btn-primary:active { transform: scale(0.98); }
 
     .btn-call {
       display: flex; justify-content: space-between; align-items: center; text-decoration: none;
@@ -204,32 +208,11 @@
     <button class="pill-btn" onclick="haptic('medium'); toggleLang()" id="lang-btn">🇩🇿 العربية</button>
   </div>
 
-  <!-- TAB 1: LIVE MAP & ZONE SETUP -->
+  <!-- TAB 1: LIVE MAP & AUTOMATIC ZONE -->
   <div id="tab-map" class="page active">
-    <div id="active-bar" class="active-bar" style="display: none;">
-      <div>
-        <div id="active-bar-txt">✅ Protection active</div>
-        <div id="sync-lbl" style="font-size: 11px; opacity: 0.78; margin-top: 2px;">🟢 Synchronisé en direct</div>
-      </div>
-      <button class="edit-pill" onclick="toggleWelcomeCard(true)" id="btn-edit-zone">Modifier</button>
-    </div>
-
-    <div id="welcome-card" class="card welcome-card">
-      <div class="card-title">
-        <span id="wel-title">👋 Bienvenue sur Alerte Forêt DZ !</span>
-      </div>
-      <p id="wel-desc" style="font-size: 12.5px; color: var(--hint); line-height: 1.5;">
-        Activez votre position pour recevoir les alertes incendie près de chez vous.
-      </p>
-      <div class="slider-row">
-        <span style="font-size: 12px; font-weight: 700;" id="lbl-slider">Rayon :</span>
-        <input type="range" id="rad-slider" min="5" max="50" step="5" value="10" oninput="updateRadiusPreview(this.value)" />
-        <span class="rad-tag" id="rad-val-tag">10 km</span>
-      </div>
-      <button class="btn-green" onclick="activateMyZone()" id="btn-activate">
-        <span>📍</span> <span id="btn-act-txt">Activer / Enregistrer ma zone</span>
-      </button>
-      <div id="sub-status" class="status-box"></div>
+    <div id="gps-warn-bar" class="gps-warn-bar">
+      <span id="gps-warn-txt">📍 Activez le GPS pour centrer sur votre position</span>
+      <button class="gps-retry-btn" onclick="autoLocateAndSync()" id="gps-retry-btn">Activer</button>
     </div>
 
     <div class="card" style="padding: 10px;">
@@ -239,8 +222,17 @@
           <button class="layer-btn" onclick="setMapLayer('sat', this)" id="lyr-sat">🛰️ Satellite</button>
           <button class="layer-btn" onclick="setMapLayer('dark', this)" id="lyr-dark">🌑 Sombre</button>
         </div>
+        <button class="recenter-btn" onclick="autoLocateAndSync()" title="Recentrer">🎯</button>
         <div id="map"></div>
       </div>
+
+      <!-- INLINE RADIUS ADJUSTER -->
+      <div class="inline-radius">
+        <span style="font-size: 12px; font-weight: 800; white-space: nowrap;" id="lbl-slider">🛡️ Rayon d'alerte :</span>
+        <input type="range" id="rad-slider" min="5" max="50" step="5" value="10" oninput="updateRadiusPreview(this.value)" onchange="saveZoneQuietly()" />
+        <span class="rad-tag" id="rad-val-tag">10 km</span>
+      </div>
+
       <div class="stats-grid">
         <div class="stat-box" onclick="switchTab('alerts')">
           <div class="stat-val" dir="ltr" id="stat-sat">0</div>
@@ -250,9 +242,9 @@
           <div class="stat-val" style="color: #ef4444;">🔥</div>
           <div class="stat-lbl" id="lbl-rep">Signaler un feu</div>
         </div>
-        <div class="stat-box" onclick="toggleWelcomeCard(true)">
-          <div class="stat-val" id="stat-rad">10 km</div>
-          <div class="stat-lbl" id="lbl-rad">Votre zone</div>
+        <div class="stat-box" onclick="document.getElementById('rad-slider').focus()">
+          <div class="stat-val" id="stat-sync">🟢</div>
+          <div class="stat-lbl" id="lbl-rad">Position active</div>
         </div>
       </div>
     </div>
@@ -341,7 +333,7 @@
         <div class="meter-track"><div id="m-hum-bar" class="meter-fill" style="width: 10%; background: #22c55e;"></div></div>
       </div>
       <div class="meter-row">
-        <div class="meter-hdr"><span id="m-wind-lbl">💨 Vent (danger à 30 km/h)</span><span id="m-wind-val">-- km/h</span></div>
+        <div class="meter-hdr"><span id="m-wind-lbl">💨 Vent (danger à 30 km/h)</span><span dir="ltr" id="m-wind-val">-- km/h</span></div>
         <div class="meter-track"><div id="m-wind-bar" class="meter-fill" style="width: 10%; background: #22c55e;"></div></div>
       </div>
     </div>
@@ -407,7 +399,7 @@
     let lang = (tgUser.language_code === "ar") ? "ar" : "fr";
     let userChoseLang = false;
     let userLat = 36.75, userLon = 3.05, userRadius = 10;
-    let isSubscribed = false;
+    let hasLiveGps = false;
     let latestHotspots = [], latestReports = [];
     let seenAlertCount = 0;
     let pinLat = 36.75, pinLon = 3.05, reportMap = null, pinMarker = null;
@@ -419,13 +411,10 @@
     const i18n = {
       fr: {
         dir: "ltr", langBtn: "🇩🇿 العربية", title: "🌲 Alerte Forêt DZ", sub: "Protection Citoyenne des Forêts",
-        welTitle: "👋 Bienvenue " + userName + " !",
-        welDesc: "Activez votre position pour recevoir les alertes incendie près de chez vous.",
-        lblSlider: "Rayon :", btnAct: "Activer / Enregistrer ma zone", editZone: "Modifier",
-        activeBar: function(r) { return "✅ Protection active • Rayon de " + r + " km"; },
-        syncLive: "🟢 Synchronisé en direct",
+        gpsWarn: "📍 Activez le GPS pour centrer sur votre position", gpsRetry: "Activer",
+        lblSlider: "🛡️ Rayon d'alerte :",
         lyrStreet: "🗺️ Plan", lyrSat: "🛰️ Satellite", lyrDark: "🌑 Sombre",
-        sat: "Alertes actives", rep: "Signaler un feu", rad: "Votre zone",
+        sat: "Alertes actives", rep: "Signaler un feu", rad: "Protection active",
         wTitle: "🌡️ Indice Météo Feux (En direct)", temp: "Température", hum: "Humidité", wind: "Vent & Sens",
         repTitle: "🔥 Signaler une fumée ou un départ de feu",
         repDesc: "Signalez une fumée ou un feu pour alerter rapidement les secours et les habitants voisins (max 15 km) :",
@@ -448,13 +437,10 @@
       },
       ar: {
         dir: "rtl", langBtn: "🇫🇷 Français", title: "🌲 حارس الغابة DZ", sub: "حماية الغابات وتبليغ المواطنين",
-        welTitle: "👋 مرحباً بك " + userName + " في حارس الغابة !",
-        welDesc: "فعّل موقعك لتلقي تنبيهات الحرائق القريبة منك فوراً.",
-        lblSlider: "النطاق :", btnAct: "تفعيل / حفظ منطقتي", editZone: "تعديل",
-        activeBar: function(r) { return "✅ الحماية مفعّلة • نطاق " + r + " كم"; },
-        syncLive: "🟢 محدّث تلقائياً الآن",
+        gpsWarn: "📍 فعّل GPS لتحديد موقعك تلقائياً على الخريطة", gpsRetry: "تفعيل",
+        lblSlider: "🛡️ نطاق التنبيه :",
         lyrStreet: "🗺️ خريطة", lyrSat: "🛰️ قمر صناعي", lyrDark: "🌑 ليلي",
-        sat: "تنبيهات نشطة", rep: "أبلغ عن حريق", rad: "نطاق منطقتك",
+        sat: "تنبيهات نشطة", rep: "أبلغ عن حريق", rad: "الحماية مفعّلة",
         wTitle: "🌡️ مؤشر خطر الحرائق (مباشر)", temp: "الحرارة", hum: "الرطوبة", wind: "الرياح والاتجاه",
         repTitle: "🔥 الإبلاغ عن دخان أو بداية حريق",
         repDesc: "أبلغ عن دخان أو حريق لتنبيه الحماية المدنية والسكان المجاورين بسرعة (الحد الأقصى 15 كم) :",
@@ -483,7 +469,7 @@
       dark: L.tileLayer("https://{s}.basemaps.cartocdn." + "com/dark_all/{z}/{x}/{y}{r}.png")
     };
 
-    const map = L.map("map", { zoomControl: false, attributionControl: false }).setView([userLat, userLon], 9);
+    const map = L.map("map", { zoomControl: false, attributionControl: false }).setView([userLat, userLon], 10);
     tileLayers.street.addTo(map);
     let currentLayer = tileLayers.street;
     let markersLayer = L.layerGroup().addTo(map);
@@ -495,13 +481,6 @@
       currentLayer.addTo(map);
       document.querySelectorAll(".layer-btn").forEach(function(b) { b.classList.remove("active"); });
       btn.classList.add("active");
-    }
-
-    function toggleWelcomeCard(show) {
-      haptic("light");
-      document.getElementById("welcome-card").style.display = show ? "block" : "none";
-      document.getElementById("active-bar").style.display = show ? "none" : "flex";
-      setTimeout(function() { map.invalidateSize(); }, 150);
     }
 
     function getDistanceKm(lat1, lon1, lat2, lon2) {
@@ -518,8 +497,43 @@
       haptic("light");
       userRadius = parseInt(val, 10);
       document.getElementById("rad-val-tag").textContent = formatDistUnit(userRadius);
-      document.getElementById("stat-rad").textContent = formatDistUnit(userRadius);
       renderMapPins(latestHotspots, latestReports);
+    }
+
+    async function saveZoneQuietly() {
+      try {
+        document.getElementById("stat-sync").textContent = "⏳";
+        await fetch(API_SUB_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, name: userName, lat: userLat, lon: userLon, radius_km: userRadius, lang: lang })
+        });
+        haptic("success");
+        document.getElementById("stat-sync").textContent = "🟢";
+      } catch (e) {
+        document.getElementById("stat-sync").textContent = "🟢";
+      }
+    }
+
+    function autoLocateAndSync() {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(
+        function(pos) {
+          hasLiveGps = true;
+          userLat = parseFloat(pos.coords.latitude.toFixed(5));
+          userLon = parseFloat(pos.coords.longitude.toFixed(5));
+          document.getElementById("gps-warn-bar").style.display = "none";
+          renderMapPins(latestHotspots, latestReports);
+          loadWeather();
+          saveZoneQuietly();
+        },
+        function() {
+          if (!hasLiveGps) {
+            document.getElementById("gps-warn-bar").style.display = "flex";
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
     }
 
     function updatePinDist() {
@@ -588,15 +602,10 @@
       document.getElementById("lang-btn").textContent = t.langBtn;
       document.getElementById("hdr-title").textContent = t.title;
       document.getElementById("hdr-sub").textContent = t.sub;
-      document.getElementById("wel-title").textContent = t.welTitle;
-      document.getElementById("wel-desc").textContent = t.welDesc;
+      document.getElementById("gps-warn-txt").textContent = t.gpsWarn;
+      document.getElementById("gps-retry-btn").textContent = t.gpsRetry;
       document.getElementById("lbl-slider").textContent = t.lblSlider;
       document.getElementById("rad-val-tag").textContent = formatDistUnit(userRadius);
-      document.getElementById("stat-rad").textContent = formatDistUnit(userRadius);
-      document.getElementById("btn-act-txt").textContent = t.btnAct;
-      document.getElementById("btn-edit-zone").textContent = t.editZone;
-      document.getElementById("active-bar-txt").textContent = t.activeBar(userRadius);
-      document.getElementById("sync-lbl").textContent = t.syncLive;
       document.getElementById("lyr-street").textContent = t.lyrStreet;
       document.getElementById("lyr-sat").textContent = t.lyrSat;
       document.getElementById("lyr-dark").textContent = t.lyrDark;
@@ -634,9 +643,9 @@
       userChoseLang = true;
       lang = (lang === "fr") ? "ar" : "fr";
       document.getElementById("report-status").style.display = "none";
-      document.getElementById("sub-status").style.display = "none";
       applyLang();
       loadWeather();
+      saveZoneQuietly();
     }
 
     function switchTab(name, el, skipAutoZoom) {
@@ -664,7 +673,7 @@
       map.setView([userLat, userLon], userRadius >= 30 ? 8 : 10);
       setTimeout(function() { map.invalidateSize(); }, 250);
       L.circle([userLat, userLon], { radius: userRadius * 1000, color: "#16a34a", fillOpacity: 0.12 }).addTo(markersLayer);
-      L.marker([userLat, userLon]).addTo(markersLayer).bindPopup("📍 Votre zone");
+      L.marker([userLat, userLon]).addTo(markersLayer).bindPopup("📍 Votre position");
 
       (hotspots || []).forEach(function(h) {
         L.circleMarker([h.lat, h.lon], { radius: 7, color: "#dc2626", fillColor: "#ef4444", fillOpacity: 0.85 })
@@ -763,13 +772,13 @@
         latestHotspots = data.hotspots || [];
         latestReports = data.reports || [];
         if (data.user && data.user.chat_id && data.user.lat) {
-          isSubscribed = true;
-          userLat = parseFloat(data.user.lat);
-          userLon = parseFloat(data.user.lon);
+          if (!hasLiveGps) {
+            userLat = parseFloat(data.user.lat);
+            userLon = parseFloat(data.user.lon);
+          }
           userRadius = parseFloat(data.user.radius_km) || 10;
           if (data.user.lang && !userChoseLang) lang = data.user.lang;
           document.getElementById("rad-slider").value = userRadius;
-          toggleWelcomeCard(false);
         }
         document.getElementById("stat-sat").textContent = latestHotspots.length + latestReports.length;
       } catch (e) {}
@@ -777,47 +786,6 @@
       applyLang();
       renderMapPins(latestHotspots, latestReports);
       loadWeather();
-    }
-
-    function activateMyZone() {
-      haptic("medium");
-      const box = document.getElementById("sub-status");
-      box.style.display = "block";
-      box.style.background = "#fef3c7";
-      box.style.color = "#92400e";
-      box.textContent = (lang === "ar") ? "⏳ جاري حفظ موقعك وتفعيل التنبيهات..." : "⏳ Enregistrement de votre position GPS...";
-
-      navigator.geolocation.getCurrentPosition(
-        async function(pos) {
-          userLat = parseFloat(pos.coords.latitude.toFixed(5));
-          userLon = parseFloat(pos.coords.longitude.toFixed(5));
-          try {
-            await fetch(API_SUB_URL, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ chat_id: chatId, name: userName, lat: userLat, lon: userLon, radius_km: userRadius, lang: lang })
-            });
-            haptic("success");
-            isSubscribed = true;
-            box.style.display = "none";
-            applyLang();
-            toggleWelcomeCard(false);
-            loadDashboard();
-          } catch (e) {
-            haptic("error");
-            box.style.background = "#fee2e2";
-            box.style.color = "#991b1b";
-            box.textContent = (lang === "ar") ? "❌ تعذر الحفظ في الخادم." : "❌ Erreur d'enregistrement.";
-          }
-        },
-        function() {
-          haptic("error");
-          box.style.background = "#fee2e2";
-          box.style.color = "#991b1b";
-          box.textContent = (lang === "ar") ? "❌ يرجى السماح بالوصول إلى GPS." : "❌ Veuillez autoriser l'accès GPS.";
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
     }
 
     async function sendUnifiedReport() {
@@ -882,6 +850,7 @@
 
     setInterval(loadDashboard, 60000);
     loadDashboard();
+    autoLocateAndSync();
   </script>
 </body>
 </html>
