@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Alerte Forêt DZ — حارس الغابة</title>
-   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
@@ -79,7 +79,7 @@
 
     .inline-radius {
       display: flex; align-items: center; gap: 10px; margin-top: 10px;
-      background: var(--bg); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
     }
     input[type="range"] { flex: 1; accent-color: #16a34a; height: 6px; cursor: pointer; }
     .rad-tag { background: var(--primary-light); color: #4ade80; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 9px; min-width: 60px; text-align: center; }
@@ -117,8 +117,35 @@
     }
     .card-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
 
+    /* DYNAMIC ZONE STATUS HERO CARD */
+    .hero-safe {
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.22), rgba(5, 46, 22, 0.35));
+      border: 1px solid rgba(74, 222, 128, 0.4);
+    }
+    .hero-danger {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(127, 29, 29, 0.42));
+      border: 1px solid rgba(248, 113, 113, 0.55);
+    }
+    .hero-top { display: flex; align-items: center; gap: 12px; }
+    .hero-ico {
+      width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .hero-title { font-size: 15px; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 3px; line-height: 1.4; }
+    .hero-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 11.5px; color: #94a3b8; font-weight: 700;
+    }
+    .hero-action-btn {
+      background: #ef4444; color: #fff; border: none; padding: 6px 12px;
+      border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+
     .map-wrap { position: relative; border-radius: 13px; overflow: hidden; }
-    #map { height: 390px; width: 100%; z-index: 1; }
+    #map { height: 375px; width: 100%; z-index: 1; }
     #report-map { height: 215px; width: 100%; border-radius: 12px; z-index: 1; margin-top: 10px; }
     .layer-bar {
       position: absolute; top: 10px; right: 10px; z-index: 500;
@@ -140,9 +167,9 @@
     }
 
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
-    .stat-box { background: var(--bg); padding: 12px 6px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+    .stat-box { background: var(--bg); padding: 10px 6px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
     .stat-val { font-size: 15px; font-weight: 800; color: var(--primary); }
-    .stat-lbl { font-size: 11px; color: var(--hint); margin-top: 3px; }
+    .stat-lbl { font-size: 11px; color: var(--hint); margin-top: 2px; }
 
     .risk-badge {
       display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 20px;
@@ -175,6 +202,15 @@
     .meter-track { width: 100%; height: 8px; background: var(--bg); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
     .meter-fill { height: 100%; border-radius: 8px; transition: width 0.4s ease; }
 
+    .feed-item {
+      display: flex; justify-content: space-between; align-items: center; padding: 11px;
+      background: var(--bg); border-radius: 12px; margin-top: 8px; border: 1px solid var(--border);
+    }
+    .feed-meta { font-size: 11.5px; color: var(--hint); margin-top: 3px; }
+    .map-link {
+      background: #dc2626; color: #fff; border: none; padding: 7px 11px;
+      border-radius: 10px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
     .rules-list { list-style: none; padding-inline-start: 2px; font-size: 13px; line-height: 1.85; color: var(--text); }
     .status-box { margin-top: 10px; padding: 11px; border-radius: 12px; font-size: 13px; display: none; line-height: 1.45; font-weight: 600; }
 
@@ -275,8 +311,25 @@
       <button class="pill-btn" onclick="haptic('medium'); toggleLang()" id="lang-btn">🇩🇿 العربية</button>
     </div>
   </div>
-  <!-- TAB 1: ACCUEIL (TEMP, HUMIDITY & WIND ONLY) -->
+
+  <!-- TAB 1: ACCUEIL (ZONE STATUS HERO + WEATHER + NEARBY ALERTS) -->
   <div id="tab-home" class="page active">
+    <!-- 1. DYNAMIC ZONE STATUS HERO CARD -->
+    <div id="zone-hero" class="card hero-safe">
+      <div class="hero-top">
+        <div class="hero-ico" id="hero-ico">🛡️</div>
+        <div>
+          <div class="hero-title" id="hero-title">Zone sécurisée • Aucun feu détecté</div>
+          <div class="hero-sub" id="hero-sub">Surveillance active dans un rayon de 10 km autour de vous.</div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <span id="hero-sync">🟢 Synchronisé en direct</span>
+        <button id="hero-btn" class="hero-action-btn" style="display: none;" onclick="jumpToNearestFire()">Voir carte</button>
+      </div>
+    </div>
+
+    <!-- 2. LIVE FIRE WEATHER INDEX -->
     <div class="card">
       <div class="card-title">
         <span id="weather-title">🌡️ Indice Météo Feux (En direct)</span>
@@ -296,6 +349,14 @@
           <div class="stat-lbl" id="lbl-wind">Vent &amp; Sens</div>
         </div>
       </div>
+    </div>
+
+    <!-- 3. NEARBY ACTIVE ALERTS CARD (SHOWN ONLY WHEN INCIDENTS EXIST) -->
+    <div id="home-alerts-card" class="card" style="display: none;">
+      <div class="card-title">
+        <span id="feed-title">🚨 Alertes incendie à proximité (24h)</span>
+      </div>
+      <div id="alerts-feed-list"></div>
     </div>
   </div>
 
@@ -430,6 +491,7 @@
     let userChoseLang = false;
     let userLat = 36.75, userLon = 3.05, userRadius = 10;
     let latestHotspots = [], latestReports = [];
+    let nearestFireCoords = null;
     let pinLat = 36.75, pinLon = 3.05, reportMap = null, pinMarker = null, obMap = null;
 
     function formatDistUnit(val) {
@@ -458,6 +520,13 @@
         ob4Sub: "À quelle distance autour de vous souhaitez-vous être informé des anomalies ?",
         ob4Finish: "✅ Activer ma protection",
         ob4Saving: "⏳ Activation de votre zone d'alerte...",
+        safeTitle: "Zone sécurisée • Aucun feu détecté",
+        safeSub: function(r) { return "Surveillance active dans un rayon de " + r + " km autour de vous."; },
+        dangerTitle: function(n) { return n + (n > 1 ? " alertes actives dans votre zone !" : " alerte active dans votre zone !"); },
+        dangerSub: function(d) { return "Foyer le plus proche détecté à " + d + " km de votre position."; },
+        syncLive: "🟢 Synchronisé en direct",
+        feedTitle: "🚨 Alertes incendie à proximité (24h)",
+        viewMap: "Voir carte",
         lblSlider: "🛡️ Rayon d'alerte :",
         lyrStreet: "🗺️ Plan", lyrSat: "🛰️ Satellite", lyrDark: "🌑 Sombre",
         wTitle: "🌡️ Indice Météo Feux (En direct)", temp: "Température", hum: "Humidité", wind: "Vent & Sens",
@@ -499,6 +568,13 @@
         ob4Sub: "ما هي المسافة حولك التي تود تلقي تنبيهات الحرائق ضمنها؟",
         ob4Finish: "✅ تفعيل الحماية الآن",
         ob4Saving: "⏳ جاري حفظ إعداداتك وتفعيل التنبيهات...",
+        safeTitle: "منطقتك آمنة • لا توجد حرائق",
+        safeSub: function(r) { return "المراقبة نشطة ضمن نطاق " + r + " كم حول موقعك."; },
+        dangerTitle: function(n) { return "تنبيه: " + n + " بؤر حرائق نشطة في منطقتك !"; },
+        dangerSub: function(d) { return "أقرب بؤرة تم رصدها تبعد " + d + " كم عن موقعك."; },
+        syncLive: "🟢 محدّث تلقائياً الآن",
+        feedTitle: "🚨 تنبيهات الحرائق القريبة (24 سا)",
+        viewMap: "عرض الخريطة",
         lblSlider: "🛡️ نطاق التنبيه :",
         lyrStreet: "🗺️ خريطة", lyrSat: "🛰️ قمر صناعي", lyrDark: "🌑 ليلي",
         wTitle: "🌡️ مؤشر خطر الحرائق (مباشر)", temp: "الحرارة", hum: "الرطوبة", wind: "الرياح والاتجاه",
@@ -677,6 +753,7 @@
       userRadius = parseInt(val, 10);
       const tag = document.getElementById("rad-val-tag");
       if (tag) tag.textContent = formatDistUnit(userRadius);
+      renderZoneStatusAndAlerts();
       renderMapPins(latestHotspots, latestReports);
     }
 
@@ -707,10 +784,73 @@
       navigator.geolocation.getCurrentPosition(function(pos) {
         userLat = parseFloat(pos.coords.latitude.toFixed(5));
         userLon = parseFloat(pos.coords.longitude.toFixed(5));
+        renderZoneStatusAndAlerts();
         renderMapPins(latestHotspots, latestReports);
         loadWeather();
         saveZoneQuietly();
       });
+    }
+
+    function focusIncident(lat, lon) {
+      haptic("medium");
+      switchTab("map", document.getElementById("nav-btn-map"));
+      setTimeout(function() {
+        map.setView([lat, lon], 14);
+        map.invalidateSize();
+      }, 240);
+    }
+
+    function jumpToNearestFire() {
+      if (nearestFireCoords) {
+        focusIncident(nearestFireCoords.lat, nearestFireCoords.lon);
+      }
+    }
+
+    function renderZoneStatusAndAlerts() {
+      const t = i18n[lang];
+      const combined = [
+        ...latestHotspots.map(function(h) {
+          return { type: "🔥 Foyer détecté", lat: parseFloat(h.lat), lon: parseFloat(h.lon), detail: h.date, dist: getDistanceKm(userLat, userLon, parseFloat(h.lat), parseFloat(h.lon)) };
+        }),
+        ...latestReports.map(function(r) {
+          return { type: "👥 Signalement citoyen", lat: parseFloat(r.lat), lon: parseFloat(r.lon), detail: r.verified_by || "vérifié", dist: getDistanceKm(userLat, userLon, parseFloat(r.lat), parseFloat(r.lon)) };
+        })
+      ].sort(function(a, b) { return a.dist - b.dist; });
+
+      const inRadius = combined.filter(function(item) { return item.dist <= userRadius; });
+      const hero = document.getElementById("zone-hero");
+      const heroIco = document.getElementById("hero-ico");
+      const heroTitle = document.getElementById("hero-title");
+      const heroSub = document.getElementById("hero-sub");
+      const heroBtn = document.getElementById("hero-btn");
+
+      if (inRadius.length > 0) {
+        nearestFireCoords = { lat: inRadius[0].lat, lon: inRadius[0].lon };
+        hero.className = "card hero-danger";
+        heroIco.textContent = "🚨";
+        heroTitle.textContent = t.dangerTitle(inRadius.length);
+        heroSub.textContent = t.dangerSub(inRadius[0].dist.toFixed(1));
+        heroBtn.style.display = "inline-block";
+        heroBtn.textContent = t.viewMap;
+      } else {
+        nearestFireCoords = null;
+        hero.className = "card hero-safe";
+        heroIco.textContent = "🛡️";
+        heroTitle.textContent = t.safeTitle;
+        heroSub.textContent = t.safeSub(userRadius);
+        heroBtn.style.display = "none";
+      }
+
+      const alertsCard = document.getElementById("home-alerts-card");
+      const listEl = document.getElementById("alerts-feed-list");
+      if (combined.length === 0) {
+        alertsCard.style.display = "none";
+      } else {
+        alertsCard.style.display = "block";
+        listEl.innerHTML = combined.slice(0, 5).map(function(item) {
+          return "<div class='feed-item'><div><div style='font-weight:700; font-size:13px;'>" + item.type + " — <span>" + formatDistUnit(item.dist.toFixed(1)) + "</span></div><div class='feed-meta'>" + item.detail + "</div></div><button onclick='focusIncident(" + item.lat + ", " + item.lon + ")' class='map-link'>" + t.viewMap + "</button></div>";
+        }).join("");
+      }
     }
 
     function updatePinDist() {
@@ -766,6 +906,8 @@
       document.getElementById("lang-btn").textContent = t.langBtn;
       document.getElementById("hdr-title").textContent = t.title;
       document.getElementById("hdr-sub").textContent = t.sub;
+      document.getElementById("hero-sync").textContent = t.syncLive;
+      document.getElementById("feed-title").textContent = t.feedTitle;
       document.getElementById("lbl-slider").textContent = t.lblSlider;
       document.getElementById("rad-val-tag").textContent = formatDistUnit(userRadius);
       document.getElementById("lyr-street").textContent = t.lyrStreet;
@@ -793,6 +935,7 @@
       document.getElementById("nav-rep").textContent = t.navRep;
       document.getElementById("nav-prev").textContent = t.navPrev;
       updatePinDist();
+      renderZoneStatusAndAlerts();
     }
 
     function toggleLang() {
@@ -821,7 +964,7 @@
       if (name === "report") initReportMap();
     }
 
-    function renderMapPins(hotspots, reports) {
+       function renderMapPins(hotspots, reports) {
       markersLayer.clearLayers();
       map.setView([userLat, userLon], userRadius >= 30 ? 8 : 10);
       L.circle([userLat, userLon], { radius: userRadius * 1000, color: "#16a34a", fillOpacity: 0.12 }).addTo(markersLayer);
@@ -981,4 +1124,6 @@
   </script>
 </body>
 </html>
+
+
 
