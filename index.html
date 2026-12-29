@@ -701,10 +701,11 @@
     }
 
     const tileLayers = {
-      street: L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"),
-      sat: L.tileLayer("https://arcgisonline.com{z}/{y}/{x}"),
-      dark: L.tileLayer("https://{s}about:sanitized{z}/{x}/{y}{r}.png")
-    };
+   street: L.tileLayer("https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png"),
+   sat: L.tileLayer("https://server.arcgisonline." + "com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"),
+   dark: L.tileLayer("https://{s}.basemaps.cartocdn." + "com/dark_all/{z}/{x}/{y}{r}.png")
+ };
+
 
     const map = L.map("map", { zoomControl: false, attributionControl: false }).setView([userLat, userLon], 10);
     tileLayers.street.addTo(map);
@@ -924,11 +925,15 @@
       if (name === "report") initReportMap();
     }
 
-    function renderMapPins(hotspots, reports) {
-      markersLayer.clearLayers();
-      map.setView([userLat, userLon], userRadius >= 30 ? 8 : 10);
-      L.circle([userLat, userLon], { radius: userRadius * 1000, color: "#16a34a", fillOpacity: 0.12 }).addTo(markersLayer);
-      L.marker([userLat, userLon]).addTo(markersLayer).bindPopup("📍 Votre zone");
+     function renderMapPins(hotspots, reports) {
+   markersLayer.clearLayers();
+   const zoneCircle = L.circle([userLat, userLon], { radius: userRadius * 1000, color: "#16a34a", fillOpacity: 0.12 }).addTo(markersLayer);
+   L.marker([userLat, userLon]).addTo(markersLayer).bindPopup("📍 Votre zone");
+   try {
+     map.fitBounds(zoneCircle.getBounds(), { padding: [24, 24], maxZoom: 13 });
+   } catch (e) {
+     map.setView([userLat, userLon], 12);
+   }
 
       (hotspots || []).forEach(function(h) {
         L.circleMarker([h.lat, h.lon], { radius: 7, color: "#dc2626", fillColor: "#ef4444", fillOpacity: 0.85 })
