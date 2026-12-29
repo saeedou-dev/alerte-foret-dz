@@ -1088,8 +1088,23 @@
       }
     }
 
-    setInterval(loadDashboard, 60000);
+       setInterval(function() {
+      if (!document.hidden) loadDashboard();
+    }, 8000);
+
+    document.addEventListener("visibilitychange", function() {
+      if (!document.hidden) loadDashboard();
+    });
+
+    if (tg) {
+      tg.onEvent("activated", function() { loadDashboard(); });
+    }
+
     loadDashboard();
+  </script>
+</body>
+</html>
+
   </script>
 </body>
 </html>
