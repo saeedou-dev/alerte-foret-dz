@@ -940,9 +940,9 @@
       });
     }
 
-    async function loadWeather() {
+        async function loadWeather() {
       try {
-        const weatherUrl = "https://open-meteo.com" + userLat + "&longitude=" + userLon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m";
+        const weatherUrl = "https://api.open-meteo." + "com/v1/forecast?latitude=" + userLat + "&longitude=" + userLon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m";
         const res = await fetch(weatherUrl);
         const data = await res.json();
         const c = data.current || {};
@@ -953,11 +953,28 @@
           : ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
         const dirLabel = dirs[Math.round(spreadDeg / 45) % 8];
 
-               document.getElementById("m-wind-val").textContent = wind + (lang === "ar" ? " كم/سا" : " km/h");
+        document.getElementById("w-temp").textContent = temp + "°C";
+        document.getElementById("w-hum").textContent = hum + "%";
+        document.getElementById("w-wind").textContent = (lang === "ar") ? (wind + " كم/سا ← " + dirLabel) : (wind + " km/h → " + dirLabel);
+
+        document.getElementById("m-temp-val").textContent = temp + "°C";
+        const tPct = Math.max(5, Math.min(100, (temp / 45) * 100));
+        const tBar = document.getElementById("m-temp-bar");
+        tBar.style.width = tPct + "%";
+        tBar.style.background = temp >= 30 ? "#ef4444" : (temp >= 22 ? "#f97316" : "#22c55e");
+
+        document.getElementById("m-hum-val").textContent = hum + "%";
+        const hPct = Math.max(5, Math.min(100, ((100 - hum) / 85) * 100));
+        const hBar = document.getElementById("m-hum-bar");
+        hBar.style.width = hPct + "%";
+        hBar.style.background = hum <= 30 ? "#ef4444" : (hum <= 45 ? "#f97316" : "#22c55e");
+
+        document.getElementById("m-wind-val").textContent = wind + (lang === "ar" ? " كم/سا" : " km/h");
         const wPct = Math.max(5, Math.min(100, (wind / 50) * 100));
         const wBar = document.getElementById("m-wind-bar");
         wBar.style.width = wPct + "%";
         wBar.style.background = wind >= 30 ? "#ef4444" : (wind >= 20 ? "#f97316" : "#22c55e");
+
 
         const badge = document.getElementById("risk-badge");
         const t = i18n[lang];
