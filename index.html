@@ -4,10 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Alerte Forêt DZ — حارس الغابة</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
   <style>
     :root {
       --bg: var(--tg-theme-bg-color, #0f172a);
@@ -80,7 +79,7 @@
 
     .inline-radius {
       display: flex; align-items: center; gap: 10px; margin-top: 10px;
-      background: var(--bg); padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
     }
     input[type="range"] { flex: 1; accent-color: #16a34a; height: 6px; cursor: pointer; }
     .rad-tag { background: var(--primary-light); color: #4ade80; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 9px; min-width: 60px; text-align: center; }
@@ -119,7 +118,7 @@
     .card-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
 
     .map-wrap { position: relative; border-radius: 13px; overflow: hidden; }
-    #map { height: 375px; width: 100%; z-index: 1; }
+    #map { height: 390px; width: 100%; z-index: 1; }
     #report-map { height: 215px; width: 100%; border-radius: 12px; z-index: 1; margin-top: 10px; }
     .layer-bar {
       position: absolute; top: 10px; right: 10px; z-index: 500;
@@ -140,18 +139,10 @@
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
-    .map-rad-pill {
-      position: absolute; bottom: 10px; left: 10px; z-index: 500;
-      background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(6px);
-      border: 1px solid rgba(74, 222, 128, 0.45); color: #86efac;
-      height: 34px; padding: 0 11px; border-radius: 10px; font-size: 12px; font-weight: 800;
-      display: flex; align-items: center; gap: 5px; cursor: pointer;
-    }
-
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
-    .stat-box { background: var(--bg); padding: 10px 6px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+    .stat-box { background: var(--bg); padding: 12px 6px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
     .stat-val { font-size: 15px; font-weight: 800; color: var(--primary); }
-    .stat-lbl { font-size: 11px; color: var(--hint); margin-top: 2px; }
+    .stat-lbl { font-size: 11px; color: var(--hint); margin-top: 3px; }
 
     .risk-badge {
       display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 20px;
@@ -184,15 +175,6 @@
     .meter-track { width: 100%; height: 8px; background: var(--bg); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
     .meter-fill { height: 100%; border-radius: 8px; transition: width 0.4s ease; }
 
-    .feed-item {
-      display: flex; justify-content: space-between; align-items: center; padding: 12px;
-      background: var(--bg); border-radius: 12px; margin-top: 8px; border: 1px solid var(--border);
-    }
-    .feed-meta { font-size: 12px; color: var(--hint); margin-top: 3px; }
-    .map-link {
-      background: #dc2626; color: #fff; border: none; padding: 7px 11px;
-      border-radius: 10px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
-    }
     .rules-list { list-style: none; padding-inline-start: 2px; font-size: 13px; line-height: 1.85; color: var(--text); }
     .status-box { margin-top: 10px; padding: 11px; border-radius: 12px; font-size: 13px; display: none; line-height: 1.45; font-weight: 600; }
 
@@ -207,18 +189,6 @@
     }
     .nav-item span.ico { font-size: 19px; }
     .nav-item.active { color: #4ade80; }
-    .nav-badge {
-      position: absolute; top: 1px; right: 22%;
-      background: #ef4444; color: #fff; font-size: 10px; font-weight: 900;
-      min-width: 17px; height: 17px; padding: 0 4px; border-radius: 10px;
-      display: none; align-items: center; justify-content: center;
-      border: 2px solid var(--card); box-shadow: 0 0 8px rgba(239, 68, 68, 0.75);
-      animation: pulseBadge 1.6s infinite;
-    }
-    @keyframes pulseBadge {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.16); }
-    }
   </style>
 </head>
 <body>
@@ -300,11 +270,13 @@
       <h1 id="hdr-title">🌲 Alerte Forêt DZ</h1>
       <p id="hdr-sub">Protection Citoyenne des Forêts</p>
     </div>
-    <button class="pill-btn" onclick="haptic('medium'); toggleLang()" id="lang-btn">🇩🇿 العربية</button>
+    <div style="display: flex; gap: 6px; align-items: center;">
+      <button class="pill-btn" onclick="reopenOnboarding()" title="Onboarding">🔄</button>
+      <button class="pill-btn" onclick="haptic('medium'); toggleLang()" id="lang-btn">🇩🇿 العربية</button>
+    </div>
   </div>
-
-  <!-- TAB 1: LIVE WEATHER AT TOP + MAP WITH COLLAPSIBLE RADIUS SLIDER -->
-  <div id="tab-map" class="page active">
+  <!-- TAB 1: ACCUEIL (TEMP, HUMIDITY & WIND ONLY) -->
+  <div id="tab-home" class="page active">
     <div class="card">
       <div class="card-title">
         <span id="weather-title">🌡️ Indice Météo Feux (En direct)</span>
@@ -325,16 +297,10 @@
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- COLLAPSIBLE RADIUS DRAWER (TOGGLED BY 'CARTE' TAB OR '🛡️ 10 km' PILL) -->
-    <div id="radius-drawer" class="card" style="display: none; padding: 11px 14px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-        <span style="font-size: 13px; font-weight: 800;" id="lbl-slider">🛡️ Ajuster votre rayon d'alerte</span>
-        <span class="rad-tag" id="rad-val-tag">10 km</span>
-      </div>
-      <input type="range" id="rad-slider" min="5" max="50" step="5" value="10" style="width: 100%;" oninput="updateRadiusPreview(this.value)" onchange="saveZoneQuietly()" />
-    </div>
-
+  <!-- TAB 2: CARTE (LIVE MAP + RADIUS SLIDER) -->
+  <div id="tab-map" class="page">
     <div class="card" style="padding: 10px;">
       <div class="map-wrap">
         <div class="layer-bar">
@@ -342,14 +308,19 @@
           <button class="layer-btn" onclick="setMapLayer('sat', this)" id="lyr-sat">🛰️ Satellite</button>
           <button class="layer-btn" onclick="setMapLayer('dark', this)" id="lyr-dark">🌑 Sombre</button>
         </div>
-        <button class="map-rad-pill" onclick="toggleRadiusDrawer()" id="map-rad-pill">🛡️ 10 km</button>
         <button class="recenter-btn" onclick="recenterLiveGps()" title="Recentrer">🎯</button>
         <div id="map"></div>
+      </div>
+
+      <div class="inline-radius">
+        <span style="font-size: 12px; font-weight: 800; white-space: nowrap;" id="lbl-slider">🛡️ Rayon d'alerte :</span>
+        <input type="range" id="rad-slider" min="5" max="50" step="5" value="10" oninput="updateRadiusPreview(this.value)" onchange="saveZoneQuietly()" />
+        <span class="rad-tag" id="rad-val-tag">10 km</span>
       </div>
     </div>
   </div>
 
-  <!-- TAB 2: UNIFIED ONE-STEP REPORT & EMERGENCY -->
+  <!-- TAB 3: SIGNALER FEUX / FUMÉE & URGENCES -->
   <div id="tab-report" class="page">
     <div class="card">
       <div class="card-title" id="rep-title">🔥 Signaler une fumée ou un départ de feu</div>
@@ -382,20 +353,7 @@
     </div>
   </div>
 
-  <!-- TAB 3: LIVE ALERTS FEED -->
-  <div id="tab-alerts" class="page">
-    <div class="card">
-      <div class="card-title">
-        <span id="feed-title">🚨 Alertes incendie à proximité (24h)</span>
-      </div>
-      <p id="feed-sub" style="font-size: 12.5px; color: var(--hint); margin-bottom: 8px;">
-        Triées par distance depuis votre position enregistrée.
-      </p>
-      <div id="alerts-feed-list"></div>
-    </div>
-  </div>
-
-  <!-- TAB 4: PREVENTION & PLAIN DANGER METERS -->
+  <!-- TAB 4: PRÉVENTION -->
   <div id="tab-prev" class="page">
     <div class="card">
       <div class="card-title" id="rule30-title">🔥 Danger d'incendie aujourd'hui</div>
@@ -429,18 +387,17 @@
 
   <!-- 4-TAB BOTTOM NAVIGATION -->
   <div class="nav">
-    <button class="nav-item active" id="nav-btn-map" onclick="switchTab('map', this)">
+    <button class="nav-item active" id="nav-btn-home" onclick="switchTab('home', this)">
+      <span class="ico">🏠</span>
+      <span id="nav-home">Accueil</span>
+    </button>
+    <button class="nav-item" id="nav-btn-map" onclick="switchTab('map', this)">
       <span class="ico">🗺️</span>
       <span id="nav-map">Carte</span>
     </button>
     <button class="nav-item" id="nav-btn-report" onclick="switchTab('report', this)">
       <span class="ico">🔥</span>
       <span id="nav-rep">Signaler</span>
-    </button>
-    <button class="nav-item" id="nav-btn-alerts" onclick="switchTab('alerts', this)">
-      <span class="ico">🚨</span>
-      <span class="nav-badge" dir="ltr" id="alert-badge">0</span>
-      <span id="nav-alerts">Alertes</span>
     </button>
     <button class="nav-item" id="nav-btn-prev" onclick="switchTab('prev', this)">
       <span class="ico">🛡️</span>
@@ -473,7 +430,6 @@
     let userChoseLang = false;
     let userLat = 36.75, userLon = 3.05, userRadius = 10;
     let latestHotspots = [], latestReports = [];
-    let seenAlertCount = 0;
     let pinLat = 36.75, pinLon = 3.05, reportMap = null, pinMarker = null, obMap = null;
 
     function formatDistUnit(val) {
@@ -502,15 +458,13 @@
         ob4Sub: "À quelle distance autour de vous souhaitez-vous être informé des anomalies ?",
         ob4Finish: "✅ Activer ma protection",
         ob4Saving: "⏳ Activation de votre zone d'alerte...",
-        lblSlider: "🛡️ Ajuster votre rayon d'alerte",
+        lblSlider: "🛡️ Rayon d'alerte :",
         lyrStreet: "🗺️ Plan", lyrSat: "🛰️ Satellite", lyrDark: "🌑 Sombre",
         wTitle: "🌡️ Indice Météo Feux (En direct)", temp: "Température", hum: "Humidité", wind: "Vent & Sens",
         repTitle: "🔥 Signaler une fumée ou un départ de feu",
         repDesc: "Signalez une fumée ou un feu pour alerter rapidement les secours et les habitants voisins (max 15 km) :",
         btnRep: "Envoyer le signalement",
         emergTitle: "📞 Numéros d'urgence (Appel direct)", callPc: "🚒 Protection Civile", callDf: "🌲 Conservation des Forêts",
-        feedTitle: "🚨 Alertes incendie à proximité (24h)", feedSub: "Triées par distance depuis votre position enregistrée.",
-        noAlerts: "✅ Aucun foyer actif détecté en ce moment.", viewMap: "Voir carte",
         rule30Title: "🔥 Danger d'incendie aujourd'hui",
         rule30Desc: "Le risque devient très élevé quand il fait <b>chaud (&gt;30°C)</b>, <b>sec (&lt;30%)</b> et <b>venteux (&gt;30 km/h)</b> :",
         mTemp: "🌡️ Chaleur (danger à 30°C)", mHum: "💧 Air sec (danger sous 30%)", mWind: "💨 Vent (danger à 30 km/h)",
@@ -521,7 +475,7 @@
           "📞 Fumée ? Signalez ici et appelez le 14 ou 1070.",
           "🌿 Débroussaillez autour des maisons rurales."
         ],
-        navMap: "Carte", navRep: "Signaler", navAlerts: "Alertes", navPrev: "Prévention",
+        navHome: "Accueil", navMap: "Carte", navRep: "Signaler", navPrev: "Prévention",
         low: "🟢 RISQUE FAIBLE", med: "🟠 RISQUE ÉLEVÉ", high: "🔴 RISQUE EXTRÊME"
       },
       ar: {
@@ -545,15 +499,13 @@
         ob4Sub: "ما هي المسافة حولك التي تود تلقي تنبيهات الحرائق ضمنها؟",
         ob4Finish: "✅ تفعيل الحماية الآن",
         ob4Saving: "⏳ جاري حفظ إعداداتك وتفعيل التنبيهات...",
-        lblSlider: "🛡️ تعديل نطاق التنبيهات",
+        lblSlider: "🛡️ نطاق التنبيه :",
         lyrStreet: "🗺️ خريطة", lyrSat: "🛰️ قمر صناعي", lyrDark: "🌑 ليلي",
         wTitle: "🌡️ مؤشر خطر الحرائق (مباشر)", temp: "الحرارة", hum: "الرطوبة", wind: "الرياح والاتجاه",
         repTitle: "🔥 الإبلاغ عن دخان أو بداية حريق",
         repDesc: "أبلغ عن دخان أو حريق لتنبيه الحماية المدنية والسكان المجاورين بسرعة (الحد الأقصى 15 كم) :",
         btnRep: "إرسال البلاغ الآن",
         emergTitle: "📞 أرقام الطوارئ (اتصال مباشر)", callPc: "🚒 الحماية المدنية", callDf: "🌲 محافظة الغابات",
-        feedTitle: "🚨 تنبيهات الحرائق القريبة (24 سا)", feedSub: "مرتبة حسب المسافة عن موقعك المسجل.",
-        noAlerts: "✅ لا توجد بؤر حرائق نشطة حالياً.", viewMap: "عرض الخريطة",
         rule30Title: "🔥 خطر الحرائق اليوم",
         rule30Desc: "يرتفع الخطر جداً عندما تتجاوز <b>الحرارة 30°C</b>، وتنخفض <b>الرطوبة عن 30%</b>، وتزيد <b>الرياح عن 30 كم/سا</b>.",
         mTemp: "🌡️ الحرارة (الخطر فوق 30°C)", mHum: "💧 جفاف الجو (الخطر تحت 30%)", mWind: "💨 الرياح (الخطر فوق 30 كم/سا)",
@@ -564,7 +516,7 @@
           "📞 رأيت دخاناً؟ أبلغ هنا واتصل بـ 14 أو 1070.",
           "🌿 نظّف الأعشاب اليابسة حول المنازل."
         ],
-        navMap: "الخريطة", navRep: "إبلاغ", navAlerts: "التنبيهات", navPrev: "الوقاية",
+        navHome: "الرئيسية", navMap: "الخريطة", navRep: "إبلاغ", navPrev: "الوقاية",
         low: "🟢 خطر منخفض", med: "🟠 خطر مرتفع", high: "🔴 خطر مرتفع جداً"
       }
     };
@@ -689,7 +641,16 @@
       try { localStorage.setItem("af_onboarded_" + chatId, "1"); } catch (e) {}
       haptic("success");
       document.getElementById("onboarding").classList.remove("show");
+      const slider = document.getElementById("rad-slider");
+      if (slider) slider.value = userRadius;
       loadDashboard();
+    }
+
+    function reopenOnboarding() {
+      haptic("light");
+      try { localStorage.removeItem("af_onboarded_" + chatId); } catch (e) {}
+      showObStep(1);
+      document.getElementById("onboarding").classList.add("show");
     }
     const tileLayers = {
       street: L.tileLayer("https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png"),
@@ -711,22 +672,11 @@
       btn.classList.add("active");
     }
 
-    function toggleRadiusDrawer() {
-      haptic("light");
-      const drawer = document.getElementById("radius-drawer");
-      if (!drawer) return;
-      drawer.style.display = (drawer.style.display === "none") ? "block" : "none";
-      setTimeout(function() { map.invalidateSize(); }, 180);
-    }
-
     function updateRadiusPreview(val) {
       haptic("light");
       userRadius = parseInt(val, 10);
-      const label = formatDistUnit(userRadius);
       const tag = document.getElementById("rad-val-tag");
-      const pill = document.getElementById("map-rad-pill");
-      if (tag) tag.textContent = label;
-      if (pill) pill.textContent = "🛡️ " + label;
+      if (tag) tag.textContent = formatDistUnit(userRadius);
       renderMapPins(latestHotspots, latestReports);
     }
 
@@ -809,30 +759,15 @@
       setTimeout(function() { reportMap.invalidateSize(); }, 200);
     }
 
-    function focusIncident(lat, lon) {
-      haptic("medium");
-      seenAlertCount = latestHotspots.length + latestReports.length;
-      const badge = document.getElementById("alert-badge");
-      if (badge) badge.style.display = "none";
-
-      switchTab("map", document.getElementById("nav-btn-map"), true);
-      setTimeout(function() {
-        map.setView([lat, lon], 14);
-        map.invalidateSize();
-      }, 220);
-    }
-
     function applyLang() {
       const t = i18n[lang];
-      const label = formatDistUnit(userRadius);
       document.documentElement.lang = lang;
       document.documentElement.dir = t.dir;
       document.getElementById("lang-btn").textContent = t.langBtn;
       document.getElementById("hdr-title").textContent = t.title;
       document.getElementById("hdr-sub").textContent = t.sub;
       document.getElementById("lbl-slider").textContent = t.lblSlider;
-      document.getElementById("rad-val-tag").textContent = label;
-      document.getElementById("map-rad-pill").textContent = "🛡️ " + label;
+      document.getElementById("rad-val-tag").textContent = formatDistUnit(userRadius);
       document.getElementById("lyr-street").textContent = t.lyrStreet;
       document.getElementById("lyr-sat").textContent = t.lyrSat;
       document.getElementById("lyr-dark").textContent = t.lyrDark;
@@ -846,8 +781,6 @@
       document.getElementById("emerg-title").textContent = t.emergTitle;
       document.getElementById("call-pc").textContent = t.callPc;
       document.getElementById("call-df").textContent = t.callDf;
-      document.getElementById("feed-title").textContent = t.feedTitle;
-      document.getElementById("feed-sub").textContent = t.feedSub;
       document.getElementById("rule30-title").textContent = t.rule30Title;
       document.getElementById("rule30-desc").innerHTML = t.rule30Desc;
       document.getElementById("m-temp-lbl").textContent = t.mTemp;
@@ -855,12 +788,11 @@
       document.getElementById("m-wind-lbl").textContent = t.mWind;
       document.getElementById("prev-title").textContent = t.prevTitle;
       document.getElementById("prev-list").innerHTML = t.rules.map(function(r) { return "<li>" + r + "</li>"; }).join("");
+      document.getElementById("nav-home").textContent = t.navHome;
       document.getElementById("nav-map").textContent = t.navMap;
       document.getElementById("nav-rep").textContent = t.navRep;
-      document.getElementById("nav-alerts").textContent = t.navAlerts;
       document.getElementById("nav-prev").textContent = t.navPrev;
       updatePinDist();
-      renderAlertsFeed();
     }
 
     function toggleLang() {
@@ -872,37 +804,26 @@
       saveZoneQuietly();
     }
 
-    function switchTab(name, el, skipAutoZoom) {
+    function switchTab(name, el) {
       haptic("light");
-      const targetPage = document.getElementById("tab-" + name);
-      const wasAlreadyActive = targetPage && targetPage.classList.contains("active");
-
-      if (name === "map" && wasAlreadyActive && !skipAutoZoom) {
-        toggleRadiusDrawer();
-        return;
-      }
-
       const targetBtn = (el && el.classList) ? el : document.getElementById("nav-btn-" + name);
+      const targetPage = document.getElementById("tab-" + name);
       document.querySelectorAll(".page").forEach(function(p) { p.classList.remove("active"); });
       document.querySelectorAll(".nav-item").forEach(function(n) { n.classList.remove("active"); });
       if (targetPage) targetPage.classList.add("active");
       if (targetBtn) targetBtn.classList.add("active");
       if (name === "map") {
-        setTimeout(function() { map.invalidateSize(); }, 200);
-        if (!skipAutoZoom) loadDashboard();
+        setTimeout(function() {
+          map.invalidateSize();
+          renderMapPins(latestHotspots, latestReports);
+        }, 200);
       }
       if (name === "report") initReportMap();
-      if (name === "alerts") {
-        seenAlertCount = latestHotspots.length + latestReports.length;
-        const badge = document.getElementById("alert-badge");
-        if (badge) badge.style.display = "none";
-      }
     }
 
     function renderMapPins(hotspots, reports) {
       markersLayer.clearLayers();
       map.setView([userLat, userLon], userRadius >= 30 ? 8 : 10);
-      setTimeout(function() { map.invalidateSize(); }, 250);
       L.circle([userLat, userLon], { radius: userRadius * 1000, color: "#16a34a", fillOpacity: 0.12 }).addTo(markersLayer);
       L.marker([userLat, userLon]).addTo(markersLayer).bindPopup("📍 Votre zone");
 
@@ -916,37 +837,7 @@
       });
     }
 
-    function renderAlertsFeed() {
-      const container = document.getElementById("alerts-feed-list");
-      const t = i18n[lang];
-      const combined = [
-        ...latestHotspots.map(function(h) {
-          return { type: "🔥 Foyer détecté", lat: h.lat, lon: h.lon, detail: h.date, dist: getDistanceKm(userLat, userLon, h.lat, h.lon) };
-        }),
-        ...latestReports.map(function(r) {
-          return { type: "👥 Signalement citoyen", lat: parseFloat(r.lat), lon: parseFloat(r.lon), detail: r.verified_by || "vérifié", dist: getDistanceKm(userLat, userLon, parseFloat(r.lat), parseFloat(r.lon)) };
-        })
-      ].sort(function(a, b) { return a.dist - b.dist; }).slice(0, 15);
-
-      const total = latestHotspots.length + latestReports.length;
-      if (total < seenAlertCount) seenAlertCount = total;
-      const unread = Math.max(0, total - seenAlertCount);
-      const badge = document.getElementById("alert-badge");
-      if (badge) {
-        badge.style.display = unread > 0 ? "flex" : "none";
-        badge.textContent = unread > 9 ? "9+" : unread;
-      }
-
-      if (combined.length === 0) {
-        container.innerHTML = "<p style='font-size:13px; color:var(--hint); padding:8px 0;'>" + t.noAlerts + "</p>";
-        return;
-      }
-      container.innerHTML = combined.map(function(item) {
-        return "<div class='feed-item'><div><div style='font-weight:700; font-size:13px;'>" + item.type + " — <span>" + formatDistUnit(item.dist.toFixed(1)) + "</span></div><div class='feed-meta'>" + item.detail + "</div></div><button onclick='focusIncident(" + item.lat + ", " + item.lon + ")' class='map-link'>" + t.viewMap + "</button></div>";
-      }).join("");
-    }
-
-       async function loadWeather() {
+    async function loadWeather() {
       try {
         const weatherUrl = "https://api.open-meteo." + "com/v1/forecast?latitude=" + userLat + "&longitude=" + userLon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m";
         const res = await fetch(weatherUrl);
@@ -1014,8 +905,9 @@
 
       var localFlag = false;
       try { localFlag = localStorage.getItem("af_onboarded_" + chatId) === "1"; } catch (e) {}
+      const forceReset = new URLSearchParams(window.location.search).get("reset") === "1";
 
-      if (!hasSavedProfile && !localFlag) {
+      if (forceReset || (!hasSavedProfile && !localFlag)) {
         document.getElementById("onboarding").classList.add("show");
       }
 
@@ -1089,3 +981,4 @@
   </script>
 </body>
 </html>
+
