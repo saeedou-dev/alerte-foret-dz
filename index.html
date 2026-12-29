@@ -22,7 +22,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg); color: var(--text); padding-bottom: 86px; }
 
-    /* ONBOARDING WIZARD */
     #onboarding {
       position: fixed; inset: 0; z-index: 9000;
       background: linear-gradient(165deg, #052e16 0%, #0f172a 58%, #020617 100%);
@@ -94,7 +93,6 @@
     .ob-btn:active { transform: scale(0.98); }
     .ob-status { font-size: 13px; color: #fde047; margin-top: 10px; min-height: 20px; font-weight: 600; }
 
-    /* MAIN APP STYLES */
     .header {
       background: linear-gradient(135deg, #052e16 0%, #14532d 60%, #166534 100%);
       color: #fff; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center;
@@ -117,7 +115,6 @@
     }
     .card-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
 
-    /* DYNAMIC ZONE STATUS HERO CARD */
     .hero-safe {
       background: linear-gradient(135deg, rgba(22, 163, 74, 0.22), rgba(5, 46, 22, 0.35));
       border: 1px solid rgba(74, 222, 128, 0.4);
@@ -202,15 +199,6 @@
     .meter-track { width: 100%; height: 8px; background: var(--bg); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
     .meter-fill { height: 100%; border-radius: 8px; transition: width 0.4s ease; }
 
-    .feed-item {
-      display: flex; justify-content: space-between; align-items: center; padding: 11px;
-      background: var(--bg); border-radius: 12px; margin-top: 8px; border: 1px solid var(--border);
-    }
-    .feed-meta { font-size: 11.5px; color: var(--hint); margin-top: 3px; }
-    .map-link {
-      background: #dc2626; color: #fff; border: none; padding: 7px 11px;
-      border-radius: 10px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
-    }
     .rules-list { list-style: none; padding-inline-start: 2px; font-size: 13px; line-height: 1.85; color: var(--text); }
     .status-box { margin-top: 10px; padding: 11px; border-radius: 12px; font-size: 13px; display: none; line-height: 1.45; font-weight: 600; }
 
@@ -228,7 +216,7 @@
   </style>
 </head>
 <body>
-  <!-- GUIDED 4-STEP ONBOARDING WIZARD -->
+
   <div id="onboarding">
     <div class="ob-top">
       <div class="ob-brand">🌲 Alerte Forêt DZ • حارس الغابة</div>
@@ -300,7 +288,6 @@
     <div style="height: 8px;"></div>
   </div>
 
-  <!-- MAIN APP HEADER -->
   <div class="header">
     <div>
       <h1 id="hdr-title">🌲 Alerte Forêt DZ</h1>
@@ -312,9 +299,7 @@
     </div>
   </div>
 
-  <!-- TAB 1: ACCUEIL (ZONE STATUS HERO + WEATHER + NEARBY ALERTS) -->
   <div id="tab-home" class="page active">
-    <!-- 1. DYNAMIC ZONE STATUS HERO CARD -->
     <div id="zone-hero" class="card hero-safe">
       <div class="hero-top">
         <div class="hero-ico" id="hero-ico">🛡️</div>
@@ -329,7 +314,6 @@
       </div>
     </div>
 
-    <!-- 2. LIVE FIRE WEATHER INDEX -->
     <div class="card">
       <div class="card-title">
         <span id="weather-title">🌡️ Indice Météo Feux (En direct)</span>
@@ -350,17 +334,8 @@
         </div>
       </div>
     </div>
-
-    <!-- 3. NEARBY ACTIVE ALERTS CARD (SHOWN ONLY WHEN INCIDENTS EXIST) -->
-    <div id="home-alerts-card" class="card" style="display: none;">
-      <div class="card-title">
-        <span id="feed-title">🚨 Alertes incendie à proximité (24h)</span>
-      </div>
-      <div id="alerts-feed-list"></div>
-    </div>
   </div>
 
-  <!-- TAB 2: CARTE (LIVE MAP + RADIUS SLIDER) -->
   <div id="tab-map" class="page">
     <div class="card" style="padding: 10px;">
       <div class="map-wrap">
@@ -381,7 +356,6 @@
     </div>
   </div>
 
-  <!-- TAB 3: SIGNALER FEUX / FUMÉE & URGENCES -->
   <div id="tab-report" class="page">
     <div class="card">
       <div class="card-title" id="rep-title">🔥 Signaler une fumée ou un départ de feu</div>
@@ -414,7 +388,6 @@
     </div>
   </div>
 
-  <!-- TAB 4: PRÉVENTION -->
   <div id="tab-prev" class="page">
     <div class="card">
       <div class="card-title" id="rule30-title">🔥 Danger d'incendie aujourd'hui</div>
@@ -446,7 +419,6 @@
     </div>
   </div>
 
-  <!-- 4-TAB BOTTOM NAVIGATION -->
   <div class="nav">
     <button class="nav-item active" id="nav-btn-home" onclick="switchTab('home', this)">
       <span class="ico">🏠</span>
@@ -465,8 +437,9 @@
       <span id="nav-prev">Prévention</span>
     </button>
   </div>
+
   <script>
-    const BASE_WEBHOOK = "https://n8n.safahatt." + "com/webhook/";
+    const BASE_WEBHOOK = "https://safahatt.com";
     const API_GET_URL = BASE_WEBHOOK + "alerte-foret-data";
     const API_SUB_URL = BASE_WEBHOOK + "alerte-foret-subscribe";
     const API_REP_URL = BASE_WEBHOOK + "alerte-foret-report";
@@ -525,7 +498,6 @@
         dangerTitle: function(n) { return n + (n > 1 ? " alertes actives dans votre zone !" : " alerte active dans votre zone !"); },
         dangerSub: function(d) { return "Foyer le plus proche détecté à " + d + " km de votre position."; },
         syncLive: "🟢 Synchronisé en direct",
-        feedTitle: "🚨 Alertes incendie à proximité (24h)",
         viewMap: "Voir carte",
         lblSlider: "🛡️ Rayon d'alerte :",
         lyrStreet: "🗺️ Plan", lyrSat: "🛰️ Satellite", lyrDark: "🌑 Sombre",
@@ -573,7 +545,6 @@
         dangerTitle: function(n) { return "تنبيه: " + n + " بؤر حرائق نشطة في منطقتك !"; },
         dangerSub: function(d) { return "أقرب بؤرة تم رصدها تبعد " + d + " كم عن موقعك."; },
         syncLive: "🟢 محدّث تلقائياً الآن",
-        feedTitle: "🚨 تنبيهات الحرائق القريبة (24 سا)",
         viewMap: "عرض الخريطة",
         lblSlider: "🛡️ نطاق التنبيه :",
         lyrStreet: "🗺️ خريطة", lyrSat: "🛰️ قمر صناعي", lyrDark: "🌑 ليلي",
@@ -662,7 +633,7 @@
           mapBox.style.display = "block";
           if (!obMap) {
             obMap = L.map("ob-mini-map", { zoomControl: false, attributionControl: false }).setView([userLat, userLon], 13);
-            L.tileLayer("https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png").addTo(obMap);
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(obMap);
             L.marker([userLat, userLon]).addTo(obMap);
           } else {
             obMap.setView([userLat, userLon], 13);
@@ -728,10 +699,11 @@
       showObStep(1);
       document.getElementById("onboarding").classList.add("show");
     }
+
     const tileLayers = {
-      street: L.tileLayer("https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png"),
-      sat: L.tileLayer("https://server.arcgisonline." + "com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"),
-      dark: L.tileLayer("https://{s}.basemaps.cartocdn." + "com/dark_all/{z}/{x}/{y}{r}.png")
+      street: L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"),
+      sat: L.tileLayer("https://arcgisonline.com{z}/{y}/{x}"),
+      dark: L.tileLayer("https://{s}about:sanitized{z}/{x}/{y}{r}.png")
     };
 
     const map = L.map("map", { zoomControl: false, attributionControl: false }).setView([userLat, userLon], 10);
@@ -753,7 +725,7 @@
       userRadius = parseInt(val, 10);
       const tag = document.getElementById("rad-val-tag");
       if (tag) tag.textContent = formatDistUnit(userRadius);
-      renderZoneStatusAndAlerts();
+      renderZoneStatus();
       renderMapPins(latestHotspots, latestReports);
     }
 
@@ -761,9 +733,9 @@
       const R = 6371;
       const dLat = (lat2 - lat1) * Math.PI / 180;
       const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
                 Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                Math.sin(dLon/2) * Math.sin(dLon/2);
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
@@ -784,7 +756,7 @@
       navigator.geolocation.getCurrentPosition(function(pos) {
         userLat = parseFloat(pos.coords.latitude.toFixed(5));
         userLon = parseFloat(pos.coords.longitude.toFixed(5));
-        renderZoneStatusAndAlerts();
+        renderZoneStatus();
         renderMapPins(latestHotspots, latestReports);
         loadWeather();
         saveZoneQuietly();
@@ -806,14 +778,14 @@
       }
     }
 
-    function renderZoneStatusAndAlerts() {
+    function renderZoneStatus() {
       const t = i18n[lang];
       const combined = [
         ...latestHotspots.map(function(h) {
-          return { type: "🔥 Foyer détecté", lat: parseFloat(h.lat), lon: parseFloat(h.lon), detail: h.date, dist: getDistanceKm(userLat, userLon, parseFloat(h.lat), parseFloat(h.lon)) };
+          return { lat: parseFloat(h.lat), lon: parseFloat(h.lon), dist: getDistanceKm(userLat, userLon, parseFloat(h.lat), parseFloat(h.lon)) };
         }),
         ...latestReports.map(function(r) {
-          return { type: "👥 Signalement citoyen", lat: parseFloat(r.lat), lon: parseFloat(r.lon), detail: r.verified_by || "vérifié", dist: getDistanceKm(userLat, userLon, parseFloat(r.lat), parseFloat(r.lon)) };
+          return { lat: parseFloat(r.lat), lon: parseFloat(r.lon), dist: getDistanceKm(userLat, userLon, parseFloat(r.lat), parseFloat(r.lon)) };
         })
       ].sort(function(a, b) { return a.dist - b.dist; });
 
@@ -839,17 +811,6 @@
         heroTitle.textContent = t.safeTitle;
         heroSub.textContent = t.safeSub(userRadius);
         heroBtn.style.display = "none";
-      }
-
-      const alertsCard = document.getElementById("home-alerts-card");
-      const listEl = document.getElementById("alerts-feed-list");
-      if (combined.length === 0) {
-        alertsCard.style.display = "none";
-      } else {
-        alertsCard.style.display = "block";
-        listEl.innerHTML = combined.slice(0, 5).map(function(item) {
-          return "<div class='feed-item'><div><div style='font-weight:700; font-size:13px;'>" + item.type + " — <span>" + formatDistUnit(item.dist.toFixed(1)) + "</span></div><div class='feed-meta'>" + item.detail + "</div></div><button onclick='focusIncident(" + item.lat + ", " + item.lon + ")' class='map-link'>" + t.viewMap + "</button></div>";
-        }).join("");
       }
     }
 
@@ -877,7 +838,7 @@
       pinLat = userLat; pinLon = userLon;
       if (!reportMap) {
         reportMap = L.map("report-map", { zoomControl: false, attributionControl: false }).setView([pinLat, pinLon], 13);
-        L.tileLayer("https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png").addTo(reportMap);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(reportMap);
         pinMarker = L.marker([pinLat, pinLon], { draggable: true }).addTo(reportMap);
         pinMarker.on("dragend", function() {
           const pos = pinMarker.getLatLng();
@@ -907,7 +868,6 @@
       document.getElementById("hdr-title").textContent = t.title;
       document.getElementById("hdr-sub").textContent = t.sub;
       document.getElementById("hero-sync").textContent = t.syncLive;
-      document.getElementById("feed-title").textContent = t.feedTitle;
       document.getElementById("lbl-slider").textContent = t.lblSlider;
       document.getElementById("rad-val-tag").textContent = formatDistUnit(userRadius);
       document.getElementById("lyr-street").textContent = t.lyrStreet;
@@ -935,7 +895,7 @@
       document.getElementById("nav-rep").textContent = t.navRep;
       document.getElementById("nav-prev").textContent = t.navPrev;
       updatePinDist();
-      renderZoneStatusAndAlerts();
+      renderZoneStatus();
     }
 
     function toggleLang() {
@@ -964,7 +924,7 @@
       if (name === "report") initReportMap();
     }
 
-       function renderMapPins(hotspots, reports) {
+    function renderMapPins(hotspots, reports) {
       markersLayer.clearLayers();
       map.setView([userLat, userLon], userRadius >= 30 ? 8 : 10);
       L.circle([userLat, userLon], { radius: userRadius * 1000, color: "#16a34a", fillOpacity: 0.12 }).addTo(markersLayer);
@@ -982,7 +942,7 @@
 
     async function loadWeather() {
       try {
-        const weatherUrl = "https://api.open-meteo." + "com/v1/forecast?latitude=" + userLat + "&longitude=" + userLon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m";
+        const weatherUrl = "https://open-meteo.com" + userLat + "&longitude=" + userLon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m";
         const res = await fetch(weatherUrl);
         const data = await res.json();
         const c = data.current || {};
@@ -993,23 +953,7 @@
           : ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
         const dirLabel = dirs[Math.round(spreadDeg / 45) % 8];
 
-        document.getElementById("w-temp").textContent = temp + "°C";
-        document.getElementById("w-hum").textContent = hum + "%";
-        document.getElementById("w-wind").textContent = (lang === "ar") ? (wind + " كم/سا ← " + dirLabel) : (wind + " km/h → " + dirLabel);
-
-        document.getElementById("m-temp-val").textContent = temp + "°C";
-        const tPct = Math.max(5, Math.min(100, (temp / 45) * 100));
-        const tBar = document.getElementById("m-temp-bar");
-        tBar.style.width = tPct + "%";
-        tBar.style.background = temp >= 30 ? "#ef4444" : (temp >= 22 ? "#f97316" : "#22c55e");
-
-        document.getElementById("m-hum-val").textContent = hum + "%";
-        const hPct = Math.max(5, Math.min(100, ((100 - hum) / 85) * 100));
-        const hBar = document.getElementById("m-hum-bar");
-        hBar.style.width = hPct + "%";
-        hBar.style.background = hum <= 30 ? "#ef4444" : (hum <= 45 ? "#f97316" : "#22c55e");
-
-        document.getElementById("m-wind-val").textContent = wind + (lang === "ar" ? " كم/سا" : " km/h");
+               document.getElementById("m-wind-val").textContent = wind + (lang === "ar" ? " كم/سا" : " km/h");
         const wPct = Math.max(5, Math.min(100, (wind / 50) * 100));
         const wBar = document.getElementById("m-wind-bar");
         wBar.style.width = wPct + "%";
@@ -1019,11 +963,14 @@
         const t = i18n[lang];
         badge.className = "risk-badge ";
         if ((temp >= 35 && hum <= 25) || (temp >= 30 && hum <= 30 && wind >= 30)) {
-          badge.className += "risk-high"; badge.textContent = t.high;
+          badge.className += "risk-high";
+          badge.textContent = t.high;
         } else if (temp >= 22 && (temp >= 28 || hum <= 35 || wind >= 25)) {
-          badge.className += "risk-med"; badge.textContent = t.med;
+          badge.className += "risk-med";
+          badge.textContent = t.med;
         } else {
-          badge.className += "risk-low"; badge.textContent = t.low;
+          badge.className += "risk-low";
+          badge.textContent = t.low;
         }
       } catch (e) {}
     }
@@ -1124,6 +1071,3 @@
   </script>
 </body>
 </html>
-
-
-
