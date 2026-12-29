@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Alerte Forêt DZ — حارس الغابة</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
- <style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
     :root {
       --bg: var(--tg-theme-bg-color, #0f172a);
       --card: var(--tg-theme-secondary-bg-color, #1e293b);
@@ -85,7 +85,8 @@
       box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
     }
     .ob-btn:active { transform: scale(0.98); }
-    .ob-status { font-size: 13px; color: #fde047; margin-top: 10px; min-height:
+    .ob-status { font-size: 13px; color: #fde047; margin-top: 10px; min-height: 20px; font-weight: 600; }
+
     /* MAIN APP STYLES */
     .header {
       background: linear-gradient(135deg, #052e16 0%, #14532d 60%, #166534 100%);
@@ -213,6 +214,7 @@
   </style>
 </head>
 <body>
+
 
   <!-- GUIDED 4-STEP ONBOARDING WIZARD -->
   <div id="onboarding">
