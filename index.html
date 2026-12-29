@@ -22,32 +22,71 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg); color: var(--text); padding-bottom: 86px; }
 
-    /* SPLASH SCREEN */
-    #splash {
-      position: fixed; inset: 0; z-index: 9999; background: #052e16;
-      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-      text-align: center; color: #fff; padding: 36px 24px 52px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+    /* ONBOARDING WIZARD */
+    #onboarding {
+      position: fixed; inset: 0; z-index: 9000;
+      background: linear-gradient(165deg, #052e16 0%, #0f172a 58%, #020617 100%);
+      color: #fff; display: none; flex-direction: column; justify-content: space-between;
+      padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+      overflow-y: auto;
     }
-    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    #splash-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.72; z-index: 0; }
-    #splash::after {
-      content: ""; position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(180deg, rgba(5,46,22,0.2) 0%, rgba(5,46,22,0.72) 55%, rgba(5,46,22,0.96) 100%);
-    }
-    .splash-content { position: relative; z-index: 2; width: 100%; max-width: 340px; }
-    .splash-badge {
-      display: inline-block; background: rgba(220,38,38,0.9); color: #fff;
-      font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 20px; margin-bottom: 12px;
-    }
-    .splash-title { font-size: 26px; font-weight: 900; margin-bottom: 4px; }
-    .splash-ar { font-size: 20px; font-weight: 800; color: #86efac; margin-bottom: 10px; }
-    .splash-sub { font-size: 13px; opacity: 0.88; margin-bottom: 22px; }
-    .loader-bar { width: 100%; height: 4px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
-    .loader-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #4ade80, #f97316); animation: loadProg 1.6s ease-out forwards; }
-    @keyframes loadProg { to { width: 100%; } }
+    #onboarding.show { display: flex; }
 
-    /* HEADER */
+    .ob-top { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .ob-brand { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: #86efac; }
+    .ob-dots { display: flex; gap: 8px; }
+    .ob-dot { width: 28px; height: 5px; border-radius: 5px; background: rgba(255,255,255,0.2); transition: all 0.3s ease; }
+    .ob-dot.active { background: #4ade80; width: 42px; }
+    .ob-dot.done { background: #16a34a; }
+
+    .ob-step { display: none; flex-direction: column; align-items: center; text-align: center; animation: fadeIn 0.28s ease; width: 100%; max-width: 380px; margin: auto; }
+    .ob-step.active { display: flex; }
+    .ob-icon {
+      width: 72px; height: 72px; border-radius: 22px;
+      background: rgba(22, 163, 74, 0.22); border: 1px solid rgba(74, 222, 128, 0.35);
+      display: flex; align-items: center; justify-content: center; font-size: 34px; margin-bottom: 18px;
+    }
+    .ob-title { font-size: 22px; font-weight: 900; margin-bottom: 8px; line-height: 1.3; }
+    .ob-sub { font-size: 14px; color: #cbd5e1; line-height: 1.6; margin-bottom: 22px; }
+
+    .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+    .lang-choice {
+      background: rgba(30, 41, 59, 0.85); border: 2px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px; padding: 20px 12px; color: #fff; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .lang-choice:active { transform: scale(0.97); }
+    .lang-flag { font-size: 32px; }
+    .lang-name { font-size: 16px; font-weight: 800; }
+
+    .ob-features {
+      width: 100%; background: rgba(30, 41, 59, 0.72); border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px; padding: 14px; text-align: start; margin-bottom: 18px;
+      display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #e2e8f0;
+    }
+
+    #ob-mini-map {
+      width: 100%; height: 170px; border-radius: 16px; margin-bottom: 14px;
+      border: 1px solid rgba(74, 222, 128, 0.35); display: none;
+    }
+
+    .rad-presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; margin-bottom: 14px; }
+    .rad-chip {
+      background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #e2e8f0; padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .rad-chip.active { background: #16a34a; border-color: #4ade80; color: #fff; }
+
+    .ob-btn {
+      width: 100%; max-width: 380px; margin: 0 auto; padding: 15px; border: none; border-radius: 14px;
+      font-size: 15px; font-weight: 800; color: #fff;
+      background: linear-gradient(135deg, #16a34a, #15803d); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
+    }
+    .ob-btn:active { transform: scale(0.98); }
+    .ob-status { font-size: 13px; color: #fde047; margin-top: 10px; min-height:
+    /* MAIN APP STYLES */
     .header {
       background: linear-gradient(135deg, #052e16 0%, #14532d 60%, #166534 100%);
       color: #fff; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center;
@@ -68,22 +107,10 @@
       background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 11px;
       border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     }
-
-    /* GPS FALLBACK BANNER (ONLY SHOWN IF GPS DENIED) */
-    .gps-warn-bar {
-      display: none; justify-content: space-between; align-items: center; gap: 8px;
-      background: rgba(234, 88, 12, 0.18); border: 1px solid rgba(234, 88, 12, 0.45);
-      padding: 10px 13px; border-radius: 14px; margin-bottom: 11px; font-size: 12px; font-weight: 700;
-    }
-    .gps-retry-btn {
-      background: #ea580c; color: #fff; border: none; padding: 6px 11px;
-      border-radius: 10px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
-    }
-
     .card-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
 
     .map-wrap { position: relative; border-radius: 13px; overflow: hidden; }
-    #map { height: 345px; width: 100%; z-index: 1; }
+    #map { height: 340px; width: 100%; z-index: 1; }
     #report-map { height: 215px; width: 100%; border-radius: 12px; z-index: 1; margin-top: 10px; }
     .layer-bar {
       position: absolute; top: 10px; right: 10px; z-index: 500;
@@ -104,7 +131,6 @@
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
-    /* INLINE RADIUS CONTROL BAR */
     .inline-radius {
       display: flex; align-items: center; gap: 10px; margin-top: 10px;
       background: var(--bg); padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
@@ -188,18 +214,77 @@
 </head>
 <body>
 
-  <!-- SPLASH SCREEN -->
-  <div id="splash" onclick="this.classList.add('hide')">
-    <img id="splash-bg" src="banner.jpg" alt="Alerte Forêt DZ" onerror="this.style.display='none'" />
-    <div class="splash-content">
-      <div class="splash-badge">🔥 ALERTE &amp; PRÉVENTION FEUX</div>
-      <div class="splash-title">🌲 Alerte Forêt DZ</div>
-      <div class="splash-ar">حارس الغابة الجزائري</div>
-      <div class="splash-sub">Protection Citoyenne des Forêts • حماية الغابات وتبليغ المواطنين</div>
-      <div class="loader-bar"><div class="loader-fill"></div></div>
+  <!-- GUIDED 4-STEP ONBOARDING WIZARD -->
+  <div id="onboarding">
+    <div class="ob-top">
+      <div class="ob-brand">🌲 Alerte Forêt DZ • حارس الغابة</div>
+      <div class="ob-dots">
+        <div class="ob-dot active" id="dot-1"></div>
+        <div class="ob-dot" id="dot-2"></div>
+        <div class="ob-dot" id="dot-3"></div>
+        <div class="ob-dot" id="dot-4"></div>
+      </div>
     </div>
-  </div>
 
+    <div class="ob-step active" id="ob-step-1">
+      <div class="ob-icon">🌍</div>
+      <div class="ob-title">Choisissez votre langue<br><span style="color:#86efac; font-size:19px;">اختر لغتك المفضلة</span></div>
+      <p class="ob-sub">Sélectionnez la langue des alertes et de l'application.<br>اختر لغة التنبيهات والتطبيق.</p>
+      <div class="lang-grid">
+        <button class="lang-choice" onclick="selectOnboardingLang('ar')">
+          <span class="lang-flag">🇩🇿</span>
+          <span class="lang-name">العربية</span>
+        </button>
+        <button class="lang-choice" onclick="selectOnboardingLang('fr')">
+          <span class="lang-flag">🇫🇷</span>
+          <span class="lang-name">Français</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ob-step" id="ob-step-2">
+      <div class="ob-icon">👋</div>
+      <div class="ob-title" id="ob2-title">Bienvenue !</div>
+      <p class="ob-sub" id="ob2-sub">Protégeons ensemble nos forêts contre les incendies.</p>
+      <div class="ob-features" id="ob2-features">
+        <div>🚨 <b>Alertes instantanées</b> en cas de feu ou fumée près de chez vous.</div>
+        <div>🔥 <b>Signalement rapide</b> en un geste pour prévenir les secours.</div>
+        <div>🌡️ <b>Météo incendie en direct</b> adaptée à votre zone.</div>
+      </div>
+      <button class="ob-btn" onclick="goToStep3()" id="ob2-next">Suivant →</button>
+    </div>
+
+    <div class="ob-step" id="ob-step-3">
+      <div class="ob-icon">📍</div>
+      <div class="ob-title" id="ob3-title">Détection de votre position</div>
+      <p class="ob-sub" id="ob3-sub">Nous récupérons automatiquement votre position GPS pour surveiller les alentours.</p>
+      <div id="ob-mini-map"></div>
+      <div class="ob-status" id="ob3-status">⏳ Recherche de votre position GPS...</div>
+      <button class="ob-btn" style="margin-top: 14px; display: none;" onclick="goToStep4()" id="ob3-next">Continuer →</button>
+      <button class="ob-btn" style="margin-top: 10px; background: #ea580c; display: none;" onclick="detectOnboardingGps()" id="ob3-retry">Réessayer GPS</button>
+    </div>
+
+    <div class="ob-step" id="ob-step-4">
+      <div class="ob-icon">🛡️</div>
+      <div class="ob-title" id="ob4-title">Rayon de surveillance</div>
+      <p class="ob-sub" id="ob4-sub">À quelle distance autour de vous souhaitez-vous être alerté en cas d'anomalie ?</p>
+      <div class="rad-presets">
+        <button class="rad-chip" onclick="setObRadius(5)">5 km</button>
+        <button class="rad-chip active" onclick="setObRadius(10)">10 km</button>
+        <button class="rad-chip" onclick="setObRadius(20)">20 km</button>
+        <button class="rad-chip" onclick="setObRadius(30)">30 km</button>
+        <button class="rad-chip" onclick="setObRadius(50)">50 km</button>
+      </div>
+      <div class="inline-radius" style="width:100%; margin-bottom:18px; background: rgba(30,41,59,0.85);">
+        <input type="range" id="ob-rad-slider" min="5" max="50" step="5" value="10" oninput="setObRadius(this.value)" />
+        <span class="rad-tag" id="ob-rad-tag">10 km</span>
+      </div>
+      <button class="ob-btn" onclick="finishOnboarding()" id="ob4-finish">✅ Activer ma protection</button>
+      <div class="ob-status" id="ob4-status"></div>
+    </div>
+
+    <div style="height: 8px;"></div>
+  </div>
   <div class="header">
     <div>
       <h1 id="hdr-title">🌲 Alerte Forêt DZ</h1>
@@ -208,13 +293,8 @@
     <button class="pill-btn" onclick="haptic('medium'); toggleLang()" id="lang-btn">🇩🇿 العربية</button>
   </div>
 
-  <!-- TAB 1: LIVE MAP & AUTOMATIC ZONE -->
+  <!-- TAB 1: LIVE MAP -->
   <div id="tab-map" class="page active">
-    <div id="gps-warn-bar" class="gps-warn-bar">
-      <span id="gps-warn-txt">📍 Activez le GPS pour centrer sur votre position</span>
-      <button class="gps-retry-btn" onclick="autoLocateAndSync()" id="gps-retry-btn">Activer</button>
-    </div>
-
     <div class="card" style="padding: 10px;">
       <div class="map-wrap">
         <div class="layer-bar">
@@ -222,11 +302,10 @@
           <button class="layer-btn" onclick="setMapLayer('sat', this)" id="lyr-sat">🛰️ Satellite</button>
           <button class="layer-btn" onclick="setMapLayer('dark', this)" id="lyr-dark">🌑 Sombre</button>
         </div>
-        <button class="recenter-btn" onclick="autoLocateAndSync()" title="Recentrer">🎯</button>
+        <button class="recenter-btn" onclick="recenterLiveGps()" title="Recentrer">🎯</button>
         <div id="map"></div>
       </div>
 
-      <!-- INLINE RADIUS ADJUSTER -->
       <div class="inline-radius">
         <span style="font-size: 12px; font-weight: 800; white-space: nowrap;" id="lbl-slider">🛡️ Rayon d'alerte :</span>
         <input type="range" id="rad-slider" min="5" max="50" step="5" value="10" oninput="updateRadiusPreview(this.value)" onchange="saveZoneQuietly()" />
@@ -242,9 +321,9 @@
           <div class="stat-val" style="color: #ef4444;">🔥</div>
           <div class="stat-lbl" id="lbl-rep">Signaler un feu</div>
         </div>
-        <div class="stat-box" onclick="document.getElementById('rad-slider').focus()">
+        <div class="stat-box" onclick="reopenOnboarding()">
           <div class="stat-val" id="stat-sync">🟢</div>
-          <div class="stat-lbl" id="lbl-rad">Position active</div>
+          <div class="stat-lbl" id="lbl-rad">Reconfigurer</div>
         </div>
       </div>
     </div>
@@ -369,14 +448,7 @@
       <span id="nav-prev">Prévention</span>
     </button>
   </div>
-
   <script>
-    function hideSplash() {
-      const el = document.getElementById("splash");
-      if (el) el.classList.add("hide");
-    }
-    setTimeout(hideSplash, 1650);
-
     const BASE_WEBHOOK = "https://n8n.safahatt." + "com/webhook/";
     const API_GET_URL = BASE_WEBHOOK + "alerte-foret-data";
     const API_SUB_URL = BASE_WEBHOOK + "alerte-foret-subscribe";
@@ -395,14 +467,15 @@
 
     const tgUser = tg?.initDataUnsafe?.user || {};
     const chatId = tgUser.id ? String(tgUser.id) : "1818032006";
-    const userName = tgUser.first_name || "Citoyen";
+    const userName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || "Citoyen";
+    const firstName = tgUser.first_name || "Citoyen";
+
     let lang = (tgUser.language_code === "ar") ? "ar" : "fr";
     let userChoseLang = false;
     let userLat = 36.75, userLon = 3.05, userRadius = 10;
-    let hasLiveGps = false;
     let latestHotspots = [], latestReports = [];
     let seenAlertCount = 0;
-    let pinLat = 36.75, pinLon = 3.05, reportMap = null, pinMarker = null;
+    let pinLat = 36.75, pinLon = 3.05, reportMap = null, pinMarker = null, obMap = null;
 
     function formatDistUnit(val) {
       return val + (lang === "ar" ? " كم" : " km");
@@ -411,10 +484,28 @@
     const i18n = {
       fr: {
         dir: "ltr", langBtn: "🇩🇿 العربية", title: "🌲 Alerte Forêt DZ", sub: "Protection Citoyenne des Forêts",
-        gpsWarn: "📍 Activez le GPS pour centrer sur votre position", gpsRetry: "Activer",
+        ob2Title: "Bienvenue " + firstName + " !",
+        ob2Sub: "Protégeons ensemble nos forêts contre les départs de feu.",
+        ob2Feat: [
+          "🚨 <b>Alertes instantanées</b> en cas d'anomalie ou de feu près de chez vous.",
+          "🔥 <b>Signalement rapide</b> en un geste pour alerter les secours.",
+          "🌡️ <b>Météo incendie en direct</b> adaptée à votre position."
+        ],
+        ob2Next: "Suivant →",
+        ob3Title: "Détection de votre position",
+        ob3Sub: "Nous récupérons automatiquement vos coordonnées GPS pour surveiller votre zone.",
+        ob3Wait: "⏳ Recherche de votre position GPS...",
+        ob3Ok: "✅ Position GPS détectée avec succès !",
+        ob3Err: "❌ Veuillez autoriser le GPS sur votre téléphone puis réessayer.",
+        ob3Next: "Continuer →",
+        ob3Retry: "🔄 Réessayer GPS",
+        ob4Title: "Choisissez votre rayon d'alerte",
+        ob4Sub: "À quelle distance autour de vous souhaitez-vous être informé des anomalies ?",
+        ob4Finish: "✅ Activer ma protection",
+        ob4Saving: "⏳ Activation de votre zone d'alerte...",
         lblSlider: "🛡️ Rayon d'alerte :",
         lyrStreet: "🗺️ Plan", lyrSat: "🛰️ Satellite", lyrDark: "🌑 Sombre",
-        sat: "Alertes actives", rep: "Signaler un feu", rad: "Protection active",
+        sat: "Alertes actives", rep: "Signaler un feu", rad: "Reconfigurer",
         wTitle: "🌡️ Indice Météo Feux (En direct)", temp: "Température", hum: "Humidité", wind: "Vent & Sens",
         repTitle: "🔥 Signaler une fumée ou un départ de feu",
         repDesc: "Signalez une fumée ou un feu pour alerter rapidement les secours et les habitants voisins (max 15 km) :",
@@ -437,10 +528,28 @@
       },
       ar: {
         dir: "rtl", langBtn: "🇫🇷 Français", title: "🌲 حارس الغابة DZ", sub: "حماية الغابات وتبليغ المواطنين",
-        gpsWarn: "📍 فعّل GPS لتحديد موقعك تلقائياً على الخريطة", gpsRetry: "تفعيل",
+        ob2Title: "مرحباً بك " + firstName + " !",
+        ob2Sub: "لنحمِ غاباتنا معاً من الحرائق بالتبليغ المبكر.",
+        ob2Feat: [
+          "🚨 <b>تنبيهات فورية</b> عند رصد أي حريق أو خطر بالقرب منك.",
+          "🔥 <b>تبليغ سريع</b> بضغطة واحدة لتنبيه الحماية المدنية والجيران.",
+          "🌡️ <b>حالة طقس الحرائق مباشرة</b> حسب موقعك الجغرافي."
+        ],
+        ob2Next: "التالي ←",
+        ob3Title: "تحديد موقعك الجغرافي",
+        ob3Sub: "نلتقط إحداثيات GPS الخاصة بك تلقائياً لمراقبة منطقتك.",
+        ob3Wait: "⏳ جاري تحديد موقعك عبر GPS...",
+        ob3Ok: "✅ تم تحديد موقعك بنجاح !",
+        ob3Err: "❌ يرجى السماح بالوصول إلى GPS في هاتفك ثم المحاولة مجدداً.",
+        ob3Next: "متابعة ←",
+        ob3Retry: "🔄 إعادة المحاولة",
+        ob4Title: "اختر نطاق التنبيهات",
+        ob4Sub: "ما هي المسافة حولك التي تود تلقي تنبيهات الحرائق ضمنها؟",
+        ob4Finish: "✅ تفعيل الحماية الآن",
+        ob4Saving: "⏳ جاري حفظ إعداداتك وتفعيل التنبيهات...",
         lblSlider: "🛡️ نطاق التنبيه :",
         lyrStreet: "🗺️ خريطة", lyrSat: "🛰️ قمر صناعي", lyrDark: "🌑 ليلي",
-        sat: "تنبيهات نشطة", rep: "أبلغ عن حريق", rad: "الحماية مفعّلة",
+        sat: "تنبيهات نشطة", rep: "أبلغ عن حريق", rad: "إعادة الضبط",
         wTitle: "🌡️ مؤشر خطر الحرائق (مباشر)", temp: "الحرارة", hum: "الرطوبة", wind: "الرياح والاتجاه",
         repTitle: "🔥 الإبلاغ عن دخان أو بداية حريق",
         repDesc: "أبلغ عن دخان أو حريق لتنبيه الحماية المدنية والسكان المجاورين بسرعة (الحد الأقصى 15 كم) :",
@@ -463,7 +572,136 @@
       }
     };
 
-    const tileLayers = {
+    function showObStep(step) {
+      document.querySelectorAll(".ob-step").forEach(function(s) { s.classList.remove("active"); });
+      document.getElementById("ob-step-" + step).classList.add("active");
+      for (var i = 1; i <= 4; i++) {
+        var dot = document.getElementById("dot-" + i);
+        dot.classList.remove("active", "done");
+        if (i < step) dot.classList.add("done");
+        if (i === step) dot.classList.add("active");
+      }
+    }
+
+    function selectOnboardingLang(chosen) {
+      haptic("medium");
+      userChoseLang = true;
+      lang = chosen;
+      applyLang();
+      var t = i18n[lang];
+      document.getElementById("ob2-title").textContent = t.ob2Title;
+      document.getElementById("ob2-sub").textContent = t.ob2Sub;
+      document.getElementById("ob2-features").innerHTML = t.ob2Feat.map(function(f) { return "<div>" + f + "</div>"; }).join("");
+      document.getElementById("ob2-next").textContent = t.ob2Next;
+      showObStep(2);
+    }
+
+    function goToStep3() {
+      haptic("medium");
+      var t = i18n[lang];
+      document.getElementById("ob3-title").textContent = t.ob3Title;
+      document.getElementById("ob3-sub").textContent = t.ob3Sub;
+      document.getElementById("ob3-next").textContent = t.ob3Next;
+      document.getElementById("ob3-retry").textContent = t.ob3Retry;
+      showObStep(3);
+      detectOnboardingGps();
+    }
+
+    function detectOnboardingGps() {
+      var t = i18n[lang];
+      var st = document.getElementById("ob3-status");
+      var nextBtn = document.getElementById("ob3-next");
+      var retryBtn = document.getElementById("ob3-retry");
+      st.style.color = "#fde047";
+      st.textContent = t.ob3Wait;
+      nextBtn.style.display = "none";
+      retryBtn.style.display = "none";
+
+      if (!navigator.geolocation) {
+        st.style.color = "#fca5a5";
+        st.textContent = t.ob3Err;
+        retryBtn.style.display = "flex";
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        function(pos) {
+          haptic("success");
+          userLat = parseFloat(pos.coords.latitude.toFixed(5));
+          userLon = parseFloat(pos.coords.longitude.toFixed(5));
+          st.style.color = "#86efac";
+          st.textContent = t.ob3Ok;
+          nextBtn.style.display = "flex";
+
+          var mapBox = document.getElementById("ob-mini-map");
+          mapBox.style.display = "block";
+          if (!obMap) {
+            obMap = L.map("ob-mini-map", { zoomControl: false, attributionControl: false }).setView([userLat, userLon], 13);
+            L.tileLayer("https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png").addTo(obMap);
+            L.marker([userLat, userLon]).addTo(obMap);
+          } else {
+            obMap.setView([userLat, userLon], 13);
+          }
+          setTimeout(function() { obMap.invalidateSize(); }, 180);
+        },
+        function() {
+          haptic("error");
+          st.style.color = "#fca5a5";
+          st.textContent = t.ob3Err;
+          retryBtn.style.display = "flex";
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function goToStep4() {
+      haptic("medium");
+      var t = i18n[lang];
+      document.getElementById("ob4-title").textContent = t.ob4Title;
+      document.getElementById("ob4-sub").textContent = t.ob4Sub;
+      document.getElementById("ob4-finish").textContent = t.ob4Finish;
+      setObRadius(userRadius);
+      showObStep(4);
+    }
+
+    function setObRadius(val) {
+      haptic("light");
+      userRadius = parseInt(val, 10);
+      document.getElementById("ob-rad-slider").value = userRadius;
+      document.getElementById("ob-rad-tag").textContent = formatDistUnit(userRadius);
+      document.querySelectorAll(".rad-chip").forEach(function(c) {
+        c.classList.toggle("active", parseInt(c.textContent, 10) === userRadius);
+      });
+    }
+
+    async function finishOnboarding() {
+      haptic("medium");
+      var t = i18n[lang];
+      var st = document.getElementById("ob4-status");
+      st.style.color = "#fde047";
+      st.textContent = t.ob4Saving;
+
+      try {
+        await fetch(API_SUB_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, name: userName, lat: userLat, lon: userLon, radius_km: userRadius, lang: lang })
+        });
+      } catch (e) {}
+
+      try { localStorage.setItem("af_onboarded_" + chatId, "1"); } catch (e) {}
+      haptic("success");
+      document.getElementById("onboarding").classList.remove("show");
+      document.getElementById("rad-slider").value = userRadius;
+      loadDashboard();
+    }
+
+    function reopenOnboarding() {
+      haptic("light");
+      showObStep(1);
+      document.getElementById("onboarding").classList.add("show");
+    }
+        const tileLayers = {
       street: L.tileLayer("https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png"),
       sat: L.tileLayer("https://server.arcgisonline." + "com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"),
       dark: L.tileLayer("https://{s}.basemaps.cartocdn." + "com/dark_all/{z}/{x}/{y}{r}.png")
@@ -515,25 +753,16 @@
       }
     }
 
-    function autoLocateAndSync() {
+    function recenterLiveGps() {
+      haptic("medium");
       if (!navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition(
-        function(pos) {
-          hasLiveGps = true;
-          userLat = parseFloat(pos.coords.latitude.toFixed(5));
-          userLon = parseFloat(pos.coords.longitude.toFixed(5));
-          document.getElementById("gps-warn-bar").style.display = "none";
-          renderMapPins(latestHotspots, latestReports);
-          loadWeather();
-          saveZoneQuietly();
-        },
-        function() {
-          if (!hasLiveGps) {
-            document.getElementById("gps-warn-bar").style.display = "flex";
-          }
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
+      navigator.geolocation.getCurrentPosition(function(pos) {
+        userLat = parseFloat(pos.coords.latitude.toFixed(5));
+        userLon = parseFloat(pos.coords.longitude.toFixed(5));
+        renderMapPins(latestHotspots, latestReports);
+        loadWeather();
+        saveZoneQuietly();
+      });
     }
 
     function updatePinDist() {
@@ -602,8 +831,6 @@
       document.getElementById("lang-btn").textContent = t.langBtn;
       document.getElementById("hdr-title").textContent = t.title;
       document.getElementById("hdr-sub").textContent = t.sub;
-      document.getElementById("gps-warn-txt").textContent = t.gpsWarn;
-      document.getElementById("gps-retry-btn").textContent = t.gpsRetry;
       document.getElementById("lbl-slider").textContent = t.lblSlider;
       document.getElementById("rad-val-tag").textContent = formatDistUnit(userRadius);
       document.getElementById("lyr-street").textContent = t.lyrStreet;
@@ -673,7 +900,7 @@
       map.setView([userLat, userLon], userRadius >= 30 ? 8 : 10);
       setTimeout(function() { map.invalidateSize(); }, 250);
       L.circle([userLat, userLon], { radius: userRadius * 1000, color: "#16a34a", fillOpacity: 0.12 }).addTo(markersLayer);
-      L.marker([userLat, userLon]).addTo(markersLayer).bindPopup("📍 Votre position");
+      L.marker([userLat, userLon]).addTo(markersLayer).bindPopup("📍 Votre zone");
 
       (hotspots || []).forEach(function(h) {
         L.circleMarker([h.lat, h.lon], { radius: 7, color: "#dc2626", fillColor: "#ef4444", fillOpacity: 0.85 })
@@ -730,9 +957,7 @@
 
         document.getElementById("w-temp").textContent = temp + "°C";
         document.getElementById("w-hum").textContent = hum + "%";
-        document.getElementById("w-wind").textContent = (lang === "ar")
-          ? (wind + " كم/سا ← " + dirLabel)
-          : (wind + " km/h → " + dirLabel);
+        document.getElementById("w-wind").textContent = (lang === "ar") ? (wind + " كم/سا ← " + dirLabel) : (wind + " km/h → " + dirLabel);
 
         document.getElementById("m-temp-val").textContent = temp + "°C";
         const tPct = Math.max(5, Math.min(100, (temp / 45) * 100));
@@ -766,22 +991,29 @@
     }
 
     async function loadDashboard() {
+      var hasSavedProfile = false;
       try {
         const res = await fetch(API_GET_URL + "?chat_id=" + chatId);
         const data = await res.json();
         latestHotspots = data.hotspots || [];
         latestReports = data.reports || [];
         if (data.user && data.user.chat_id && data.user.lat) {
-          if (!hasLiveGps) {
-            userLat = parseFloat(data.user.lat);
-            userLon = parseFloat(data.user.lon);
-          }
+          hasSavedProfile = true;
+          userLat = parseFloat(data.user.lat);
+          userLon = parseFloat(data.user.lon);
           userRadius = parseFloat(data.user.radius_km) || 10;
           if (data.user.lang && !userChoseLang) lang = data.user.lang;
           document.getElementById("rad-slider").value = userRadius;
         }
         document.getElementById("stat-sat").textContent = latestHotspots.length + latestReports.length;
       } catch (e) {}
+
+      var localFlag = false;
+      try { localFlag = localStorage.getItem("af_onboarded_" + chatId) === "1"; } catch (e) {}
+
+      if (!hasSavedProfile && !localFlag) {
+        document.getElementById("onboarding").classList.add("show");
+      }
 
       applyLang();
       renderMapPins(latestHotspots, latestReports);
@@ -850,8 +1082,8 @@
 
     setInterval(loadDashboard, 60000);
     loadDashboard();
-    autoLocateAndSync();
   </script>
 </body>
 </html>
+
 
