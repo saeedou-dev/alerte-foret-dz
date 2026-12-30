@@ -1040,7 +1040,7 @@
           userRadius = parseFloat(data.user.radius_km) || 10;
           if (data.user.lang && !userChoseLang) lang = data.user.lang;
           const slider = document.getElementById("rad-slider");
-          if (slider) slider.value = userRadius;
+          if (slider) slider.value = userRadius; 
         }
       } catch (e) {}
 
