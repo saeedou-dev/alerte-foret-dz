@@ -1109,11 +1109,11 @@
             : "✅ <b>Signalement enregistré</b> — en cours de vérification.";
         }
         loadDashboard();
-      } catch (e) {
+    } catch (e) {
         haptic("error");
         box.style.background = "#fee2e2";
         box.style.color = "#991b1b";
-        box.textContent = (lang === "ar") ? "❌ تعذر الاتصال بالخادم." : "❌ Erreur de connexion au serveur.";
+        box.textContent = ((lang === "ar") ? "❌ خطأ: " : "❌ Erreur: ") + (e && e.message ? e.message : String(e));
       }
     }
 
