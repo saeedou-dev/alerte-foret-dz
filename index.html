@@ -1086,7 +1086,9 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ chat_id: chatId, lat: lat, lon: lon, lang: lang })
         });
-        const data = await res.json();
+             const rawText = await res.text();
+     const data = rawText ? JSON.parse(rawText) : { blocked: false, status: "pending" };
+
         if (data.blocked) {
           haptic("error");
           box.style.background = "#fee2e2";
@@ -1113,7 +1115,7 @@
         haptic("error");
         box.style.background = "#fee2e2";
         box.style.color = "#991b1b";
-        box.textContent = ((lang === "ar") ? "❌ خطأ: " : "❌ Erreur: ") + (e && e.message ? e.message : String(e));
+            box.textContent = (lang === "ar") ? "❌ تعذر الاتصال بالخادم." : "❌ Erreur de connexion au serveur.";
       }
     }
 
