@@ -1059,7 +1059,7 @@
       renderMapPins(latestHotspots, latestReports);
       loadWeather();
     }
-  async function sendUnifiedReport() {
+     async function sendUnifiedReport() {
       haptic("medium");
       const box = document.getElementById("report-status");
       box.style.display = "block";
@@ -1095,13 +1095,30 @@
       if (guard.lastAt > 0 && minsAgo < 30) {
         guard.strikes += 1;
         try { localStorage.setItem(storageKey, JSON.stringify(guard)); } catch (e) {}
+
+        // Sync strike count (1, 2, 3) to Subscribers sheet
+        fetch(API_SUB_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: chatId,
+            name: userName,
+            lat: userLat,
+            lon: userLon,
+            radius_km: userRadius,
+            lang: lang,
+            last_report_at: new Date(guard.lastAt).toISOString(),
+            strikes: guard.strikes
+          })
+        }).catch(function() {});
+
         const waitMins = Math.ceil(30 - minsAgo);
         haptic("error");
         box.style.background = "#fef3c7";
         box.style.color = "#92400e";
         box.textContent = (lang === "ar")
-          ? `⏳ تم تسجيل بلاغك مسبقاً. انتظر ${waitMins} دقيقة (تحذير ${guard.strikes}/3).`
-          : `⏳ Signalement déjà enregistré. Patientez ${waitMins} min (avertissement ${guard.strikes}/3).`;
+          ? "⏳ تم تسجيل بلاغك مسبقاً. انتظر " + waitMins + " دقيقة (تحذير " + guard.strikes + "/3)."
+          : "⏳ Signalement déjà enregistré. Patientez " + waitMins + " min (avertissement " + guard.strikes + "/3).";
         return;
       }
 
@@ -1129,9 +1146,24 @@
           return;
         }
 
-        // Record timestamp of this valid report for the 30-minute cooldown
+        // Save timestamp of this valid report & sync last_report_at + strikes to Subscribers sheet
         guard.lastAt = Date.now();
         try { localStorage.setItem(storageKey, JSON.stringify(guard)); } catch (e) {}
+
+        fetch(API_SUB_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: chatId,
+            name: userName,
+            lat: userLat,
+            lon: userLon,
+            radius_km: userRadius,
+            lang: lang,
+            last_report_at: new Date(guard.lastAt).toISOString(),
+            strikes: guard.strikes
+          })
+        }).catch(function() {});
 
         haptic("success");
         if (data.status === "verified") {
@@ -1155,6 +1187,7 @@
         box.textContent = (lang === "ar") ? "❌ تعذر الاتصال بالخادم." : "❌ Erreur de connexion au serveur.";
       }
     }
+
 
 
        setInterval(function() {
