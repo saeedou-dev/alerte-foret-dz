@@ -693,9 +693,12 @@
       loadDashboard();
     }
 
-    function reopenOnboarding() {
+       function reopenOnboarding() {
       haptic("light");
-      try { localStorage.removeItem("af_onboarded_" + chatId); } catch (e) {}
+      try {
+        localStorage.removeItem("af_onboarded_" + chatId);
+        localStorage.removeItem("af_guard_" + chatId);
+      } catch (e) {}
       showObStep(1);
       document.getElementById("onboarding").classList.add("show");
     }
@@ -1057,11 +1060,12 @@
       loadWeather();
     }
 
-    async function sendUnifiedReport() {
+    async function sendUnifiedReport() {    async function sendUnifiedReport() {
       haptic("medium");
       const box = document.getElementById("report-status");
       box.style.display = "block";
 
+      // 1. Distance check (max 15 km from user GPS)
       const distFromUser = getDistanceKm(userLat, userLon, pinLat, pinLon);
       if (distFromUser > 15) {
         haptic("error");
@@ -1070,6 +1074,35 @@
         box.textContent = (lang === "ar")
           ? "⚠️ لا يمكنك الإبلاغ عن نقطة تبعد أكثر من 15 كم عن موقعك الحالي."
           : "⚠️ Impossible de signaler un point à plus de 15 km de votre position GPS.";
+        return;
+      }
+
+      // 2. Instant 30-minute cooldown & 3-strike guard
+      const storageKey = "af_guard_" + chatId;
+      let guard = { lastAt: 0, strikes: 0 };
+      try { guard = JSON.parse(localStorage.getItem(storageKey)) || guard; } catch (e) {}
+
+      if (guard.strikes >= 3) {
+        haptic("error");
+        box.style.background = "#fee2e2";
+        box.style.color = "#991b1b";
+        box.textContent = (lang === "ar")
+          ? "🚫 تم تعليق ميزة التبليغ في حسابك (3/3 مخالفات)."
+          : "🚫 Signalement suspendu sur votre compte (3/3 avertissements).";
+        return;
+      }
+
+      const minsAgo = (Date.now() - guard.lastAt) / 60000;
+      if (guard.lastAt > 0 && minsAgo < 30) {
+        guard.strikes += 1;
+        try { localStorage.setItem(storageKey, JSON.stringify(guard)); } catch (e) {}
+        const waitMins = Math.ceil(30 - minsAgo);
+        haptic("error");
+        box.style.background = "#fef3c7";
+        box.style.color = "#92400e";
+        box.textContent = (lang === "ar")
+          ? `⏳ تم تسجيل بلاغك مسبقاً. انتظر ${waitMins} دقيقة (تحذير ${guard.strikes}/3).`
+          : `⏳ Signalement déjà enregistré. Patientez ${waitMins} min (avertissement ${guard.strikes}/3).`;
         return;
       }
 
@@ -1086,8 +1119,8 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ chat_id: chatId, lat: lat, lon: lon, lang: lang })
         });
-             const rawText = await res.text();
-     const data = rawText ? JSON.parse(rawText) : { blocked: false, status: "pending" };
+        const rawText = await res.text();
+        const data = rawText ? JSON.parse(rawText) : { blocked: false, status: "pending" };
 
         if (data.blocked) {
           haptic("error");
@@ -1096,6 +1129,11 @@
           box.innerHTML = data.message;
           return;
         }
+
+        // Record timestamp of this valid report for the 30-minute cooldown
+        guard.lastAt = Date.now();
+        try { localStorage.setItem(storageKey, JSON.stringify(guard)); } catch (e) {}
+
         haptic("success");
         if (data.status === "verified") {
           box.style.background = "#fee2e2";
@@ -1111,13 +1149,14 @@
             : "✅ <b>Signalement enregistré</b> — en cours de vérification.";
         }
         loadDashboard();
-    } catch (e) {
+      } catch (e) {
         haptic("error");
         box.style.background = "#fee2e2";
         box.style.color = "#991b1b";
-            box.textContent = (lang === "ar") ? "❌ تعذر الاتصال بالخادم." : "❌ Erreur de connexion au serveur.";
+        box.textContent = (lang === "ar") ? "❌ تعذر الاتصال بالخادم." : "❌ Erreur de connexion au serveur.";
       }
     }
+
 
        setInterval(function() {
       if (!document.hidden) loadDashboard();
