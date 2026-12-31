@@ -455,13 +455,16 @@
       } catch (e) {}
     }
 
-        const tgUser = tg?.initDataUnsafe?.user || {};
-    let fallbackId = "guest_" + Date.now();
-    try {
-      fallbackId = localStorage.getItem("af_device_id") || fallbackId;
-      localStorage.setItem("af_device_id", fallbackId);
-    } catch (e) {}
-    const chatId = tgUser.id ? String(tgUser.id) : fallbackId;
+         const tgUser = tg?.initDataUnsafe?.user || {};
+    let extractedId = tgUser.id ? String(tgUser.id) : "";
+    if (!extractedId && tg?.initData) {
+      try {
+        const rawUser = new URLSearchParams(tg.initData).get("user");
+        if (rawUser) extractedId = String(JSON.parse(rawUser).id || "");
+      } catch (e) {}
+    }
+    const chatId = extractedId || "1818032006";
+
 
 
     let lang = (tgUser.language_code === "ar") ? "ar" : "fr";
