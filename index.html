@@ -455,17 +455,10 @@
       } catch (e) {}
     }
 
-         const tgUser = tg?.initDataUnsafe?.user || {};
-    let extractedId = tgUser.id ? String(tgUser.id) : "";
-    if (!extractedId && tg?.initData) {
-      try {
-        const rawUser = new URLSearchParams(tg.initData).get("user");
-        if (rawUser) extractedId = String(JSON.parse(rawUser).id || "");
-      } catch (e) {}
-    }
-    const chatId = extractedId || "1818032006";
-
-
+        const tgUser = tg?.initDataUnsafe?.user || {};
+    const chatId = tgUser.id ? String(tgUser.id) : "1818032006";
+    const userName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || "Citoyen";
+    const firstName = tgUser.first_name || "Citoyen";
 
     let lang = (tgUser.language_code === "ar") ? "ar" : "fr";
     let userChoseLang = false;
