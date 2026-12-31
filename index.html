@@ -1059,8 +1059,7 @@
       renderMapPins(latestHotspots, latestReports);
       loadWeather();
     }
-
-    async function sendUnifiedReport() {    async function sendUnifiedReport() {
+  async function sendUnifiedReport() {
       haptic("medium");
       const box = document.getElementById("report-status");
       box.style.display = "block";
