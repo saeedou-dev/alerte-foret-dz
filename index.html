@@ -447,6 +447,29 @@
       font-weight: 900; font-size: 12px; padding: 3px 9px; border-radius: 9px;
       background: rgba(74, 222, 128, 0.15); color: #4ade80;
     }
+    /* Daily Vigilance Card (Accueil) */
+    .tip-card {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(15, 23, 42, 0.82));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .tip-streak-pill {
+      background: rgba(249, 115, 22, 0.2); border: 1px solid rgba(251, 146, 60, 0.45);
+      color: #fdba74; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 12px;
+    }
+    .tip-body {
+      font-size: 13px; color: #e2e8f0; line-height: 1.5; margin: 6px 0 11px;
+    }
+    .tip-ack-btn {
+      width: 100%; padding: 10px 12px; border-radius: 11px; border: none;
+      background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff;
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .tip-ack-btn:active { transform: scale(0.98); }
+    .tip-done-pill {
+      width: 100%; padding: 9px 12px; border-radius: 11px; text-align: center;
+      background: rgba(22, 163, 74, 0.18); border: 1px solid rgba(74, 222, 128, 0.4);
+      color: #4ade80; font-size: 12px; font-weight: 800; display: none;
+    }
 
   </style>
 </head>
@@ -570,6 +593,20 @@
       </div>
     </div>
   </div>
+  
+    <div class="card tip-card">
+      <div class="card-title">
+        <span id="daily-tip-title">💡 Conseil Protection Civile du jour</span>
+        <span class="tip-streak-pill" id="daily-streak-pill">🔥 0j</span>
+      </div>
+      <div class="tip-body" id="daily-tip-text"></div>
+      <button class="tip-ack-btn" id="daily-tip-btn" onclick="acknowledgeDailyTip()">
+        👍 Lu &amp; Compris (+10 XP)
+      </button>
+      <div class="tip-done-pill" id="daily-tip-done">
+        ✅ Validé aujourd'hui (+10 XP)
+      </div>
+    </div>
 
   <div id="tab-map" class="page">
     <div class="card" style="padding: 10px;">
@@ -1549,8 +1586,125 @@
         setTimeout(loadDashboard, 3000);
       }).catch(function() {});
     }
+    // --- Daily Protection Civile & DGF Micro-Tips (Continuous Calendar Rotation) ---
+    const DAILY_TIPS = [
+      {
+        fr: "🚫 Ne brûlez jamais d'herbes sèches ou déchets agricoles en été : 80 % des feux de forêt démarrent d'une incinération non maîtrisée.",
+        ar: "🚫 لا تحرق الأعشاب اليابسة أو مخلفات الفلاحة صيفاً: 80% من حرائق الغابات تبدأ من حرق عشوائي."
+      },
+      {
+        fr: "🚬 Un mégot jeté par la fenêtre d'une voiture peut couver 30 minutes dans l'herbe sèche avant de déclencher un brasier.",
+        ar: "🚬 عقب سيجارة مرمي من نافذة السيارة قد يشتعل ببطء لـ 30 دقيقة في الأعشاب الجافة قبل اندلاع حريق."
+      },
+      {
+        fr: "🍾 Ne laissez jamais de bouteilles ou débris de verre en forêt : sous le soleil, ils agissent comme une loupe et enflamment les feuilles.",
+        ar: "🍾 لا تترك قارورات أو شظايا الزجاج في الغابة: تحت أشعة الشمس تعمل كعدسة مكبرة وتشعل الأوراق."
+      },
+      {
+        fr: "🔥 Tout barbecue ou feu de camp est strictement interdit à moins de 200 mètres des massifs forestiers.",
+        ar: "🔥 يُمنع منعاً باتاً إشعال الشواء أو النار على بُعد أقل من 200 متر من الغابات."
+      },
+      {
+        fr: "🐝 Apiculteurs : utilisez toujours votre enfumoir sur un sol désherbé et gardez un bidon d'eau à portée de main.",
+        ar: "🐝 لمربي النحل: استعملوا المدخنة فوق أرض منظفة من الأعشاب واحتفظوا دائماً بدلو ماء قريب."
+      },
+      {
+        fr: "🚗 Ne garez jamais votre voiture sur des herbes hautes et sèches : le pot d'échappement brûlant suffit à les enflammer.",
+        ar: "🚗 لا تركن سيارتك فوق الأعشاب اليابسة المرتفعة: حرارة أنبوب العادم تكفي لإشعالها فوراً."
+      },
+      {
+        fr: "💨 Par vent fort (>30 km/h), les braises peuvent voler à plus de 500 mètres devant le front du feu : fermez volets et aérations.",
+        ar: "💨 عند هبوب رياح قوية (>30 كم/سا)، تتطاير الجمرة لأكثر من 500 متر: أغلق النوافذ وفتحات التهوية."
+      },
+      {
+        fr: "📞 Dès la première fumée suspecte, signalez dans l'app et appelez le 14 (Protection Civile) ou le 1070 (Forêts) sans attendre.",
+        ar: "📞 فور رؤية أول دخان مشبوه، بلّغ عبر التطبيق واتصل بـ 14 (الحماية المدنية) أو 1070 (الغابات) دون تأخير."
+      },
+      {
+        fr: "⛽ Éloignez les bouteilles de gaz, bidons d'essence et tas de bois d'au moins 10 mètres des murs de l'habitation.",
+        ar: "⛽ أبعد قارورات الغاز وصفائح الوقود وأكوام الحطب بـ 10 أمتار على الأقل عن جدران المنزل."
+      },
+      {
+        fr: "🚒 Gardez toujours l'accès à votre propriété dégagé (min. 3,5 m de large) pour permettre le passage des camions-citernes.",
+        ar: "🚒 اترك دائماً مدخل منزلك مفتوحاً (بعرض 3.5 م على الأقل) لتسهيل مرور شاحنات الإطفاء."
+      },
+      {
+        fr: "🏠 En cas d'incendie proche, n'évacuez jamais en voiture au dernier moment sans consigne : une maison fermée protège mieux qu'un habitacle.",
+        ar: "🏠 عند اقتراب الحريق، لا تغادر بالسيارة في اللحظة الأخيرة دون توجيه: المنزل المغلق يحميك أكثر."
+      },
+      {
+        fr: "💧 Remplissez vos citernes, bassins et tuyaux d'arrosage dès l'annonce d'une alerte canicule ou vent fort.",
+        ar: "💧 املأ خزانات المياه وجهّز خراطيم السقي فور الإعلان عن موجة حر أو رياح قوية."
+      }
+    ];
+
+    function getTodayKey() {
+      return new Date().toISOString().slice(0, 10); // YYYY-MM-DD
+    }
+
+    function getDayOfYear() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      return Math.floor((now - start) / 86400000);
+    }
+
+    function getCivicStats() {
+      try {
+        return JSON.parse(localStorage.getItem("af_civic_" + chatId)) || { xp: 0, streak: 0, lastTipDate: "" };
+      } catch (e) {
+        return { xp: 0, streak: 0, lastTipDate: "" };
+      }
+    }
+
+    function saveCivicStats(stats) {
+      try { localStorage.setItem("af_civic_" + chatId, JSON.stringify(stats)); } catch (e) {}
+    }
+
+    function renderDailyTipCard() {
+      const isAr = lang === "ar";
+      const stats = getCivicStats();
+      const today = getTodayKey();
+      const tipObj = DAILY_TIPS[getDayOfYear() % DAILY_TIPS.length];
+
+      document.getElementById("daily-tip-title").textContent = isAr
+        ? "💡 نصيحة الحماية المدنية لليوم"
+        : "💡 Conseil Protection Civile du jour";
+      document.getElementById("daily-tip-text").textContent = tipObj[lang] || tipObj.fr;
+      document.getElementById("daily-streak-pill").textContent = isAr
+        ? `🔥 ${stats.streak} يوم • ${stats.xp} XP`
+        : `🔥 ${stats.streak}j • ${stats.xp} XP`;
+
+      const btn = document.getElementById("daily-tip-btn");
+      const donePill = document.getElementById("daily-tip-done");
+
+      if (stats.lastTipDate === today) {
+        btn.style.display = "none";
+        donePill.style.display = "block";
+        donePill.textContent = isAr ? "✅ تمت القراءة اليوم (+10 XP)" : "✅ Validé aujourd'hui (+10 XP)";
+      } else {
+        btn.style.display = "block";
+        donePill.style.display = "none";
+        btn.textContent = isAr ? "👍 قرأت وفهمت (+10 XP)" : "👍 Lu & Compris (+10 XP)";
+      }
+    }
+
+    function acknowledgeDailyTip() {
+      const stats = getCivicStats();
+      const today = getTodayKey();
+      if (stats.lastTipDate === today) return;
+
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      stats.streak = (stats.lastTipDate === yesterday) ? (stats.streak + 1) : 1;
+      stats.lastTipDate = today;
+      stats.xp = (stats.xp || 0) + 10;
+
+      saveCivicStats(stats);
+      haptic("success");
+      renderDailyTipCard();
+    }
 
     function initFireAudit() {
+      if (typeof renderDailyTipCard === "function") renderDailyTipCard();
       loadSavedAudit();
       const isAr = lang === "ar";
       document.getElementById("aud-intro-title").textContent = isAr
