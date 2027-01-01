@@ -1513,7 +1513,26 @@
       return Math.round(total);
     }
 
-    function syncAuditScoreToSheet(score) {
+       function syncAuditScoreToSheet(score) {
+      // Immediately reflect the user's new score in the local leaderboard UI
+      if (!latestLeaderboard || !Array.isArray(latestLeaderboard.top5)) {
+        latestLeaderboard = { avg_score: score, total_neighbors: 1, user_rank: 1, top5: [] };
+      }
+      const existing = latestLeaderboard.top5.find(item => item.is_me);
+      if (existing) {
+        existing.score = score;
+      } else {
+        latestLeaderboard.top5.push({ name: firstName, score: score, is_me: true });
+        latestLeaderboard.total_neighbors = (latestLeaderboard.total_neighbors || 0) + 1;
+      }
+      latestLeaderboard.top5.sort((a, b) => b.score - a.score);
+      const myPos = latestLeaderboard.top5.findIndex(item => item.is_me);
+      if (myPos >= 0) latestLeaderboard.user_rank = myPos + 1;
+      latestLeaderboard.avg_score = Math.round(
+        latestLeaderboard.top5.reduce((sum, i) => sum + i.score, 0) / latestLeaderboard.top5.length
+      );
+      renderLeaderboard();
+
       fetch(API_SUB_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1527,7 +1546,7 @@
           safety_score: score
         })
       }).then(function() {
-        setTimeout(loadDashboard, 1200);
+        setTimeout(loadDashboard, 3000);
       }).catch(function() {});
     }
 
