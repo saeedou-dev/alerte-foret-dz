@@ -594,7 +594,7 @@
     </div>
 
   
-       <div class="card tip-card">
+      <div id="daily-tip-card" class="card tip-card" style="display: none;">
       <div class="card-title">
         <span id="daily-tip-title">💡 Conseil Protection Civile du jour</span>
         <span class="tip-streak-pill" id="daily-streak-pill">🔥 0j</span>
@@ -1662,6 +1662,12 @@
     }
 
     function renderDailyTipCard() {
+            loadSavedAudit();
+      const tipCard = document.getElementById("daily-tip-card");
+      const hasCompletedAudit = Object.keys(auditAnswers || {}).length >= AUDIT_QUESTIONS.length;
+      if (tipCard) tipCard.style.display = hasCompletedAudit ? "block" : "none";
+      if (!hasCompletedAudit) return;
+
       const isAr = lang === "ar";
       const stats = getCivicStats();
       const today = getTodayKey();
