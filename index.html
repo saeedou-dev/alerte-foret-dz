@@ -2113,9 +2113,7 @@
 
     function renderLeaderboard() {
       const isAr = lang === "ar";
-      document.getElementById("lb-title").textContent = isAr
-        ? "🏆 ترتيب الجيران الأكثر جاهزية (10 كم)"
-        : "🏆 Classement Protection (Rayon 10 km)";
+    
       document.getElementById("lb-avg-lbl").textContent = isAr ? "متوسط أمان منطقتك" : "Moyenne de votre zone";
       document.getElementById("lb-rank-lbl").textContent = isAr ? "ترتيبك المحلي" : "Votre rang local";
 
