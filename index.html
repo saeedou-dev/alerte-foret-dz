@@ -545,6 +545,149 @@
       margin-top: 10px; padding: 11px 12px; border-radius: 10px;
       font-size: 12.5px; line-height: 1.45; display: none; font-weight: 600;
     }
+    /* Forest-Themed 4-Slide Onboarding */
+    #onboarding {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at 50% 0%, #0d3322 0%, #061810 65%, #04110b 100%);
+      color: #f8fafc; display: none; flex-direction: column; overflow-y: auto;
+    }
+    .ob-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px 8px; position: relative; z-index: 10;
+    }
+    .ob-back-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06); color: #e2e8f0; font-size: 15px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .ob-brand-pill {
+      display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: #86efac;
+    }
+    .ob-lang-switch {
+      display: flex; background: rgba(255,255,255,0.08); border-radius: 20px; padding: 2px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .ob-lang-opt {
+      padding: 4px 9px; border-radius: 16px; border: none; background: transparent;
+      color: #cbd5e1; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .ob-lang-opt.active { background: #16a34a; color: #fff; }
+
+    .ob-slide {
+      flex: 1; display: none; flex-direction: column; padding: 0 18px 20px;
+      justify-content: space-between;
+    }
+    .ob-slide.active { display: flex; }
+
+    .ob-hero-art {
+      margin: -48px -18px 10px; position: relative; overflow: hidden;
+    }
+    .ob-shield-badge {
+      width: 68px; height: 68px; border-radius: 50%; margin: -36px auto 10px;
+      background: linear-gradient(145deg, #0f3d28, #071f14);
+      border: 3px solid #eab308; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      display: flex; align-items: center; justify-content: center; font-size: 30px;
+      position: relative; z-index: 5;
+    }
+    .ob-title {
+      font-size: 22px; font-weight: 900; text-align: center; line-height: 1.25;
+      color: #ffffff; margin: 4px 0 8px; letter-spacing: -0.3px;
+    }
+    .ob-sub {
+      font-size: 13px; color: #a7f3d0; text-align: center; line-height: 1.5;
+      margin: 0 auto 14px; max-width: 310px; opacity: 0.9;
+    }
+
+    .ob-step-list { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 14px; }
+    .ob-step-card {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(16, 48, 34, 0.72); border: 1px solid rgba(74, 222, 128, 0.22);
+      border-radius: 14px; padding: 12px;
+    }
+    .ob-step-num {
+      width: 24px; height: 24px; border-radius: 50%; background: #16a34a; color: #fff;
+      font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .ob-step-body { flex: 1; }
+    .ob-step-h { font-size: 13px; font-weight: 800; color: #f8fafc; margin-bottom: 2px; }
+    .ob-step-p { font-size: 11.5px; color: #94a3b8; line-height: 1.35; }
+    .ob-step-ico { font-size: 24px; flex-shrink: 0; }
+
+    .ob-audit-box {
+      background: rgba(16, 48, 34, 0.78); border: 1px solid rgba(234, 179, 8, 0.35);
+      border-radius: 16px; padding: 14px; text-align: center; margin: 8px 0 12px;
+    }
+    .ob-xp-tag {
+      display: inline-block; background: rgba(234, 179, 8, 0.18); border: 1px solid rgba(234, 179, 8, 0.45);
+      color: #fde047; font-size: 11.5px; font-weight: 800; padding: 4px 12px;
+      border-radius: 20px; margin-top: 8px;
+    }
+
+    .ob-cta {
+      width: 100%; padding: 14px 16px; border: none; border-radius: 26px;
+      background: linear-gradient(135deg, #22c55e, #15803d); color: #fff;
+      font-size: 14.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.38);
+    }
+    .ob-cta:active { transform: scale(0.98); }
+
+    .ob-dots {
+      display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 10px;
+    }
+    .ob-dot-row { display: flex; gap: 6px; }
+    .ob-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.22);
+      transition: all 0.2s ease;
+    }
+    .ob-dot.active { width: 18px; border-radius: 6px; background: #4ade80; }
+    .ob-counter { font-size: 11px; color: #94a3b8; font-weight: 700; }
+    /* 3-Slide Prevention Tab Intro */
+    .prev-intro-card {
+      background: radial-gradient(circle at 50% 0%, #11422c 0%, #071e14 70%, #05150e 100%);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 18px; padding: 0 16px 18px; overflow: hidden; color: #f8fafc;
+    }
+    .prev-slide { display: none; flex-direction: column; }
+    .prev-slide.active { display: flex; }
+    .prev-art { margin: 0 -16px 8px; overflow: hidden; }
+    .prev-shield {
+      width: 60px; height: 60px; border-radius: 50%; margin: -32px auto 8px;
+      background: linear-gradient(145deg, #0f3d28, #071f14);
+      border: 2.5px solid #eab308; box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+      position: relative; z-index: 4;
+    }
+    .prev-h {
+      font-size: 19px; font-weight: 900; text-align: center; line-height: 1.25;
+      color: #fff; margin: 2px 0 6px;
+    }
+    .prev-p {
+      font-size: 12.5px; color: #a7f3d0; text-align: center; line-height: 1.45;
+      margin: 0 auto 14px; max-width: 290px; opacity: 0.9;
+    }
+    .prev-steps { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 14px; }
+    .prev-step-row {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(16, 48, 34, 0.75); border: 1px solid rgba(74, 222, 128, 0.22);
+      border-radius: 12px; padding: 10px;
+    }
+    .prev-num {
+      width: 22px; height: 22px; border-radius: 50%; background: #16a34a; color: #fff;
+      font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .prev-cta {
+      width: 100%; padding: 13px 14px; border: none; border-radius: 24px;
+      background: linear-gradient(135deg, #22c55e, #15803d); color: #fff;
+      font-size: 13.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(22, 163, 74, 0.35);
+    }
+    .prev-cta:active { transform: scale(0.98); }
+    .prev-dots { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 10px; }
+    .prev-dot-row { display: flex; gap: 5px; }
+    .prev-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.22); }
+    .prev-dot.active { width: 16px; border-radius: 5px; background: #4ade80; }
+    .prev-cnt { font-size: 10.5px; color: #94a3b8; font-weight: 700; }
 
   </style>
 </head>
@@ -742,15 +885,86 @@
 
      <div id="tab-prev" class="page">
     <!-- Card 1A: Intro (Shown only before first audit) -->
-    <div id="audit-intro" class="card audit-hero">
-      <div class="card-title" id="aud-intro-title">🏡 Audit Sécurité Incendie (30 sec)</div>
-      <p id="aud-intro-desc" style="font-size: 13px; color: #cbd5e1; line-height: 1.55; margin-bottom: 14px;">
-        Évaluez en 5 questions la protection de votre logement selon les recommandations de la Protection Civile.
-      </p>
-      <button class="btn-share" style="width: 100%;" onclick="startFireAudit()" id="aud-start-btn">
-        🛡️ Démarrer l'audit gratuit
-      </button>
+       <div id="audit-intro" class="prev-intro-card">
+      <!-- Slide 1/3 -->
+      <div id="prev-s-1" class="prev-slide active">
+        <div class="prev-art">
+          <svg viewBox="0 0 360 140" width="100%" height="140" preserveAspectRatio="none">
+            <path d="M0,0 L360,0 L360,115 Q180,148 0,115 Z" fill="#174532"/>
+            <polygon points="0,120 95,48 195,120" fill="#113626"/>
+            <polygon points="130,120 255,38 360,115 360,125 130,125" fill="#1b4d38"/>
+            <path d="M0,104 Q90,84 180,106 T360,100 L360,125 Q180,148 0,120 Z" fill="#0b291c"/>
+            <g fill="#061810">
+              <polygon points="52,90 42,114 62,114"/><polygon points="52,78 44,99 60,99"/>
+              <polygon points="308,88 297,114 319,114"/><polygon points="308,75 299,98 317,98"/>
+            </g>
+          </svg>
+        </div>
+        <div class="prev-shield">🛡️</div>
+        <div class="prev-h" id="ps1-h">Protégeons nos<br/>forêts ensemble</div>
+        <div class="prev-p" id="ps1-p">Chaque geste compte. Devenez acteur de la prévention des incendies.</div>
+        <button class="prev-cta" id="ps1-btn" onclick="goPrevIntroSlide(2)">Découvrir mon parcours →</button>
+        <div class="prev-dots">
+          <div class="prev-dot-row"><span class="prev-dot active"></span><span class="prev-dot"></span><span class="prev-dot"></span></div>
+          <span class="prev-cnt">1 / 3</span>
+        </div>
+      </div>
+
+      <!-- Slide 2/3 -->
+      <div id="prev-s-2" class="prev-slide" style="padding-top: 16px;">
+        <div class="prev-h" id="ps2-h">Votre mission<br/>commence ici</div>
+        <div class="prev-p" id="ps2-p" style="margin-bottom: 10px;">Apprenez, agissez, protégez nos forêts.</div>
+        <div class="prev-steps">
+          <div class="prev-step-row">
+            <div class="prev-num">1</div>
+            <div style="flex:1;">
+              <div style="font-size:12.5px; font-weight:800;" id="ps2-s1-h">Évaluez vos connaissances</div>
+              <div style="font-size:11px; color:#94a3b8;" id="ps2-s1-p">Faites un audit rapide de votre maison.</div>
+            </div>
+            <span style="font-size:20px;">📋</span>
+          </div>
+          <div class="prev-step-row">
+            <div class="prev-num">2</div>
+            <div style="flex:1;">
+              <div style="font-size:12.5px; font-weight:800;" id="ps2-s2-h">Accomplissez des missions</div>
+              <div style="font-size:11px; color:#94a3b8;" id="ps2-s2-p">Adoptez les bons réflexes terrain.</div>
+            </div>
+            <span style="font-size:20px;">🏆</span>
+          </div>
+          <div class="prev-step-row">
+            <div class="prev-num">3</div>
+            <div style="flex:1;">
+              <div style="font-size:12.5px; font-weight:800;" id="ps2-s3-h">Gagnez des XP et des badges</div>
+              <div style="font-size:11px; color:#94a3b8;" id="ps2-s3-p">Faites progresser votre score local.</div>
+            </div>
+            <span style="font-size:20px;">🎖️</span>
+          </div>
+        </div>
+        <button class="prev-cta" id="ps2-btn" onclick="goPrevIntroSlide(3)">Continuer →</button>
+        <div class="prev-dots">
+          <div class="prev-dot-row"><span class="prev-dot"></span><span class="prev-dot active"></span><span class="prev-dot"></span></div>
+          <span class="prev-cnt">2 / 3</span>
+        </div>
+      </div>
+
+      <!-- Slide 3/3 -->
+      <div id="prev-s-3" class="prev-slide" style="padding-top: 16px;">
+        <div class="prev-h" id="ps3-h">Prêt à devenir un<br/>Gardien Vigilant ?</div>
+        <div class="prev-shield" style="margin: 10px auto;">🌲</div>
+        <div style="background: rgba(16, 48, 34, 0.78); border: 1px solid rgba(234, 179, 8, 0.35); border-radius: 14px; padding: 12px; text-align: center; margin-bottom: 10px;">
+          <div style="font-size: 14px; font-weight: 900; color: #fff;" id="ps3-box-h">Audit sécurité incendie</div>
+          <div style="font-size: 11.5px; color: #94a3b8; margin-top: 2px;" id="ps3-box-p">5 questions • 1 minute</div>
+          <div style="display: inline-block; background: rgba(234,179,8,0.18); border: 1px solid rgba(234,179,8,0.45); color: #fde047; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 14px; margin-top: 6px;">⭐ +50 XP</div>
+        </div>
+        <div class="prev-p" id="ps3-desc">Identifiez les risques et découvrez les bons réflexes pour protéger votre environnement.</div>
+        <button class="prev-cta" id="ps3-btn" onclick="startFireAudit()">Commencer mon parcours →</button>
+        <div class="prev-dots">
+          <div class="prev-dot-row"><span class="prev-dot"></span><span class="prev-dot"></span><span class="prev-dot active"></span></div>
+          <span class="prev-cnt">3 / 3</span>
+        </div>
+      </div>
     </div>
+
 
     <!-- Card 1B: 5-Question Quiz (Shown while taking audit) -->
     <div id="audit-quiz" class="card" style="display: none;">
@@ -1834,22 +2048,40 @@
       haptic("success");
       renderDailyTipCard();
     }
+    function goPrevIntroSlide(step) {
+      haptic("light");
+      [1, 2, 3].forEach(function(n) {
+        const el = document.getElementById("prev-s-" + n);
+        if (el) el.classList.toggle("active", n === step);
+      });
+    }
 
     function initFireAudit() {
       if (typeof renderDailyTipCard === "function") renderDailyTipCard();
       if (typeof renderDailyTrivia === "function") renderDailyTrivia();
 
       loadSavedAudit();
-      const isAr = lang === "ar";
-      document.getElementById("aud-intro-title").textContent = isAr
-        ? "🏡 تقييم حماية المنزل من الحرائق (30 ثانية)"
-        : "🏡 Audit Sécurité Incendie (30 sec)";
-      document.getElementById("aud-intro-desc").textContent = isAr
-        ? "اختبر في 5 أسئلة مدى جاهزية منزلك وقارن نتيجتك مع جيرانك في محيط 10 كم."
-        : "Évaluez en 5 questions la protection de votre logement et comparez votre score avec vos voisins (10 km).";
-      document.getElementById("aud-start-btn").textContent = isAr
-        ? "🛡️ ابدأ التقييم المجاني"
-        : "🛡️ Démarrer l'audit gratuit";
+           const isAr = lang === "ar";
+      document.getElementById("ps1-h").innerHTML = isAr ? "لنحمِ غاباتنا<br/>معاً" : "Protégeons nos<br/>forêts ensemble";
+      document.getElementById("ps1-p").textContent = isAr ? "كل خطوة مهمة. كن فاعلاً في الوقاية من حرائق الغابات." : "Chaque geste compte. Devenez acteur de la prévention des incendies.";
+      document.getElementById("ps1-btn").textContent = isAr ? "اكتشف مساري ←" : "Découvrir mon parcours →";
+
+      document.getElementById("ps2-h").innerHTML = isAr ? "مهمتك<br/>تبدأ هنا" : "Votre mission<br/>commence ici";
+      document.getElementById("ps2-p").textContent = isAr ? "تعلّم، تحرّك، واحمِ غاباتنا." : "Apprenez, agissez, protégez nos forêts.";
+      document.getElementById("ps2-s1-h").textContent = isAr ? "قيّم جاهزية منزلك" : "Évaluez vos connaissances";
+      document.getElementById("ps2-s1-p").textContent = isAr ? "اختبار سريع لحماية محيطك." : "Faites un audit rapide de votre maison.";
+      document.getElementById("ps2-s2-h").textContent = isAr ? "أنجز التحديات الميدانية" : "Accomplissez des missions";
+      document.getElementById("ps2-s2-p").textContent = isAr ? "طبّق قواعد السلامة الوقائية." : "Adoptez les bons réflexes terrain.";
+      document.getElementById("ps2-s3-h").textContent = isAr ? "اكسب نقاط XP وشارات" : "Gagnez des XP et des badges";
+      document.getElementById("ps2-s3-p").textContent = isAr ? "ارفع ترتيبك في منطقتك." : "Faites progresser votre score local.";
+      document.getElementById("ps2-btn").textContent = isAr ? "متابعة ←" : "Continuer →";
+
+      document.getElementById("ps3-h").innerHTML = isAr ? "مستعد لتصبح<br/>حارساً يقظاً؟" : "Prêt à devenir un<br/>Gardien Vigilant ?";
+      document.getElementById("ps3-box-h").textContent = isAr ? "تقييم السلامة من الحرائق" : "Audit sécurité incendie";
+      document.getElementById("ps3-box-p").textContent = isAr ? "5 أسئلة • دقيقة واحدة" : "5 questions • 1 minute";
+      document.getElementById("ps3-desc").textContent = isAr ? "اكتشف المخاطر وتعلّم التصرفات الصحيحة لحماية محيطك." : "Identifiez les risques et découvrez les bons réflexes pour protéger votre environnement.";
+      document.getElementById("ps3-btn").textContent = isAr ? "ابدأ الاختبار الآن ←" : "Commencer mon parcours →";
+
       document.getElementById("aud-opt-yes").textContent = isAr ? "✅ نعم، بالكامل" : "✅ Oui, totalement";
       document.getElementById("aud-opt-part").textContent = isAr ? "🟠 جزئياً" : "🟠 Partiellement";
       document.getElementById("aud-opt-no").textContent = isAr ? "❌ لا، ليس بعد" : "❌ Non, pas encore";
