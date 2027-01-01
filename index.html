@@ -470,6 +470,31 @@
       background: rgba(22, 163, 74, 0.18); border: 1px solid rgba(74, 222, 128, 0.4);
       color: #4ade80; font-size: 12px; font-weight: 800; display: none;
     }
+    /* Unified Prevention Hub & Segmented Toggle */
+    .hub-header {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+    }
+    .hub-retake-link {
+      background: none; border: none; color: var(--hint); font-size: 11.5px;
+      font-weight: 700; text-decoration: underline; cursor: pointer; padding: 2px 4px;
+    }
+    .seg-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--bg); padding: 4px; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .seg-btn {
+      padding: 8px 6px; border-radius: 9px; border: none; background: transparent;
+      color: var(--hint); font-size: 12px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      transition: all 0.2s ease;
+    }
+    .seg-btn.active {
+      background: var(--card); color: var(--text); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    .seg-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #f97316; display: inline-block;
+    }
 
   </style>
 </head>
@@ -661,17 +686,19 @@
     </div>
   </div>
 
-    <div id="tab-prev" class="page">
+     <div id="tab-prev" class="page">
+    <!-- Card 1A: Intro (Shown only before first audit) -->
     <div id="audit-intro" class="card audit-hero">
       <div class="card-title" id="aud-intro-title">🏡 Audit Sécurité Incendie (30 sec)</div>
       <p id="aud-intro-desc" style="font-size: 13px; color: #cbd5e1; line-height: 1.55; margin-bottom: 14px;">
-        Évaluez en 5 questions la protection de votre maison ou terrain rural selon les recommandations de la Protection Civile.
+        Évaluez en 5 questions la protection de votre logement selon les recommandations de la Protection Civile.
       </p>
       <button class="btn-share" style="width: 100%;" onclick="startFireAudit()" id="aud-start-btn">
         🛡️ Démarrer l'audit gratuit
       </button>
     </div>
 
+    <!-- Card 1B: 5-Question Quiz (Shown while taking audit) -->
     <div id="audit-quiz" class="card" style="display: none;">
       <div class="card-title">
         <span id="aud-step-lbl">Question 1 / 5</span>
@@ -688,46 +715,79 @@
       </div>
     </div>
 
+    <!-- Card 1C: Unified "Ma Maison & Défis" Card (Shown after audit) -->
     <div id="audit-result" class="card" style="display: none;">
-      <div class="card-title" id="aud-res-title">📊 Votre Rang &amp; Score</div>
-      <div class="audit-score-wrap">
+      <div class="hub-header">
+        <span class="card-title" id="aud-res-title" style="margin: 0;">🏡 Ma Protection</span>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span class="tip-streak-pill" id="aud-xp-pill">⭐ 0 XP</span>
+          <button class="hub-retake-link" onclick="retakeFireAudit()" id="aud-retake-btn">Refaire</button>
+        </div>
+      </div>
+
+      <div class="audit-score-wrap" style="margin-bottom: 10px;">
         <div class="audit-ring" id="aud-ring">0%</div>
         <div>
-          <div id="aud-badge" style="font-size: 15px; font-weight: 900; margin-bottom: 4px;">🌱 Citoyen Débutant</div>
+          <div id="aud-badge" style="font-size: 15px; font-weight: 900; margin-bottom: 3px;">🌱 Citoyen Débutant</div>
           <div id="aud-res-sub" style="font-size: 12px; color: var(--hint); line-height: 1.4;">
-            Appliquez le conseil prioritaire ci-dessous puis refaites l'audit pour monter dans le classement.
+            Relevez les défis restants pour atteindre 100%.
           </div>
         </div>
       </div>
 
-      <div id="aud-priority-box" class="priority-box">
-        <div class="priority-lbl" id="aud-prio-lbl">⚠️ Priorité N°1 pour progresser :</div>
-        <div class="priority-txt" id="aud-prio-txt"></div>
+      <div id="aud-missions-hdr" style="font-size: 12px; font-weight: 800; margin-top: 6px; color: #cbd5e1;">
+        🎯 Actions prioritaires :
       </div>
-
-      <div class="audit-actions">
-        <button class="btn-share" onclick="shareAuditScore()" id="aud-share-btn">📤 Inviter mes voisins</button>
-        <button class="btn-retake" onclick="retakeFireAudit()" id="aud-retake-btn">🔄 Refaire</button>
-      </div>
+      <div id="aud-missions-list"></div>
+      <input type="file" id="aud-cam-input" accept="image/*" capture="environment" style="display: none;" onchange="handleMissionPhoto(this)" />
     </div>
 
+    <!-- Card 2: Unified Community Hub (Segmented Toggle: Leaderboard vs. Daily Quiz) -->
     <div id="lb-card" class="card">
-      <div class="card-title">
-        <span id="lb-title">🏆 Classement Protection (Rayon 10 km)</span>
+      <div class="seg-tabs">
+        <button class="seg-btn active" id="seg-btn-lb" onclick="switchPrevSubTab('lb')">
+          <span id="seg-lbl-lb">🏆 Classement (10 km)</span>
+        </button>
+        <button class="seg-btn" id="seg-btn-quiz" onclick="switchPrevSubTab('quiz')">
+          <span id="seg-lbl-quiz">🧠 Quiz du jour</span>
+          <span class="seg-dot" id="quiz-unread-dot"></span>
+        </button>
       </div>
-      <div class="lb-stats">
-        <div class="lb-stat-pill">
-          <div class="lb-stat-num" id="lb-avg">--%</div>
-          <div class="lb-stat-sub" id="lb-avg-lbl">Moyenne de votre zone</div>
+
+      <!-- Sub-View 1: 10 km Neighborhood Leaderboard -->
+      <div id="prev-view-lb">
+        <div class="lb-stats" style="margin-top: 0;">
+          <div class="lb-stat-pill">
+            <div class="lb-stat-num" id="lb-avg">--%</div>
+            <div class="lb-stat-sub" id="lb-avg-lbl">Moyenne de votre zone</div>
+          </div>
+          <div class="lb-stat-pill">
+            <div class="lb-stat-num" id="lb-rank">#-</div>
+            <div class="lb-stat-sub" id="lb-rank-lbl">Votre rang local</div>
+          </div>
         </div>
-        <div class="lb-stat-pill">
-          <div class="lb-stat-num" id="lb-rank">#-</div>
-          <div class="lb-stat-sub" id="lb-rank-lbl">Votre rang local</div>
-        </div>
+        <div id="lb-list"></div>
+        <button class="btn-share" style="width: 100%; margin-top: 12px;" onclick="shareAuditScore()" id="aud-share-btn">
+          📤 Inviter mes voisins
+        </button>
       </div>
-      <div id="lb-list"></div>
+
+      <!-- Sub-View 2: Daily Vrai ou Faux Trivia (+20 XP) -->
+      <div id="prev-view-quiz" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span style="font-size: 12px; font-weight: 800; color: var(--hint);" id="triv-title">Vrai ou Faux ?</span>
+          <span style="font-size: 11.5px; color: #4ade80; font-weight: 800;" id="triv-pts">+20 XP</span>
+        </div>
+        <div id="triv-q" style="font-size: 13.5px; font-weight: 700; line-height: 1.45;"></div>
+        <div class="trivia-btns" id="triv-btns">
+          <button class="trivia-btn" onclick="answerTrivia(true)" id="triv-btn-true">✅ Vrai</button>
+          <button class="trivia-btn" onclick="answerTrivia(false)" id="triv-btn-false">❌ Faux</button>
+        </div>
+        <div class="trivia-feedback" id="triv-fb"></div>
+      </div>
     </div>
   </div>
+
 
 
   <div class="nav">
@@ -1712,6 +1772,8 @@
 
     function initFireAudit() {
       if (typeof renderDailyTipCard === "function") renderDailyTipCard();
+      if (typeof renderDailyTrivia === "function") renderDailyTrivia();
+
       loadSavedAudit();
       const isAr = lang === "ar";
       document.getElementById("aud-intro-title").textContent = isAr
@@ -1792,6 +1854,158 @@
       }, 160);
     }
 
+     // --- Daily Vrai ou Faux Wildfire Trivia (+20 XP) ---
+    const TRIVIA_BANK = [
+      {
+        ans: false,
+        fr: {
+          q: "Brûler ses herbes sèches tôt le matin en été est autorisé et sans risque.",
+          exp: "❌ FAUX ! Toute incinération de végétaux est strictement interdite en été : un simple coup de vent suffit à déclencher un incendie de forêt."
+        },
+        ar: {
+          q: "حرق الأعشاب اليابسة باكراً في الصباح خلال الصيف مسموح وآمن.",
+          exp: "❌ خطأ! يُمنع منعاً باتاً حرق الأعشاب صيفاً: هبة ريح بسيطة كفيلة بتحويله إلى حريق غابة مدمر."
+        }
+      },
+      {
+        ans: true,
+        fr: {
+          q: "Laisser une bouteille en verre au soleil en forêt peut déclencher un départ de feu.",
+          exp: "✅ VRAI ! Le verre concentre les rayons du soleil comme une loupe et peut enflammer les aiguilles de pin sèches."
+        },
+        ar: {
+          q: "ترك قارورة زجاجية تحت الشمس في الغابة قد يتسبب في اندلاع حريق.",
+          exp: "✅ صحيح! الزجاج يركّز أشعة الشمس كعدسة مكبرة ويمكنه إشعال الأوراق وأبر الصنوبر الجافة."
+        }
+      },
+      {
+        ans: false,
+        fr: {
+          q: "Si un feu approche de ma maison, je dois attendre le dernier moment pour fuir en voiture.",
+          exp: "❌ FAUX ! Une voiture offre très peu de protection face au rayonnement thermique. Mieux vaut rester dans une maison fermée ou évacuer très tôt sur ordre."
+        },
+        ar: {
+          q: "إذا اقترب الحريق من منزلي، يجب أن أنتظر اللحظة الأخيرة للهروب بالسيارة.",
+          exp: "❌ خطأ! السيارة لا تحمي من الحرارة الشديدة والدخان؛ البقاء داخل منزل مغلق آمن أكثر إلا إذا أمرت الحماية المدنية بالإخلاء المبكر."
+        }
+      },
+      {
+        ans: true,
+        fr: {
+          q: "Le 1070 est le numéro vert direct de la Conservation des Forêts en Algérie.",
+          exp: "✅ VRAI ! Le 1070 (Forêts) ainsi que le 14 et le 1021 (Protection Civile) sont gratuits et disponibles 24h/24."
+        },
+        ar: {
+          q: "الرقم 1070 هو الرقم الأخضر المباشر لمحافظة الغابات في الجزائر.",
+          exp: "✅ صحيح! الرقم 1070 (الغابات) بالإضافة إلى 14 و 1021 (الحماية المدنية) مجانية وتعمل 24/24 ساعة."
+        }
+      },
+      {
+        ans: false,
+        fr: {
+          q: "Garer sa voiture sur des herbes hautes et sèches est sans danger si le moteur est éteint.",
+          exp: "❌ FAUX ! Le pot d'échappement reste brûlant plusieurs minutes après l'arrêt et enflamme facilement l'herbe sèche."
+        },
+        ar: {
+          q: "ركن السيارة فوق الأعشاب اليابسة آمن بمجرد إطفاء المحرك.",
+          exp: "❌ خطأ! أنبوب العادم يبقى شديد السخونة لعدة دقائق بعد إطفاء المحرك ويشعل الأعشاب الجافة بسهولة."
+        }
+      }
+    ];
+
+    function switchPrevSubTab(mode) {
+      haptic("light");
+      const isLb = mode === "lb";
+      document.getElementById("prev-view-lb").style.display = isLb ? "block" : "none";
+      document.getElementById("prev-view-quiz").style.display = isLb ? "none" : "block";
+      document.getElementById("seg-btn-lb").classList.toggle("active", isLb);
+      document.getElementById("seg-btn-quiz").classList.toggle("active", !isLb);
+    }
+
+    function renderDailyTrivia() {
+      const isAr = lang === "ar";
+      const stats = getCivicStats();
+      const today = getTodayKey();
+      const item = TRIVIA_BANK[getDayOfYear() % TRIVIA_BANK.length];
+      const copy = item[lang] || item.fr;
+      const answeredToday = stats.lastTriviaDate === today;
+
+      document.getElementById("seg-lbl-lb").textContent = isAr ? "🏆 الترتيب (10 كم)" : "🏆 Classement (10 km)";
+      document.getElementById("seg-lbl-quiz").textContent = isAr ? "🧠 سؤال اليوم" : "🧠 Quiz du jour";
+      const dot = document.getElementById("quiz-unread-dot");
+      if (dot) dot.style.display = answeredToday ? "none" : "inline-block";
+
+      document.getElementById("triv-title").textContent = isAr ? "صحيح أم خطأ؟" : "Vrai ou Faux ?";
+      document.getElementById("triv-pts").textContent = "+20 XP";
+      document.getElementById("triv-q").textContent = copy.q;
+      document.getElementById("triv-btn-true").textContent = isAr ? "✅ صحيح" : "✅ Vrai";
+      document.getElementById("triv-btn-false").textContent = isAr ? "❌ خطأ" : "❌ Faux";
+
+      const btns = document.getElementById("triv-btns");
+      const fb = document.getElementById("triv-fb");
+      if (answeredToday) {
+        btns.style.display = "none";
+        fb.style.display = "block";
+        fb.style.background = "rgba(22, 163, 74, 0.16)";
+        fb.style.color = "#86efac";
+        fb.textContent = copy.exp + (isAr ? " (+20 XP)" : " (+20 XP)");
+      } else {
+        btns.style.display = "grid";
+        fb.style.display = "none";
+      }
+    }
+
+    function answerTrivia(userChoice) {
+      const stats = getCivicStats();
+      const today = getTodayKey();
+      if (stats.lastTriviaDate === today) return;
+
+      const item = TRIVIA_BANK[getDayOfYear() % TRIVIA_BANK.length];
+      const isCorrect = (userChoice === item.ans);
+      stats.lastTriviaDate = today;
+      stats.xp = (stats.xp || 0) + (isCorrect ? 20 : 5);
+      saveCivicStats(stats);
+
+      haptic(isCorrect ? "success" : "light");
+      renderDailyTipCard();
+      renderDailyTrivia();
+      const xpPill = document.getElementById("aud-xp-pill");
+      if (xpPill) xpPill.textContent = `⭐ ${stats.xp} XP`;
+    }
+
+    let activePhotoMissionId = null;
+
+    function triggerPhotoMission(qId) {
+      haptic("medium");
+      activePhotoMissionId = qId;
+      const inp = document.getElementById("aud-cam-input");
+      if (inp) {
+        inp.value = "";
+        inp.click();
+      }
+    }
+
+    function handleMissionPhoto(input) {
+      if (!input.files || !input.files[0] || !activePhotoMissionId) return;
+      completeMiniMission(activePhotoMissionId);
+      activePhotoMissionId = null;
+    }
+
+    function toggleQuickDialDrawer() {
+      haptic("light");
+      const box = document.getElementById("qd-drawer");
+      if (box) box.style.display = (box.style.display === "block") ? "none" : "block";
+    }
+
+    function completeMiniMission(qId) {
+      haptic("success");
+      auditAnswers[qId] = 1;
+      saveAuditState();
+      const newScore = computeAuditScore();
+      syncAuditScoreToSheet(newScore);
+      renderAuditResult();
+    }
+
     function renderAuditResult() {
       document.getElementById("audit-intro").style.display = "none";
       document.getElementById("audit-quiz").style.display = "none";
@@ -1799,51 +2013,103 @@
 
       const isAr = lang === "ar";
       const score = computeAuditScore();
+      const stats = getCivicStats();
       const ring = document.getElementById("aud-ring");
       const badge = document.getElementById("aud-badge");
       ring.textContent = score + "%";
 
+      const xpPill = document.getElementById("aud-xp-pill");
+      if (xpPill) xpPill.textContent = `⭐ ${stats.xp || 0} XP`;
+
       if (score >= 80) {
         ring.style.borderColor = "#22c55e";
         ring.style.color = "#4ade80";
-        badge.textContent = isAr ? "🌲 درع الغابة (مستوى متقدم)" : "🌲 Bouclier Forestier";
+        badge.textContent = isAr ? "🌲 درع الغابة" : "🌲 Bouclier Forestier";
       } else if (score >= 50) {
         ring.style.borderColor = "#f97316";
         ring.style.color = "#fb923c";
-        badge.textContent = isAr ? "🛡️ حارس يقظ (مستوى متوسط)" : "🛡️ Gardien Vigilant";
+        badge.textContent = isAr ? "🛡️ حارس يقظ" : "🛡️ Gardien Vigilant";
       } else {
         ring.style.borderColor = "#ef4444";
         ring.style.color = "#f87171";
-        badge.textContent = isAr ? "🌱 مواطن مبتدئ (يحتاج تحسين)" : "🌱 Citoyen Débutant";
+        badge.textContent = isAr ? "🌱 مواطن مبتدئ" : "🌱 Citoyen Débutant";
       }
 
-      document.getElementById("aud-res-title").textContent = isAr ? "📊 رتبتك ونتيجة الحماية" : "📊 Votre Rang & Score";
+      document.getElementById("aud-res-title").textContent = isAr ? "🏡 حماية منزلي" : "🏡 Ma Protection";
       document.getElementById("aud-res-sub").textContent = isAr
-        ? "طبّق النصيحة ذات الأولوية ثم أعد التقييم لترتقي في الترتيب:"
-        : "Appliquez l'amélioration prioritaire puis refaites l'audit pour grimper :";
-      document.getElementById("aud-share-btn").textContent = isAr ? "📤 دعوة الجيران ومشاركة النتيجة" : "📤 Inviter mes voisins";
-      document.getElementById("aud-retake-btn").textContent = isAr ? "🔄 إعادة التقييم" : "🔄 Refaire";
+        ? "أكمل الإجراءات المتبقية للوصول إلى 100%:"
+        : "Relevez les défis restants pour atteindre 100% :";
+      document.getElementById("aud-share-btn").textContent = isAr ? "📤 دعوة الجيران (10 كم)" : "📤 Inviter mes voisins";
+      document.getElementById("aud-retake-btn").textContent = isAr ? "إعادة" : "Refaire";
 
       const incomplete = AUDIT_QUESTIONS.filter(function(q) { return (auditAnswers[q.id] ?? 0) < 1; });
-      const prioBox = document.getElementById("aud-priority-box");
+      const listEl = document.getElementById("aud-missions-list");
+      listEl.innerHTML = "";
+
       if (incomplete.length === 0) {
-        prioBox.style.borderColor = "rgba(74, 222, 128, 0.5)";
-        prioBox.style.background = "rgba(22, 163, 74, 0.16)";
-        document.getElementById("aud-prio-lbl").style.color = "#4ade80";
-        document.getElementById("aud-prio-lbl").textContent = isAr ? "🏆 جاهزية كاملة 100%" : "🏆 Protection Maximale (100%)";
-        document.getElementById("aud-prio-txt").textContent = isAr
-          ? "منزلك يستوفي جميع شروط الوقاية! ادعُ جيرانك لرفع معدل أمان الحي."
-          : "Votre logement est exemplaire ! Invitez vos voisins à passer l'audit pour sécuriser tout le quartier.";
-      } else {
-        const topItem = incomplete[0];
-        const copy = topItem[lang] || topItem.fr;
-        prioBox.style.borderColor = "rgba(251, 146, 60, 0.45)";
-        prioBox.style.background = "rgba(249, 115, 22, 0.14)";
-        document.getElementById("aud-prio-lbl").style.color = "#fb923c";
-        document.getElementById("aud-prio-lbl").textContent = isAr ? "⚠️ الأولوية رقم 1 للتحسين :" : "⚠️ Amélioration Prioritaire N°1 :";
-        document.getElementById("aud-prio-txt").textContent = copy.tip;
+        document.getElementById("aud-missions-hdr").style.display = "none";
+        const doneBanner = document.createElement("div");
+        doneBanner.style.cssText = "background: rgba(22,163,74,0.16); border: 1px solid rgba(74,222,128,0.4); color: #86efac; padding: 10px; border-radius: 11px; font-size: 12.5px; font-weight: 700; text-align: center;";
+        doneBanner.textContent = isAr ? "🎉 ممتاز! منزلك محمي بنسبة 100%." : "🎉 Bravo ! Tous les défis terrain sont validés (100%).";
+        listEl.appendChild(doneBanner);
+        return;
       }
+
+      document.getElementById("aud-missions-hdr").style.display = "block";
+      document.getElementById("aud-missions-hdr").textContent = isAr
+        ? `🎯 إجراءات متبقية (${incomplete.length}) :`
+        : `🎯 Actions prioritaires (${incomplete.length}) :`;
+
+      incomplete.forEach(function(q) {
+        const currentVal = Number(auditAnswers[q.id] ?? 0);
+        const gainPts = Math.round(q.weight * (1 - currentVal));
+        const copy = q[lang] || q.fr;
+
+        const card = document.createElement("div");
+        card.className = "mission-card";
+
+        if (q.id === "numbers") {
+          card.innerHTML = `
+            <div class="mission-info">
+              <div class="mission-title">${copy.q.replace(/^\d+\.\s*/, "")}</div>
+              <div class="mission-pts">+${gainPts}%</div>
+            </div>
+            <button class="mission-btn" onclick="toggleQuickDialDrawer()">${isAr ? "⚡ حفظ" : "⚡ Enregistrer"}</button>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="mission-info">
+              <div class="mission-title">${copy.q.replace(/^\d+\.\s*/, "")}</div>
+              <div class="mission-pts">+${gainPts}%</div>
+            </div>
+            <button class="mission-btn" onclick="triggerPhotoMission('${q.id}')">${isAr ? "📸 إثبات" : "📸 Prouver"}</button>
+          `;
+        }
+
+        listEl.appendChild(card);
+
+        if (q.id === "numbers") {
+          const drawer = document.createElement("div");
+          drawer.id = "qd-drawer";
+          drawer.className = "quick-dial-drawer";
+          drawer.innerHTML = `
+            <div style="font-size:12px; text-align:center; font-weight:700;">
+              ${isAr ? "احفظ هذه الأرقام في هاتفك ثم اضغط تأكيد:" : "Enregistrez ces numéros dans vos contacts puis confirmez :"}
+            </div>
+            <div class="qd-row">
+              <a href="tel:14" class="qd-pill">🚒 14</a>
+              <a href="tel:1021" class="qd-pill">🚒 1021</a>
+              <a href="tel:1070" class="qd-pill">🌲 1070</a>
+            </div>
+            <button class="btn-share" style="width:100%; padding:9px;" onclick="completeMiniMission('numbers')">
+              ${isAr ? "✅ تم حفظ الأرقام (+10%)" : "✅ C'est enregistré (+10%)"}
+            </button>
+          `;
+          listEl.appendChild(drawer);
+        }
+      });
     }
+
 
     function renderLeaderboard() {
       const isAr = lang === "ar";
