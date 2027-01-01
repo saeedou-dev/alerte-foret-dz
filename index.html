@@ -1031,8 +1031,7 @@
       document.getElementById("m-temp-lbl").textContent = t.mTemp;
       document.getElementById("m-hum-lbl").textContent = t.mHum;
       document.getElementById("m-wind-lbl").textContent = t.mWind;
-      document.getElementById("prev-title").textContent = t.prevTitle;
-      document.getElementById("prev-list").innerHTML = t.rules.map(function(r) { return "<li>" + r + "</li>"; }).join("");
+      if (typeof initFireAudit === "function") initFireAudit();
       document.getElementById("nav-home").textContent = t.navHome;
       document.getElementById("nav-map").textContent = t.navMap;
       document.getElementById("nav-rep").textContent = t.navRep;
@@ -1137,6 +1136,246 @@
           badge.textContent = t.low;
         }
       } catch (e) {}
+    }
+    // --- Interactive Home Fire-Safety Audit (Protection Civile / DGF Standards) ---
+    const AUDIT_QUESTIONS = [
+      {
+        id: "brush",
+        weight: 30,
+        fr: {
+          q: "1. Débroussaillement sur 50 m autour de la maison ?",
+          hint: "Herbes sèches, broussailles et ronces coupées (sans brûler les déchets sur place en été).",
+          task: "Débroussailler les herbes sèches et broussailles dans un rayon de 50 m (sans incinération)."
+        },
+        ar: {
+          q: "1. هل قمت بإزالة الأعشاب اليابسة لمسافة 50 م حول المنزل؟",
+          hint: "تنظيف المحيط من الأعشاب الجافة والأشواك دون حرقها في عين المكان صيفاً.",
+          task: "تنظيف وإزالة الأعشاب اليابسة في محيط 50 متراً حول المنزل دون حرقها."
+        }
+      },
+      {
+        id: "gas",
+        weight: 25,
+        fr: {
+          q: "2. Bouteilles de gaz, bois et carburant à l'abri ?",
+          hint: "Stockés dans un local fermé ou éloignés des murs et fenêtres de l'habitation.",
+          task: "Éloigner et abriter les bouteilles de gaz, le bois de chauffage et le carburant des murs."
+        },
+        ar: {
+          q: "2. هل قارورات الغاز والحطب والوقود في مكان آمن وبعيد؟",
+          hint: "تخزينها في مكان مغلق أو بعيد عن جدران ونوافذ المنزل.",
+          task: "إبعاد وتخزين قارورات الغاز والحطب والوقود بعيداً عن جدران المنزل."
+        }
+      },
+      {
+        id: "trees",
+        weight: 20,
+        fr: {
+          q: "3. Branches élaguées et toiture nettoyée ?",
+          hint: "Aucune branche à moins de 3 m du toit/cheminée, ni aiguilles de pin ou feuilles sèches.",
+          task: "Élaguer les branches proches du toit (min. 3 m) et nettoyer les feuilles sèches."
+        },
+        ar: {
+          q: "3. هل تم تقليم أغصان الأشجار القريبة وتنظيف السطح؟",
+          hint: "إبعاد الأغصان بـ 3 أمتار على الأقل عن السطح وإزالة الأوراق اليابسة.",
+          task: "تقليم الأغصان القريبة من السطح (3 أمتار) وتنظيف الأوراق وأبر الصنوبر الجافة."
+        }
+      },
+      {
+        id: "water",
+        weight: 15,
+        fr: {
+          q: "4. Réserve d'eau pleine et accès libre aux secours ?",
+          hint: "Citerne/bâche à eau remplie, tuyau prêt et chemin dégagé pour les camions de la Protection Civile.",
+          task: "Vérifier la réserve d'eau (citerne/tuyau) et dégager l'accès pour la Protection Civile."
+        },
+        ar: {
+          q: "4. هل يتوفر خزان مياه مملوء وطريق مفتوح للحماية المدنية؟",
+          hint: "خزان أو صهريج ماء مملوء مع خرطوم جاهز وممر مفتوح لمرور شاحنات الإطفاء.",
+          task: "تجهيز خزان المياه وخرطوم الإطفاء وتسهيل ممر شاحنات الحماية المدنية."
+        }
+      },
+      {
+        id: "numbers",
+        weight: 10,
+        fr: {
+          q: "5. Numéros d'urgence (14 / 1021 / 1070) enregistrés ?",
+          hint: "Toute la famille connaît les numéros et les papiers importants sont prêts en cas d'évacuation.",
+          task: "Enregistrer le 14, 1021 (Protection Civile) et 1070 (Forêts) sur tous les téléphones."
+        },
+        ar: {
+          q: "5. هل أرقام الطوارئ (14 / 1021 / 1070) مسجلة لدى العائلة؟",
+          hint: "معرفة الجميع بأرقام النجدة وتجهيز الوثائق الضرورية تحسباً لأي إخلاء.",
+          task: "حفظ أرقام 14 و 1021 (الحماية المدنية) و 1070 (محافظة الغابات) في هواتف العائلة."
+        }
+      }
+    ];
+
+    let auditStep = 0;
+    let auditAnswers = {};
+
+    function getAuditStorageKey() {
+      return "af_audit_" + chatId;
+    }
+
+    function loadSavedAudit() {
+      try {
+        const raw = localStorage.getItem(getAuditStorageKey());
+        if (raw) auditAnswers = JSON.parse(raw) || {};
+      } catch (e) { auditAnswers = {}; }
+    }
+
+    function saveAuditState() {
+      try { localStorage.setItem(getAuditStorageKey(), JSON.stringify(auditAnswers)); } catch (e) {}
+    }
+
+    function initFireAudit() {
+      loadSavedAudit();
+      const isAr = lang === "ar";
+      document.getElementById("aud-intro-title").textContent = isAr
+        ? "🏡 تقييم حماية المنزل من الحرائق (30 ثانية)"
+        : "🏡 Audit Sécurité Incendie (30 sec)";
+      document.getElementById("aud-intro-desc").textContent = isAr
+        ? "اختبر في 5 أسئلة مدى جاهزية منزلك أو أرضك الفلاحية وفق توصيات الحماية المدنية الجزائرية."
+        : "Évaluez en 5 questions la protection de votre maison ou terrain rural selon les recommandations de la Protection Civile.";
+      document.getElementById("aud-start-btn").textContent = isAr
+        ? "🛡️ ابدأ التقييم المجاني"
+        : "🛡️ Démarrer l'audit gratuit";
+      document.getElementById("aud-opt-yes").textContent = isAr ? "✅ نعم، بالكامل" : "✅ Oui, totalement";
+      document.getElementById("aud-opt-part").textContent = isAr ? "🟠 جزئياً" : "🟠 Partiellement";
+      document.getElementById("aud-opt-no").textContent = isAr ? "❌ لا، ليس بعد" : "❌ Non, pas encore";
+
+      const completedCount = Object.keys(auditAnswers).length;
+      if (completedCount >= AUDIT_QUESTIONS.length) {
+        renderAuditResult();
+      } else {
+        document.getElementById("audit-intro").style.display = "block";
+        document.getElementById("audit-quiz").style.display = "none";
+        document.getElementById("audit-result").style.display = "none";
+      }
+    }
+
+    function startFireAudit() {
+      haptic("medium");
+      auditStep = 0;
+      auditAnswers = {};
+      document.getElementById("audit-intro").style.display = "none";
+      document.getElementById("audit-result").style.display = "none";
+      document.getElementById("audit-quiz").style.display = "block";
+      renderAuditQuestion();
+    }
+
+    function retakeFireAudit() {
+      try { localStorage.removeItem(getAuditStorageKey()); } catch (e) {}
+      startFireAudit();
+    }
+
+    function renderAuditQuestion() {
+      const qObj = AUDIT_QUESTIONS[auditStep];
+      const copy = qObj[lang] || qObj.fr;
+      const isAr = lang === "ar";
+      document.getElementById("aud-step-lbl").textContent = isAr
+        ? `السؤال ${auditStep + 1} / ${AUDIT_QUESTIONS.length}`
+        : `Question ${auditStep + 1} / ${AUDIT_QUESTIONS.length}`;
+      document.getElementById("aud-pts-lbl").textContent = qObj.weight + (isAr ? " نقطة" : " pts");
+      document.getElementById("aud-prog-fill").style.width = (((auditStep + 1) / AUDIT_QUESTIONS.length) * 100) + "%";
+      document.getElementById("aud-q-text").textContent = copy.q;
+      document.getElementById("aud-q-hint").textContent = copy.hint;
+    }
+
+    function answerAudit(val) {
+      haptic("light");
+      const qObj = AUDIT_QUESTIONS[auditStep];
+      auditAnswers[qObj.id] = val;
+      auditStep += 1;
+      if (auditStep < AUDIT_QUESTIONS.length) {
+        renderAuditQuestion();
+      } else {
+        saveAuditState();
+        haptic("success");
+        renderAuditResult();
+      }
+    }
+
+    function toggleAuditTodo(qId, checked) {
+      haptic("light");
+      auditAnswers[qId] = checked ? 1 : 0;
+      saveAuditState();
+      renderAuditResult();
+    }
+
+    function computeAuditScore() {
+      let total = 0;
+      AUDIT_QUESTIONS.forEach(function(q) {
+        const ans = Number(auditAnswers[q.id] ?? 0);
+        total += q.weight * ans;
+      });
+      return Math.round(total);
+    }
+
+    function renderAuditResult() {
+      document.getElementById("audit-intro").style.display = "none";
+      document.getElementById("audit-quiz").style.display = "none";
+      document.getElementById("audit-result").style.display = "block";
+
+      const isAr = lang === "ar";
+      const score = computeAuditScore();
+      const ring = document.getElementById("aud-ring");
+      const badge = document.getElementById("aud-badge");
+      ring.textContent = score + "%";
+
+      if (score >= 80) {
+        ring.style.borderColor = "#22c55e";
+        ring.style.color = "#4ade80";
+        badge.textContent = isAr ? "🌲 منزل محمي وجاهز" : "🌲 Foyer Protégé";
+      } else if (score >= 50) {
+        ring.style.borderColor = "#f97316";
+        ring.style.color = "#fb923c";
+        badge.textContent = isAr ? "🛡️ مستوى متوسط — يحتاج تحسين" : "🛡️ Foyer Vigilant";
+      } else {
+        ring.style.borderColor = "#ef4444";
+        ring.style.color = "#f87171";
+        badge.textContent = isAr ? "⚠️ خطر مرتفع — تدخل عاجل" : "⚠️ Risque Élevé";
+      }
+
+      document.getElementById("aud-res-title").textContent = isAr ? "📊 نتيجة تقييم الحماية" : "📊 Votre Score de Protection";
+      document.getElementById("aud-res-sub").textContent = isAr
+        ? "ضع علامة على الإجراءات المنجزة لرفع نسبة الحماية إلى 100%:"
+        : "Cochez les actions réalisées ci-dessous pour monter à 100% :";
+      document.getElementById("aud-share-btn").textContent = isAr ? "📤 مشاركة نتيجتي" : "📤 Partager mon score";
+      document.getElementById("aud-retake-btn").textContent = isAr ? "🔄 إعادة" : "🔄 Refaire";
+
+      const listEl = document.getElementById("aud-todo-list");
+      listEl.innerHTML = "";
+      const incomplete = AUDIT_QUESTIONS.filter(function(q) { return (auditAnswers[q.id] ?? 0) < 1; });
+
+      document.getElementById("aud-todo-header").textContent = incomplete.length === 0
+        ? (isAr ? "🎉 ممتاز! منزلك يستوفي جميع شروط الوقاية." : "🎉 Bravo ! Toutes les mesures sont validées.")
+        : (isAr ? "✅ خطة العمل المطلوبة (" + incomplete.length + ") :" : "✅ Plan d'action personnalisé (" + incomplete.length + ") :");
+
+      AUDIT_QUESTIONS.forEach(function(q) {
+        const isDone = (auditAnswers[q.id] ?? 0) === 1;
+        const copy = q[lang] || q.fr;
+        const row = document.createElement("label");
+        row.className = "audit-todo" + (isDone ? " done" : "");
+        row.innerHTML = `<input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleAuditTodo('${q.id}', this.checked)" /><span>${copy.task} <b>(+${q.weight}%)</b></span>`;
+        listEl.appendChild(row);
+      });
+    }
+
+    function shareAuditScore() {
+      haptic("medium");
+      const score = computeAuditScore();
+      const botUrl = "https://t.me";
+      const shareText = (lang === "ar")
+        ? `🏡 حصل منزلي على نتيجة ${score}% في اختبار الوقاية من حرائق الغابات! اختبر جاهزية منزلك واحمِ منطقتك معنا على حارس الغابة DZ 🌲🔥`
+        : `🏡 Ma maison a obtenu un score de protection de ${score}% contre les feux de forêt ! Teste ton logement et rejoins la veille citoyenne sur Alerte Forêt DZ 🌲🔥`;
+      const tgShareUrl = "https://t.me" + encodeURIComponent(botUrl) + "&text=" + encodeURIComponent(shareText);
+      if (tg?.openTelegramLink) {
+        tg.openTelegramLink(tgShareUrl);
+      } else {
+        window.open(tgShareUrl, "_blank");
+      }
     }
 
     async function loadDashboard() {
