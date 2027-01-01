@@ -323,6 +323,130 @@
     .anim-water { animation: waterWave 2s ease-in-out infinite; }
     .anim-phone { transform-origin: center; animation: ringPhone 1.8s ease-in-out infinite; }
     .anim-pop { animation: popIn 0.3s ease-out; }
+    /* Animated Audit Stage & Gamified Leaderboard */
+    .audit-stage {
+      width: 100%; height: 112px; border-radius: 14px; margin-bottom: 12px;
+      background: radial-gradient(circle at center, rgba(22, 163, 74, 0.16) 0%, rgba(15, 23, 42, 0.72) 100%);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative; transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .audit-stage.pulse-yes { border-color: #4ade80; transform: scale(1.02); }
+    .audit-stage.pulse-part { border-color: #fb923c; transform: scale(1.01); }
+    .audit-stage.pulse-no { border-color: #f87171; transform: scale(0.99); }
+
+    @keyframes svgFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes svgPulseRing { 0% { transform: scale(0.88); opacity: 0.85; } 100% { transform: scale(1.22); opacity: 0; } }
+    @keyframes svgSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    @keyframes svgFlame { 0%, 100% { transform: scaleY(1) scaleX(1); } 50% { transform: scaleY(1.12) scaleX(0.93); } }
+    @keyframes svgWave { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+    @keyframes svgRingShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-12deg); }
+      40% { transform: rotate(12deg); }
+      60% { transform: rotate(-8deg); }
+      80% { transform: rotate(8deg); }
+    }
+    .anim-float { animation: svgFloat 2.6s ease-in-out infinite; }
+    .anim-pulse-ring { transform-origin: center; animation: svgPulseRing 2s ease-out infinite; }
+    .anim-sway { transform-origin: bottom center; animation: svgSway 2.4s ease-in-out infinite; }
+    .anim-flame { transform-origin: bottom center; animation: svgFlame 1.1s ease-in-out infinite; }
+    .anim-wave { animation: svgWave 2.2s ease-in-out infinite; }
+    .anim-shake { transform-origin: center; animation: svgRingShake 1.8s ease-in-out infinite; }
+
+    .priority-box {
+      background: rgba(249, 115, 22, 0.14); border: 1px solid rgba(251, 146, 60, 0.4);
+      border-radius: 13px; padding: 11px 12px; margin-top: 10px;
+    }
+    .priority-lbl { font-size: 11.5px; font-weight: 800; color: #fb923c; margin-bottom: 4px; }
+    .priority-txt { font-size: 12.5px; color: var(--text); line-height: 1.45; }
+
+    .lb-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px;
+    }
+    .lb-stat-pill {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px 10px; text-align: center;
+    }
+    .lb-stat-num { font-size: 16px; font-weight: 900; color: #4ade80; }
+    .lb-stat-sub { font-size: 11px; color: var(--hint); margin-top: 2px; }
+
+    .lb-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 11px; border-radius: 11px; background: var(--bg);
+      border: 1px solid var(--border); margin-top: 6px; font-size: 13px;
+    }
+    .lb-row.me {
+      border-color: #4ade80; background: rgba(22, 163, 74, 0.16); font-weight: 800;
+    }
+    .lb-left { display: flex; align-items: center; gap: 8px; }
+    .lb-medal { width: 22px; text-align: center; font-weight: 900; }
+    .lb-score-pill {
+      font-weight: 900; font-size: 12px; padding: 3px 9px; border-radius: 9px;
+      background: rgba(74, 222, 128, 0.15); color: #4ade80;
+    }
+    /* Animated Audit Stage & Gamified Leaderboard */
+    .audit-stage {
+      width: 100%; height: 112px; border-radius: 14px; margin-bottom: 12px;
+      background: radial-gradient(circle at center, rgba(22, 163, 74, 0.16) 0%, rgba(15, 23, 42, 0.72) 100%);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative; transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .audit-stage.pulse-yes { border-color: #4ade80; transform: scale(1.02); }
+    .audit-stage.pulse-part { border-color: #fb923c; transform: scale(1.01); }
+    .audit-stage.pulse-no { border-color: #f87171; transform: scale(0.99); }
+
+    @keyframes svgFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes svgPulseRing { 0% { transform: scale(0.88); opacity: 0.85; } 100% { transform: scale(1.22); opacity: 0; } }
+    @keyframes svgSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    @keyframes svgFlame { 0%, 100% { transform: scaleY(1) scaleX(1); } 50% { transform: scaleY(1.12) scaleX(0.93); } }
+    @keyframes svgWave { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+    @keyframes svgRingShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-12deg); }
+      40% { transform: rotate(12deg); }
+      60% { transform: rotate(-8deg); }
+      80% { transform: rotate(8deg); }
+    }
+    .anim-float { animation: svgFloat 2.6s ease-in-out infinite; }
+    .anim-pulse-ring { transform-origin: center; animation: svgPulseRing 2s ease-out infinite; }
+    .anim-sway { transform-origin: bottom center; animation: svgSway 2.4s ease-in-out infinite; }
+    .anim-flame { transform-origin: bottom center; animation: svgFlame 1.1s ease-in-out infinite; }
+    .anim-wave { animation: svgWave 2.2s ease-in-out infinite; }
+    .anim-shake { transform-origin: center; animation: svgRingShake 1.8s ease-in-out infinite; }
+
+    .priority-box {
+      background: rgba(249, 115, 22, 0.14); border: 1px solid rgba(251, 146, 60, 0.4);
+      border-radius: 13px; padding: 11px 12px; margin-top: 10px;
+    }
+    .priority-lbl { font-size: 11.5px; font-weight: 800; color: #fb923c; margin-bottom: 4px; }
+    .priority-txt { font-size: 12.5px; color: var(--text); line-height: 1.45; }
+
+    .lb-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px;
+    }
+    .lb-stat-pill {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px 10px; text-align: center;
+    }
+    .lb-stat-num { font-size: 16px; font-weight: 900; color: #4ade80; }
+    .lb-stat-sub { font-size: 11px; color: var(--hint); margin-top: 2px; }
+
+    .lb-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 11px; border-radius: 11px; background: var(--bg);
+      border: 1px solid var(--border); margin-top: 6px; font-size: 13px;
+    }
+    .lb-row.me {
+      border-color: #4ade80; background: rgba(22, 163, 74, 0.16); font-weight: 800;
+    }
+    .lb-left { display: flex; align-items: center; gap: 8px; }
+    .lb-medal { width: 22px; text-align: center; font-weight: 900; }
+    .lb-score-pill {
+      font-weight: 900; font-size: 12px; padding: 3px 9px; border-radius: 9px;
+      background: rgba(74, 222, 128, 0.15); color: #4ade80;
+    }
 
   </style>
 </head>
@@ -527,28 +651,46 @@
     </div>
 
     <div id="audit-result" class="card" style="display: none;">
-      <div class="card-title" id="aud-res-title">📊 Votre Score de Protection</div>
+      <div class="card-title" id="aud-res-title">📊 Votre Rang &amp; Score</div>
       <div class="audit-score-wrap">
         <div class="audit-ring" id="aud-ring">0%</div>
         <div>
-          <div id="aud-badge" style="font-size: 15px; font-weight: 900; margin-bottom: 4px;">⚠️ Risque Élevé</div>
+          <div id="aud-badge" style="font-size: 15px; font-weight: 900; margin-bottom: 4px;">🌱 Citoyen Débutant</div>
           <div id="aud-res-sub" style="font-size: 12px; color: var(--hint); line-height: 1.4;">
-            Cochez les actions ci-dessous au fur et à mesure pour atteindre 100%.
+            Appliquez le conseil prioritaire ci-dessous puis refaites l'audit pour monter dans le classement.
           </div>
         </div>
       </div>
 
-      <div id="aud-todo-header" style="font-size: 12.5px; font-weight: 800; margin-top: 8px;">
-        ✅ Plan d'action personnalisé :
+      <div id="aud-priority-box" class="priority-box">
+        <div class="priority-lbl" id="aud-prio-lbl">⚠️ Priorité N°1 pour progresser :</div>
+        <div class="priority-txt" id="aud-prio-txt"></div>
       </div>
-      <div id="aud-todo-list"></div>
 
       <div class="audit-actions">
-        <button class="btn-share" onclick="shareAuditScore()" id="aud-share-btn">📤 Partager mon score</button>
+        <button class="btn-share" onclick="shareAuditScore()" id="aud-share-btn">📤 Inviter mes voisins</button>
         <button class="btn-retake" onclick="retakeFireAudit()" id="aud-retake-btn">🔄 Refaire</button>
       </div>
     </div>
+
+    <div id="lb-card" class="card">
+      <div class="card-title">
+        <span id="lb-title">🏆 Classement Protection (Rayon 10 km)</span>
+      </div>
+      <div class="lb-stats">
+        <div class="lb-stat-pill">
+          <div class="lb-stat-num" id="lb-avg">--%</div>
+          <div class="lb-stat-sub" id="lb-avg-lbl">Moyenne de votre zone</div>
+        </div>
+        <div class="lb-stat-pill">
+          <div class="lb-stat-num" id="lb-rank">#-</div>
+          <div class="lb-stat-sub" id="lb-rank-lbl">Votre rang local</div>
+        </div>
+      </div>
+      <div id="lb-list"></div>
+    </div>
   </div>
+
 
   <div class="nav">
     <button class="nav-item active" id="nav-btn-home" onclick="switchTab('home', this)">
@@ -1205,7 +1347,75 @@
         </svg>`
     };
 
-    // --- Interactive Home Fire-Safety Audit (Protection Civile / DGF Standards) ---
+      // --- Interactive Home Fire-Safety Audit + 10 km Neighborhood Leaderboard ---
+    let latestLeaderboard = { avg_score: null, total_neighbors: 0, user_rank: null, top5: [] };
+
+    const AUDIT_SVGS = {
+      brush: `
+        <svg width="180" height="92" viewBox="0 0 180 92" fill="none">
+          <circle cx="90" cy="48" r="34" stroke="#4ade80" stroke-width="2" stroke-dasharray="4 4" class="anim-pulse-ring"/>
+          <circle cx="90" cy="48" r="32" stroke="#22c55e" stroke-width="2" fill="rgba(22,163,74,0.12)"/>
+          <g class="anim-float">
+            <polygon points="90,26 70,42 110,42" fill="#16a34a"/>
+            <rect x="74" y="42" width="32" height="22" rx="3" fill="#f8fafc"/>
+            <rect x="86" y="50" width="8" height="14" rx="1.5" fill="#1e293b"/>
+          </g>
+          <path d="M36 66 Q33 54 39 46 M42 66 Q45 55 41 48" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" class="anim-sway"/>
+          <path d="M140 66 Q137 54 143 46 M146 66 Q149 55 145 48" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" class="anim-sway"/>
+        </svg>`,
+      gas: `
+        <svg width="180" height="92" viewBox="0 0 180 92" fill="none">
+          <rect x="44" y="20" width="44" height="54" rx="8" fill="rgba(59,130,246,0.18)" stroke="#60a5fa" stroke-width="2"/>
+          <g class="anim-float">
+            <rect x="56" y="34" width="20" height="32" rx="6" fill="#38bdf8"/>
+            <rect x="61" y="28" width="10" height="6" rx="2" fill="#94a3b8"/>
+            <line x1="56" y1="45" x2="76" y2="45" stroke="#0284c7" stroke-width="2"/>
+          </g>
+          <g class="anim-flame">
+            <path d="M124 68 C112 68 108 55 116 44 C120 38 124 30 124 24 C129 33 138 42 136 55 C135 63 130 68 124 68 Z" fill="#f97316"/>
+            <path d="M124 68 C118 68 116 61 120 54 C122 50 124 46 124 42 C127 47 131 53 130 60 C129 65 127 68 124 68 Z" fill="#fde047"/>
+          </g>
+          <line x1="96" y1="24" x2="96" y2="70" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+        </svg>`,
+      trees: `
+        <svg width="180" height="92" viewBox="0 0 180 92" fill="none">
+          <polygon points="116,28 92,46 140,46" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="97" y="46" width="38" height="26" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+          <g class="anim-sway">
+            <rect x="54" y="54" width="6" height="18" fill="#92400e"/>
+            <polygon points="57,18 39,42 75,42" fill="#16a34a"/>
+            <polygon points="57,30 36,56 78,56" fill="#22c55e"/>
+          </g>
+          <line x1="83" y1="22" x2="83" y2="72" stroke="#4ade80" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="74" y="18" fill="#4ade80" font-size="10" font-weight="bold">3m</text>
+        </svg>`,
+      water: `
+        <svg width="180" height="92" viewBox="0 0 180 92" fill="none">
+          <rect x="46" y="24" width="44" height="48" rx="8" fill="rgba(14,165,233,0.15)" stroke="#38bdf8" stroke-width="2"/>
+          <g class="anim-wave">
+            <path d="M48 46 Q59 41 68 46 T88 46 L88 70 L48 70 Z" fill="#0ea5e9" opacity="0.85"/>
+          </g>
+          <g class="anim-float">
+            <rect x="104" y="42" width="36" height="22" rx="4" fill="#ef4444"/>
+            <rect x="128" y="46" width="10" height="10" rx="1.5" fill="#bae6fd"/>
+            <circle cx="113" cy="66" r="5" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="131" cy="66" r="5" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="116" cy="39" r="3" fill="#fde047" class="anim-pulse-ring"/>
+          </g>
+        </svg>`,
+      numbers: `
+        <svg width="180" height="92" viewBox="0 0 180 92" fill="none">
+          <circle cx="90" cy="46" r="30" stroke="#ef4444" stroke-width="2" class="anim-pulse-ring"/>
+          <circle cx="90" cy="46" r="24" fill="rgba(239,68,68,0.2)" stroke="#f87171" stroke-width="2"/>
+          <g class="anim-shake">
+            <path d="M81 36 C81 34 83 33 85 33 L88 33 C89 33 90 34 90 35 L91 40 C91 41 90 42 89 43 L87 44 C88 47 91 50 94 51 L95 49 C96 48 97 47 98 47 L103 48 C104 48 105 49 105 50 L105 53 C105 55 104 57 102 57 C90 57 81 48 81 36 Z" fill="#f8fafc"/>
+          </g>
+          <rect x="22" y="24" width="32" height="18" rx="6" fill="#dc2626"/><text x="38" y="36" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">14</text>
+          <rect x="126" y="24" width="38" height="18" rx="6" fill="#16a34a"/><text x="145" y="36" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">1070</text>
+          <rect x="126" y="52" width="38" height="18" rx="6" fill="#ea580c"/><text x="145" y="64" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">1021</text>
+        </svg>`
+    };
+
     const AUDIT_QUESTIONS = [
       {
         id: "brush",
@@ -1213,12 +1423,12 @@
         fr: {
           q: "1. Débroussaillement sur 50 m autour de la maison ?",
           hint: "Herbes sèches, broussailles et ronces coupées (sans brûler les déchets sur place en été).",
-          task: "Débroussailler les herbes sèches et broussailles dans un rayon de 50 m (sans incinération)."
+          tip: "Coupez les herbes sèches tôt le matin sur 50 m autour de votre logement (+30%), sans jamais les brûler sur place."
         },
         ar: {
           q: "1. هل قمت بإزالة الأعشاب اليابسة لمسافة 50 م حول المنزل؟",
           hint: "تنظيف المحيط من الأعشاب الجافة والأشواك دون حرقها في عين المكان صيفاً.",
-          task: "تنظيف وإزالة الأعشاب اليابسة في محيط 50 متراً حول المنزل دون حرقها."
+          tip: "قم بتنظيف الأعشاب اليابسة لمسافة 50 متراً حول المنزل باكراً (+30%) دون حرقها في عين المكان."
         }
       },
       {
@@ -1227,12 +1437,12 @@
         fr: {
           q: "2. Bouteilles de gaz, bois et carburant à l'abri ?",
           hint: "Stockés dans un local fermé ou éloignés des murs et fenêtres de l'habitation.",
-          task: "Éloigner et abriter les bouteilles de gaz, le bois de chauffage et le carburant des murs."
+          tip: "Placez vos bouteilles de gaz, réserves de bois et bidons de carburant dans un abri ventilé loin des murs (+25%)."
         },
         ar: {
           q: "2. هل قارورات الغاز والحطب والوقود في مكان آمن وبعيد؟",
           hint: "تخزينها في مكان مغلق أو بعيد عن جدران ونوافذ المنزل.",
-          task: "إبعاد وتخزين قارورات الغاز والحطب والوقود بعيداً عن جدران المنزل."
+          tip: "أبعد قارورات الغاز والحطب والوقود إلى مكان مظلل ومهوى بعيداً عن جدران المنزل (+25%)."
         }
       },
       {
@@ -1241,12 +1451,12 @@
         fr: {
           q: "3. Branches élaguées et toiture nettoyée ?",
           hint: "Aucune branche à moins de 3 m du toit/cheminée, ni aiguilles de pin ou feuilles sèches.",
-          task: "Élaguer les branches proches du toit (min. 3 m) et nettoyer les feuilles sèches."
+          tip: "Élaguez les branches à moins de 3 m de votre toiture et retirez les aiguilles de pin ou feuilles sèches (+20%)."
         },
         ar: {
           q: "3. هل تم تقليم أغصان الأشجار القريبة وتنظيف السطح؟",
           hint: "إبعاد الأغصان بـ 3 أمتار على الأقل عن السطح وإزالة الأوراق اليابسة.",
-          task: "تقليم الأغصان القريبة من السطح (3 أمتار) وتنظيف الأوراق وأبر الصنوبر الجافة."
+          tip: "قلّم الأغصان القريبة من السطح بمسافة 3 أمتار ونظف السطح من الأوراق اليابسة (+20%)."
         }
       },
       {
@@ -1255,12 +1465,12 @@
         fr: {
           q: "4. Réserve d'eau pleine et accès libre aux secours ?",
           hint: "Citerne/bâche à eau remplie, tuyau prêt et chemin dégagé pour les camions de la Protection Civile.",
-          task: "Vérifier la réserve d'eau (citerne/tuyau) et dégager l'accès pour la Protection Civile."
+          tip: "Gardez votre citerne ou réserve d'eau remplie avec un tuyau prêt et dégagez l'accès aux pompiers (+15%)."
         },
         ar: {
           q: "4. هل يتوفر خزان مياه مملوء وطريق مفتوح للحماية المدنية؟",
           hint: "خزان أو صهريج ماء مملوء مع خرطوم جاهز وممر مفتوح لمرور شاحنات الإطفاء.",
-          task: "تجهيز خزان المياه وخرطوم الإطفاء وتسهيل ممر شاحنات الحماية المدنية."
+          tip: "تأكد من امتلاء خزان المياه وتجهيز خرطوم الإطفاء وفتح الطريق لمرور شاحنات الحماية المدنية (+15%)."
         }
       },
       {
@@ -1269,12 +1479,12 @@
         fr: {
           q: "5. Numéros d'urgence (14 / 1021 / 1070) enregistrés ?",
           hint: "Toute la famille connaît les numéros et les papiers importants sont prêts en cas d'évacuation.",
-          task: "Enregistrer le 14, 1021 (Protection Civile) et 1070 (Forêts) sur tous les téléphones."
+          tip: "Enregistrez le 14, 1021 (Protection Civile) et 1070 (Forêts) dans tous les téléphones de la famille (+10%)."
         },
         ar: {
           q: "5. هل أرقام الطوارئ (14 / 1021 / 1070) مسجلة لدى العائلة؟",
           hint: "معرفة الجميع بأرقام النجدة وتجهيز الوثائق الضرورية تحسباً لأي إخلاء.",
-          task: "حفظ أرقام 14 و 1021 (الحماية المدنية) و 1070 (محافظة الغابات) في هواتف العائلة."
+          tip: "احفظ أرقام الطوارئ 14 و 1021 (الحماية المدنية) و 1070 (محافظة الغابات) في هواتف العائلة (+10%)."
         }
       }
     ];
@@ -1282,9 +1492,7 @@
     let auditStep = 0;
     let auditAnswers = {};
 
-    function getAuditStorageKey() {
-      return "af_audit_" + chatId;
-    }
+    function getAuditStorageKey() { return "af_audit_" + chatId; }
 
     function loadSavedAudit() {
       try {
@@ -1297,6 +1505,32 @@
       try { localStorage.setItem(getAuditStorageKey(), JSON.stringify(auditAnswers)); } catch (e) {}
     }
 
+    function computeAuditScore() {
+      let total = 0;
+      AUDIT_QUESTIONS.forEach(function(q) {
+        total += q.weight * Number(auditAnswers[q.id] ?? 0);
+      });
+      return Math.round(total);
+    }
+
+    function syncAuditScoreToSheet(score) {
+      fetch(API_SUB_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId,
+          name: userName,
+          lat: userLat,
+          lon: userLon,
+          radius_km: userRadius,
+          lang: lang,
+          safety_score: score
+        })
+      }).then(function() {
+        setTimeout(loadDashboard, 1200);
+      }).catch(function() {});
+    }
+
     function initFireAudit() {
       loadSavedAudit();
       const isAr = lang === "ar";
@@ -1304,8 +1538,8 @@
         ? "🏡 تقييم حماية المنزل من الحرائق (30 ثانية)"
         : "🏡 Audit Sécurité Incendie (30 sec)";
       document.getElementById("aud-intro-desc").textContent = isAr
-        ? "اختبر في 5 أسئلة مدى جاهزية منزلك أو أرضك الفلاحية وفق توصيات الحماية المدنية الجزائرية."
-        : "Évaluez en 5 questions la protection de votre maison ou terrain rural selon les recommandations de la Protection Civile.";
+        ? "اختبر في 5 أسئلة مدى جاهزية منزلك وقارن نتيجتك مع جيرانك في محيط 10 كم."
+        : "Évaluez en 5 questions la protection de votre logement et comparez votre score avec vos voisins (10 km).";
       document.getElementById("aud-start-btn").textContent = isAr
         ? "🛡️ ابدأ التقييم المجاني"
         : "🛡️ Démarrer l'audit gratuit";
@@ -1313,14 +1547,14 @@
       document.getElementById("aud-opt-part").textContent = isAr ? "🟠 جزئياً" : "🟠 Partiellement";
       document.getElementById("aud-opt-no").textContent = isAr ? "❌ لا، ليس بعد" : "❌ Non, pas encore";
 
-      const completedCount = Object.keys(auditAnswers).length;
-      if (completedCount >= AUDIT_QUESTIONS.length) {
+      if (Object.keys(auditAnswers).length >= AUDIT_QUESTIONS.length) {
         renderAuditResult();
       } else {
         document.getElementById("audit-intro").style.display = "block";
         document.getElementById("audit-quiz").style.display = "none";
         document.getElementById("audit-result").style.display = "none";
       }
+      renderLeaderboard();
     }
 
     function startFireAudit() {
@@ -1347,40 +1581,35 @@
         : `Question ${auditStep + 1} / ${AUDIT_QUESTIONS.length}`;
       document.getElementById("aud-pts-lbl").textContent = qObj.weight + (isAr ? " نقطة" : " pts");
       document.getElementById("aud-prog-fill").style.width = (((auditStep + 1) / AUDIT_QUESTIONS.length) * 100) + "%";
+      const stage = document.getElementById("aud-stage");
+      if (stage) {
+        stage.className = "audit-stage";
+        stage.innerHTML = AUDIT_SVGS[qObj.id] || "";
+      }
       document.getElementById("aud-q-text").textContent = copy.q;
       document.getElementById("aud-q-hint").textContent = copy.hint;
-      document.getElementById("aud-stage").innerHTML = AUDIT_SCENES[qObj.id] || "";
-
     }
 
     function answerAudit(val) {
       haptic("light");
+      const stage = document.getElementById("aud-stage");
+      if (stage) {
+        stage.classList.add(val === 1 ? "pulse-yes" : (val === 0.5 ? "pulse-part" : "pulse-no"));
+      }
       const qObj = AUDIT_QUESTIONS[auditStep];
       auditAnswers[qObj.id] = val;
       auditStep += 1;
-      if (auditStep < AUDIT_QUESTIONS.length) {
-        renderAuditQuestion();
-      } else {
-        saveAuditState();
-        haptic("success");
-        renderAuditResult();
-      }
-    }
-
-    function toggleAuditTodo(qId, checked) {
-      haptic("light");
-      auditAnswers[qId] = checked ? 1 : 0;
-      saveAuditState();
-      renderAuditResult();
-    }
-
-    function computeAuditScore() {
-      let total = 0;
-      AUDIT_QUESTIONS.forEach(function(q) {
-        const ans = Number(auditAnswers[q.id] ?? 0);
-        total += q.weight * ans;
-      });
-      return Math.round(total);
+      setTimeout(function() {
+        if (auditStep < AUDIT_QUESTIONS.length) {
+          renderAuditQuestion();
+        } else {
+          saveAuditState();
+          const finalScore = computeAuditScore();
+          syncAuditScoreToSheet(finalScore);
+          haptic("success");
+          renderAuditResult();
+        }
+      }, 160);
     }
 
     function renderAuditResult() {
@@ -1397,50 +1626,90 @@
       if (score >= 80) {
         ring.style.borderColor = "#22c55e";
         ring.style.color = "#4ade80";
-        badge.textContent = isAr ? "🌲 منزل محمي وجاهز" : "🌲 Foyer Protégé";
+        badge.textContent = isAr ? "🌲 درع الغابة (مستوى متقدم)" : "🌲 Bouclier Forestier";
       } else if (score >= 50) {
         ring.style.borderColor = "#f97316";
         ring.style.color = "#fb923c";
-        badge.textContent = isAr ? "🛡️ مستوى متوسط — يحتاج تحسين" : "🛡️ Foyer Vigilant";
+        badge.textContent = isAr ? "🛡️ حارس يقظ (مستوى متوسط)" : "🛡️ Gardien Vigilant";
       } else {
         ring.style.borderColor = "#ef4444";
         ring.style.color = "#f87171";
-        badge.textContent = isAr ? "⚠️ خطر مرتفع — تدخل عاجل" : "⚠️ Risque Élevé";
+        badge.textContent = isAr ? "🌱 مواطن مبتدئ (يحتاج تحسين)" : "🌱 Citoyen Débutant";
       }
 
-      document.getElementById("aud-res-title").textContent = isAr ? "📊 نتيجة تقييم الحماية" : "📊 Votre Score de Protection";
+      document.getElementById("aud-res-title").textContent = isAr ? "📊 رتبتك ونتيجة الحماية" : "📊 Votre Rang & Score";
       document.getElementById("aud-res-sub").textContent = isAr
-        ? "ضع علامة على الإجراءات المنجزة لرفع نسبة الحماية إلى 100%:"
-        : "Cochez les actions réalisées ci-dessous pour monter à 100% :";
-      document.getElementById("aud-share-btn").textContent = isAr ? "📤 مشاركة نتيجتي" : "📤 Partager mon score";
-      document.getElementById("aud-retake-btn").textContent = isAr ? "🔄 إعادة" : "🔄 Refaire";
+        ? "طبّق النصيحة ذات الأولوية ثم أعد التقييم لترتقي في الترتيب:"
+        : "Appliquez l'amélioration prioritaire puis refaites l'audit pour grimper :";
+      document.getElementById("aud-share-btn").textContent = isAr ? "📤 دعوة الجيران ومشاركة النتيجة" : "📤 Inviter mes voisins";
+      document.getElementById("aud-retake-btn").textContent = isAr ? "🔄 إعادة التقييم" : "🔄 Refaire";
 
-      const listEl = document.getElementById("aud-todo-list");
-      listEl.innerHTML = "";
       const incomplete = AUDIT_QUESTIONS.filter(function(q) { return (auditAnswers[q.id] ?? 0) < 1; });
+      const prioBox = document.getElementById("aud-priority-box");
+      if (incomplete.length === 0) {
+        prioBox.style.borderColor = "rgba(74, 222, 128, 0.5)";
+        prioBox.style.background = "rgba(22, 163, 74, 0.16)";
+        document.getElementById("aud-prio-lbl").style.color = "#4ade80";
+        document.getElementById("aud-prio-lbl").textContent = isAr ? "🏆 جاهزية كاملة 100%" : "🏆 Protection Maximale (100%)";
+        document.getElementById("aud-prio-txt").textContent = isAr
+          ? "منزلك يستوفي جميع شروط الوقاية! ادعُ جيرانك لرفع معدل أمان الحي."
+          : "Votre logement est exemplaire ! Invitez vos voisins à passer l'audit pour sécuriser tout le quartier.";
+      } else {
+        const topItem = incomplete[0];
+        const copy = topItem[lang] || topItem.fr;
+        prioBox.style.borderColor = "rgba(251, 146, 60, 0.45)";
+        prioBox.style.background = "rgba(249, 115, 22, 0.14)";
+        document.getElementById("aud-prio-lbl").style.color = "#fb923c";
+        document.getElementById("aud-prio-lbl").textContent = isAr ? "⚠️ الأولوية رقم 1 للتحسين :" : "⚠️ Amélioration Prioritaire N°1 :";
+        document.getElementById("aud-prio-txt").textContent = copy.tip;
+      }
+    }
 
-      document.getElementById("aud-todo-header").textContent = incomplete.length === 0
-        ? (isAr ? "🎉 ممتاز! منزلك يستوفي جميع شروط الوقاية." : "🎉 Bravo ! Toutes les mesures sont validées.")
-        : (isAr ? "✅ خطة العمل المطلوبة (" + incomplete.length + ") :" : "✅ Plan d'action personnalisé (" + incomplete.length + ") :");
+    function renderLeaderboard() {
+      const isAr = lang === "ar";
+      document.getElementById("lb-title").textContent = isAr
+        ? "🏆 ترتيب الجيران الأكثر جاهزية (10 كم)"
+        : "🏆 Classement Protection (Rayon 10 km)";
+      document.getElementById("lb-avg-lbl").textContent = isAr ? "متوسط أمان منطقتك" : "Moyenne de votre zone";
+      document.getElementById("lb-rank-lbl").textContent = isAr ? "ترتيبك المحلي" : "Votre rang local";
 
-      AUDIT_QUESTIONS.forEach(function(q) {
-        const isDone = (auditAnswers[q.id] ?? 0) === 1;
-        const copy = q[lang] || q.fr;
-        const row = document.createElement("label");
-        row.className = "audit-todo" + (isDone ? " done" : "");
-        row.innerHTML = `<input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleAuditTodo('${q.id}', this.checked)" /><span>${copy.task} <b>(+${q.weight}%)</b></span>`;
+      const lb = latestLeaderboard || {};
+      document.getElementById("lb-avg").textContent = lb.avg_score !== null && lb.avg_score !== undefined ? lb.avg_score + "%" : "--%";
+      document.getElementById("lb-rank").textContent = lb.user_rank
+        ? `#${lb.user_rank} / ${lb.total_neighbors}`
+        : (lb.total_neighbors > 0 ? `- / ${lb.total_neighbors}` : "#-");
+
+      const listEl = document.getElementById("lb-list");
+      listEl.innerHTML = "";
+
+      if (!lb.top5 || lb.top5.length === 0) {
+        const empty = document.createElement("div");
+        empty.style.cssText = "font-size: 12px; color: var(--hint); text-align: center; padding: 10px 0;";
+        empty.textContent = isAr
+          ? "أكمل التقييم أعلاه لتكون أول حارس في منطقتك!"
+          : "Complétez l'audit ci-dessus pour inaugurer le classement de votre zone !";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      const medals = ["🥇", "🥈", "🥉", "4.", "5."];
+      lb.top5.forEach(function(entry, idx) {
+        const row = document.createElement("div");
+        row.className = "lb-row" + (entry.is_me ? " me" : "");
+        const meTag = entry.is_me ? (isAr ? " (أنت)" : " (Vous)") : "";
+        row.innerHTML = `<div class="lb-left"><span class="lb-medal">${medals[idx] || (idx + 1)}</span><span>${entry.name}${meTag}</span></div><span class="lb-score-pill">${entry.score}%</span>`;
         listEl.appendChild(row);
       });
     }
 
-            function shareAuditScore() {
+    function shareAuditScore() {
       haptic("medium");
       const score = computeAuditScore();
       const slash = String.fromCharCode(47);
       const botUrl = "https:" + slash + slash + "t.me" + slash + "alerte_foret_dz_bot";
       const shareText = (lang === "ar")
-        ? `🏡 حصل منزلي على نتيجة ${score}% في اختبار الوقاية من حرائق الغابات! اختبر جاهزية منزلك واحمِ منطقتك معنا على حارس الغابة DZ 🌲🔥`
-        : `🏡 Ma maison a obtenu un score de protection de ${score}% contre les feux de forêt ! Teste ton logement et rejoins la veille citoyenne sur Alerte Forêt DZ 🌲🔥`;
+        ? `🏡 حصل منزلي على نتيجة ${score}% في اختبار الوقاية من حرائق الغابات! اختبر جاهزية منزلك ونافس جيرانك في منطقتنا على حارس الغابة DZ 🌲🔥`
+        : `🏡 Ma maison a obtenu un score de protection de ${score}% contre les feux de forêt ! Teste ton logement et rejoins le classement de notre quartier sur Alerte Forêt DZ 🌲🔥`;
       const tgShareUrl = "https:" + slash + slash + "t.me" + slash + "share" + slash + "url?url=" + encodeURIComponent(botUrl) + "&text=" + encodeURIComponent(shareText);
 
       if (tg?.openTelegramLink) {
@@ -1454,6 +1723,7 @@
 
 
 
+
     async function loadDashboard() {
       var hasSavedProfile = false;
       try {
@@ -1461,6 +1731,7 @@
         const data = await res.json();
         latestHotspots = data.hotspots || [];
         latestReports = data.reports || [];
+        if (data.leaderboard) latestLeaderboard = data.leaderboard;
         if (data.user && data.user.chat_id && data.user.lat) {
           hasSavedProfile = true;
           userLat = parseFloat(data.user.lat);
