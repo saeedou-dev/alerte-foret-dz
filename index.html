@@ -977,11 +977,16 @@
       showObStep(3);
       detectOnboardingGps();
     }
+  
     function skipGpsToMap() {
       haptic("light");
       userLat = 36.75;
       userLon = 3.05;
-      goObStep(4);
+      document.getElementById("ob-step-3").style.display = "none";
+      document.getElementById("ob-step-4").style.display = "block";
+      if (typeof initOnboardingMap === "function") {
+        setTimeout(initOnboardingMap, 120);
+      }
     }
 
     function detectOnboardingGps() {
