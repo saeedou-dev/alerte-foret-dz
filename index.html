@@ -548,37 +548,6 @@
         <button class="btn-retake" onclick="retakeFireAudit()" id="aud-retake-btn">🔄 Refaire</button>
       </div>
     </div>
-
-    <div class="card">
-      <div class="card-title" id="rule30-title">🔥 Danger d'incendie aujourd'hui</div>
-      <p id="rule30-desc" style="font-size: 12.5px; color: var(--hint); line-height: 1.55;">
-        Le risque devient très élevé quand il fait <b>chaud (&gt;30°C)</b>, <b>sec (&lt;30%)</b> et <b>venteux (&gt;30 km/h)</b> :
-      </p>
-      <div class="meter-row">
-        <div class="meter-hdr"><span id="m-temp-lbl">🌡️ Chaleur (danger à 30°C)</span><span dir="ltr" id="m-temp-val">--°C</span></div>
-        <div class="meter-track"><div id="m-temp-bar" class="meter-fill" style="width: 10%; background: #22c55e;"></div></div>
-      </div>
-      <div class="meter-row">
-        <div class="meter-hdr"><span id="m-hum-lbl">💧 Air sec (danger sous 30%)</span><span dir="ltr" id="m-hum-val">--%</span></div>
-        <div class="meter-track"><div id="m-hum-bar" class="meter-fill" style="width: 10%; background: #22c55e;"></div></div>
-      </div>
-      <div class="meter-row">
-        <div class="meter-hdr"><span id="m-wind-lbl">💨 Vent (danger à 30 km/h)</span><span dir="ltr" id="m-wind-val">-- km/h</span></div>
-        <div class="meter-track"><div id="m-wind-bar" class="meter-fill" style="width: 10%; background: #22c55e;"></div></div>
-      </div>
-    </div>
-  </div>
-
-
-    <div class="card">
-      <div class="card-title" id="prev-title">🛡️ Gestes qui sauvent la forêt</div>
-      <ul class="rules-list" id="prev-list">
-        <li>🚫 Zéro feu ou barbecue en forêt.</li>
-        <li>🚬 Ne jetez aucun mégot ni bouteille en verre.</li>
-        <li>📞 Fumée ? Signalez ici et appelez le 14 ou 1070.</li>
-        <li>🌿 Débroussaillez autour des maisons rurales.</li>
-      </ul>
-    </div>
   </div>
 
   <div class="nav">
@@ -1078,18 +1047,13 @@
       document.getElementById("emerg-title").textContent = t.emergTitle;
       document.getElementById("call-pc").textContent = t.callPc;
       document.getElementById("call-df").textContent = t.callDf;
-      document.getElementById("rule30-title").textContent = t.rule30Title;
-      document.getElementById("rule30-desc").innerHTML = t.rule30Desc;
-      document.getElementById("m-temp-lbl").textContent = t.mTemp;
-      document.getElementById("m-hum-lbl").textContent = t.mHum;
-      document.getElementById("m-wind-lbl").textContent = t.mWind;
-      if (typeof initFireAudit === "function") initFireAudit();
       document.getElementById("nav-home").textContent = t.navHome;
       document.getElementById("nav-map").textContent = t.navMap;
       document.getElementById("nav-rep").textContent = t.navRep;
       document.getElementById("nav-prev").textContent = t.navPrev;
       updatePinDist();
       renderZoneStatus();
+     if (typeof initFireAudit === "function") initFireAudit();
     }
 
     function toggleLang() {
@@ -1138,7 +1102,7 @@
       });
     }
 
-        async function loadWeather() {
+         async function loadWeather() {
       try {
         const weatherUrl = "https://api.open-meteo." + "com/v1/forecast?latitude=" + userLat + "&longitude=" + userLon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m";
         const res = await fetch(weatherUrl);
@@ -1155,25 +1119,6 @@
         document.getElementById("w-hum").textContent = hum + "%";
         document.getElementById("w-wind").textContent = (lang === "ar") ? (wind + " كم/سا ← " + dirLabel) : (wind + " km/h → " + dirLabel);
 
-        document.getElementById("m-temp-val").textContent = temp + "°C";
-        const tPct = Math.max(5, Math.min(100, (temp / 45) * 100));
-        const tBar = document.getElementById("m-temp-bar");
-        tBar.style.width = tPct + "%";
-        tBar.style.background = temp >= 30 ? "#ef4444" : (temp >= 22 ? "#f97316" : "#22c55e");
-
-        document.getElementById("m-hum-val").textContent = hum + "%";
-        const hPct = Math.max(5, Math.min(100, ((100 - hum) / 85) * 100));
-        const hBar = document.getElementById("m-hum-bar");
-        hBar.style.width = hPct + "%";
-        hBar.style.background = hum <= 30 ? "#ef4444" : (hum <= 45 ? "#f97316" : "#22c55e");
-
-        document.getElementById("m-wind-val").textContent = wind + (lang === "ar" ? " كم/سا" : " km/h");
-        const wPct = Math.max(5, Math.min(100, (wind / 50) * 100));
-        const wBar = document.getElementById("m-wind-bar");
-        wBar.style.width = wPct + "%";
-        wBar.style.background = wind >= 30 ? "#ef4444" : (wind >= 20 ? "#f97316" : "#22c55e");
-
-
         const badge = document.getElementById("risk-badge");
         const t = i18n[lang];
         badge.className = "risk-badge ";
@@ -1189,6 +1134,7 @@
         }
       } catch (e) {}
     }
+
         const AUDIT_SCENES = {
       // Q1: 50m Brush Clearing Zone around House
       brush: `
