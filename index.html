@@ -1363,25 +1363,25 @@
       });
     }
 
-           function shareAuditScore() {
+            function shareAuditScore() {
       haptic("medium");
       const score = computeAuditScore();
-      const botUrl = "https://t.me" + "alerte_foret_dz_bot";
+      const slash = String.fromCharCode(47);
+      const botUrl = "https:" + slash + slash + "t.me" + slash + "alerte_foret_dz_bot";
       const shareText = (lang === "ar")
         ? `🏡 حصل منزلي على نتيجة ${score}% في اختبار الوقاية من حرائق الغابات! اختبر جاهزية منزلك واحمِ منطقتك معنا على حارس الغابة DZ 🌲🔥`
         : `🏡 Ma maison a obtenu un score de protection de ${score}% contre les feux de forêt ! Teste ton logement et rejoins la veille citoyenne sur Alerte Forêt DZ 🌲🔥`;
-      const tgShareUrl = "https://t.me" + "share/url?url=" + encodeURIComponent(botUrl) + "&text=" + encodeURIComponent(shareText);
+      const tgShareUrl = "https:" + slash + slash + "t.me" + slash + "share" + slash + "url?url=" + encodeURIComponent(botUrl) + "&text=" + encodeURIComponent(shareText);
 
-      if (navigator.share) {
-        navigator.share({ title: "Alerte Forêt DZ", text: shareText, url: botUrl }).catch(function() {});
-        return;
-      }
-
-      const win = window.open(tgShareUrl, "_blank");
-      if (!win && tg?.openTelegramLink) {
+      if (tg?.openTelegramLink) {
         tg.openTelegramLink(tgShareUrl);
+      } else if (navigator.share) {
+        navigator.share({ title: "Alerte Forêt DZ", text: shareText, url: botUrl }).catch(function() {});
+      } else {
+        window.open(tgShareUrl, "_blank");
       }
     }
+
 
 
     async function loadDashboard() {
