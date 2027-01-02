@@ -1963,13 +1963,21 @@
       );
       renderLeaderboard();
 
-      fetch(API_SUB_URL, {
+           fetch(API_SUB_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
+        body: JSON.stringify({
           chat_id: chatId,
+          name: userName || "Citoyen",
+          lat: userLat,
+          lon: userLon,
+          radius_km: userRadius || 10,
+          lang: lang || "fr",
           safety_score: score
         })
+      }).then(function() {
+        setTimeout(loadDashboard, 3000);
+      }).catch(function() {});
 
       }).then(function() {
         setTimeout(loadDashboard, 3000);
