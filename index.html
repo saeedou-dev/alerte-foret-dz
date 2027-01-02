@@ -2138,13 +2138,14 @@
       document.getElementById("aud-opt-yes").textContent = isAr ? "✅ نعم، بالكامل" : "✅ Oui, totalement";
       document.getElementById("aud-opt-part").textContent = isAr ? "🟠 جزئياً" : "🟠 Partiellement";
       document.getElementById("aud-opt-no").textContent = isAr ? "❌ لا، ليس بعد" : "❌ Non, pas encore";
+      const quizEl = document.getElementById("audit-quiz");
+      if (quizEl && quizEl.style.display === "flex") return;
 
-           const done = Object.keys(auditAnswers).length >= AUDIT_QUESTIONS.length;
+      const done = Object.keys(auditAnswers).length >= AUDIT_QUESTIONS.length;
       document.getElementById("audit-intro").style.display = done ? "none" : "flex";
       document.getElementById("audit-quiz").style.display = "none";
       document.getElementById("audit-done-card").style.display = done ? "flex" : "none";
-      document.getElementById("aud-done-h").textContent = isAr ? "تم إكمال التقييم!" : "Audit complété !";
-      document.getElementById("aud-done-p").textContent = isAr
+
         ? "تم حفظ نتيجتك. تفقد التحديات الميدانية وترتيبك في تبويب التحديات."
         : "Votre score est enregistré. Retrouvez vos défis terrain et votre classement dans l'onglet Défis.";
       document.getElementById("aud-goto-rank-btn").textContent = isAr ? "🏆 عرض التحديات والترتيب ←" : "🏆 Voir mes défis & classement →";
