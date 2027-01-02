@@ -689,6 +689,23 @@
     .prev-dot.active { width: 16px; border-radius: 5px; background: #4ade80; }
     .prev-cnt { font-size: 10.5px; color: #94a3b8; font-weight: 700; }
 
+        /* Full-Screen Prevention Tab & 5-Tab Bottom Nav */
+    #tab-prev.active {
+      display: flex; flex-direction: column; min-height: calc(100vh - 135px);
+    }
+    #tab-prev .prev-intro-card,
+    #tab-prev #audit-quiz,
+    #tab-prev #audit-done-card {
+      flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    #tab-prev .prev-slide.active {
+      flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .nav {
+      display: grid !important; grid-template-columns: repeat(5, 1fr);
+    }
+    .nav-item { font-size: 10px !important; padding: 6px 2px !important; }
+
   </style>
 </head>
 <body>
@@ -883,99 +900,112 @@
     </div>
   </div>
 
-     <div id="tab-prev" class="page">
-    <!-- Card 1A: Intro (Shown only before first audit) -->
-       <div id="audit-intro" class="prev-intro-card">
+      <!-- TAB 4: Full-Screen Prévention (3-Slide Forest Intro + 5-Question Audit) -->
+  <div id="tab-prev" class="page">
+    <div id="audit-intro" class="prev-intro-card">
       <!-- Slide 1/3 -->
       <div id="prev-s-1" class="prev-slide active">
-        <div class="prev-art">
-          <svg viewBox="0 0 360 140" width="100%" height="140" preserveAspectRatio="none">
-            <path d="M0,0 L360,0 L360,115 Q180,148 0,115 Z" fill="#174532"/>
-            <polygon points="0,120 95,48 195,120" fill="#113626"/>
-            <polygon points="130,120 255,38 360,115 360,125 130,125" fill="#1b4d38"/>
-            <path d="M0,104 Q90,84 180,106 T360,100 L360,125 Q180,148 0,120 Z" fill="#0b291c"/>
-            <g fill="#061810">
-              <polygon points="52,90 42,114 62,114"/><polygon points="52,78 44,99 60,99"/>
-              <polygon points="308,88 297,114 319,114"/><polygon points="308,75 299,98 317,98"/>
-            </g>
-          </svg>
+        <div>
+          <div class="prev-art">
+            <svg viewBox="0 0 360 155" width="100%" height="155" preserveAspectRatio="none">
+              <path d="M0,0 L360,0 L360,128 Q180,165 0,128 Z" fill="#174532"/>
+              <polygon points="0,132 95,52 195,132" fill="#113626"/>
+              <polygon points="130,132 255,42 360,128 360,138 130,138" fill="#1b4d38"/>
+              <path d="M0,115 Q90,92 180,118 T360,110 L360,138 Q180,165 0,132 Z" fill="#0b291c"/>
+              <g fill="#061810">
+                <polygon points="52,98 42,124 62,124"/><polygon points="52,85 44,108 60,108"/>
+                <polygon points="308,96 297,124 319,124"/><polygon points="308,82 299,107 317,107"/>
+              </g>
+            </svg>
+          </div>
+          <div class="prev-shield">🛡️</div>
+          <div class="prev-h" id="ps1-h">Protégeons nos<br/>forêts ensemble</div>
+          <div class="prev-p" id="ps1-p">Chaque geste compte. Devenez acteur de la prévention des incendies.</div>
         </div>
-        <div class="prev-shield">🛡️</div>
-        <div class="prev-h" id="ps1-h">Protégeons nos<br/>forêts ensemble</div>
-        <div class="prev-p" id="ps1-p">Chaque geste compte. Devenez acteur de la prévention des incendies.</div>
-        <button class="prev-cta" id="ps1-btn" onclick="goPrevIntroSlide(2)">Découvrir mon parcours →</button>
-        <div class="prev-dots">
-          <div class="prev-dot-row"><span class="prev-dot active"></span><span class="prev-dot"></span><span class="prev-dot"></span></div>
-          <span class="prev-cnt">1 / 3</span>
+        <div>
+          <button class="prev-cta" id="ps1-btn" onclick="goPrevIntroSlide(2)">Découvrir mon parcours →</button>
+          <div class="prev-dots">
+            <div class="prev-dot-row"><span class="prev-dot active"></span><span class="prev-dot"></span><span class="prev-dot"></span></div>
+            <span class="prev-cnt">1 / 3</span>
+          </div>
         </div>
       </div>
 
       <!-- Slide 2/3 -->
-      <div id="prev-s-2" class="prev-slide" style="padding-top: 16px;">
-        <div class="prev-h" id="ps2-h">Votre mission<br/>commence ici</div>
-        <div class="prev-p" id="ps2-p" style="margin-bottom: 10px;">Apprenez, agissez, protégez nos forêts.</div>
-        <div class="prev-steps">
-          <div class="prev-step-row">
-            <div class="prev-num">1</div>
-            <div style="flex:1;">
-              <div style="font-size:12.5px; font-weight:800;" id="ps2-s1-h">Évaluez vos connaissances</div>
-              <div style="font-size:11px; color:#94a3b8;" id="ps2-s1-p">Faites un audit rapide de votre maison.</div>
+      <div id="prev-s-2" class="prev-slide" style="padding-top: 18px;">
+        <div>
+          <div class="prev-h" id="ps2-h">Votre mission<br/>commence ici</div>
+          <div class="prev-p" id="ps2-p" style="margin-bottom: 12px;">Apprenez, agissez, protégez nos forêts.</div>
+          <div class="prev-steps">
+            <div class="prev-step-row">
+              <div class="prev-num">1</div>
+              <div style="flex:1;">
+                <div style="font-size:12.5px; font-weight:800;" id="ps2-s1-h">Évaluez vos connaissances</div>
+                <div style="font-size:11px; color:#94a3b8;" id="ps2-s1-p">Faites un audit rapide de votre maison.</div>
+              </div>
+              <span style="font-size:20px;">📋</span>
             </div>
-            <span style="font-size:20px;">📋</span>
-          </div>
-          <div class="prev-step-row">
-            <div class="prev-num">2</div>
-            <div style="flex:1;">
-              <div style="font-size:12.5px; font-weight:800;" id="ps2-s2-h">Accomplissez des missions</div>
-              <div style="font-size:11px; color:#94a3b8;" id="ps2-s2-p">Adoptez les bons réflexes terrain.</div>
+            <div class="prev-step-row">
+              <div class="prev-num">2</div>
+              <div style="flex:1;">
+                <div style="font-size:12.5px; font-weight:800;" id="ps2-s2-h">Accomplissez des missions</div>
+                <div style="font-size:11px; color:#94a3b8;" id="ps2-s2-p">Adoptez les bons réflexes terrain.</div>
+              </div>
+              <span style="font-size:20px;">🏆</span>
             </div>
-            <span style="font-size:20px;">🏆</span>
-          </div>
-          <div class="prev-step-row">
-            <div class="prev-num">3</div>
-            <div style="flex:1;">
-              <div style="font-size:12.5px; font-weight:800;" id="ps2-s3-h">Gagnez des XP et des badges</div>
-              <div style="font-size:11px; color:#94a3b8;" id="ps2-s3-p">Faites progresser votre score local.</div>
+            <div class="prev-step-row">
+              <div class="prev-num">3</div>
+              <div style="flex:1;">
+                <div style="font-size:12.5px; font-weight:800;" id="ps2-s3-h">Gagnez des XP et des badges</div>
+                <div style="font-size:11px; color:#94a3b8;" id="ps2-s3-p">Faites progresser votre score local.</div>
+              </div>
+              <span style="font-size:20px;">🎖️</span>
             </div>
-            <span style="font-size:20px;">🎖️</span>
           </div>
         </div>
-        <button class="prev-cta" id="ps2-btn" onclick="goPrevIntroSlide(3)">Continuer →</button>
-        <div class="prev-dots">
-          <div class="prev-dot-row"><span class="prev-dot"></span><span class="prev-dot active"></span><span class="prev-dot"></span></div>
-          <span class="prev-cnt">2 / 3</span>
+        <div>
+          <button class="prev-cta" id="ps2-btn" onclick="goPrevIntroSlide(3)">Continuer →</button>
+          <div class="prev-dots">
+            <div class="prev-dot-row"><span class="prev-dot"></span><span class="prev-dot active"></span><span class="prev-dot"></span></div>
+            <span class="prev-cnt">2 / 3</span>
+          </div>
         </div>
       </div>
 
       <!-- Slide 3/3 -->
-      <div id="prev-s-3" class="prev-slide" style="padding-top: 16px;">
-        <div class="prev-h" id="ps3-h">Prêt à devenir un<br/>Gardien Vigilant ?</div>
-        <div class="prev-shield" style="margin: 10px auto;">🌲</div>
-        <div style="background: rgba(16, 48, 34, 0.78); border: 1px solid rgba(234, 179, 8, 0.35); border-radius: 14px; padding: 12px; text-align: center; margin-bottom: 10px;">
-          <div style="font-size: 14px; font-weight: 900; color: #fff;" id="ps3-box-h">Audit sécurité incendie</div>
-          <div style="font-size: 11.5px; color: #94a3b8; margin-top: 2px;" id="ps3-box-p">5 questions • 1 minute</div>
-          <div style="display: inline-block; background: rgba(234,179,8,0.18); border: 1px solid rgba(234,179,8,0.45); color: #fde047; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 14px; margin-top: 6px;">⭐ +50 XP</div>
+      <div id="prev-s-3" class="prev-slide" style="padding-top: 18px;">
+        <div>
+          <div class="prev-h" id="ps3-h">Prêt à devenir un<br/>Gardien Vigilant ?</div>
+          <div class="prev-shield" style="margin: 12px auto;">🌲</div>
+          <div style="background: rgba(16, 48, 34, 0.78); border: 1px solid rgba(234, 179, 8, 0.35); border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 12px;">
+            <div style="font-size: 14px; font-weight: 900; color: #fff;" id="ps3-box-h">Audit sécurité incendie</div>
+            <div style="font-size: 11.5px; color: #94a3b8; margin-top: 2px;" id="ps3-box-p">5 questions • 1 minute</div>
+            <div style="display: inline-block; background: rgba(234,179,8,0.18); border: 1px solid rgba(234,179,8,0.45); color: #fde047; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 14px; margin-top: 6px;">⭐ +50 XP</div>
+          </div>
+          <div class="prev-p" id="ps3-desc">Identifiez les risques et découvrez les bons réflexes pour protéger votre environnement.</div>
         </div>
-        <div class="prev-p" id="ps3-desc">Identifiez les risques et découvrez les bons réflexes pour protéger votre environnement.</div>
-        <button class="prev-cta" id="ps3-btn" onclick="startFireAudit()">Commencer mon parcours →</button>
-        <div class="prev-dots">
-          <div class="prev-dot-row"><span class="prev-dot"></span><span class="prev-dot"></span><span class="prev-dot active"></span></div>
-          <span class="prev-cnt">3 / 3</span>
+        <div>
+          <button class="prev-cta" id="ps3-btn" onclick="startFireAudit()">Commencer mon parcours →</button>
+          <div class="prev-dots">
+            <div class="prev-dot-row"><span class="prev-dot"></span><span class="prev-dot"></span><span class="prev-dot active"></span></div>
+            <span class="prev-cnt">3 / 3</span>
+          </div>
         </div>
       </div>
     </div>
 
-
-    <!-- Card 1B: 5-Question Quiz (Shown while taking audit) -->
+    <!-- 5-Question Quiz Card -->
     <div id="audit-quiz" class="card" style="display: none;">
-      <div class="card-title">
-        <span id="aud-step-lbl">Question 1 / 5</span>
-        <span id="aud-pts-lbl" style="font-size: 11.5px; color: #4ade80;">30 pts</span>
+      <div>
+        <div class="card-title">
+          <span id="aud-step-lbl">Question 1 / 5</span>
+          <span id="aud-pts-lbl" style="font-size: 11.5px; color: #4ade80;">30 pts</span>
+        </div>
+        <div class="audit-prog-bar"><div id="aud-prog-fill" class="audit-prog-fill" style="width: 20%;"></div></div>
+        <div class="audit-stage" id="aud-stage"></div>
+        <div class="audit-q-text" id="aud-q-text"></div>
+        <div class="audit-q-hint" id="aud-q-hint"></div>
       </div>
-      <div class="audit-prog-bar"><div id="aud-prog-fill" class="audit-prog-fill" style="width: 20%;"></div></div>
-      <div class="audit-stage" id="aud-stage"></div>
-      <div class="audit-q-text" id="aud-q-text"></div>
-      <div class="audit-q-hint" id="aud-q-hint"></div>
       <div class="audit-opts">
         <button class="audit-opt-btn" onclick="answerAudit(1)"><span id="aud-opt-yes">✅ Oui, totalement</span><span style="color:#4ade80;">100%</span></button>
         <button class="audit-opt-btn" onclick="answerAudit(0.5)"><span id="aud-opt-part">🟠 Partiellement</span><span style="color:#fb923c;">50%</span></button>
@@ -983,13 +1013,30 @@
       </div>
     </div>
 
-    <!-- Card 1C: Unified "Ma Maison & Défis" Card (Shown after audit) -->
-    <div id="audit-result" class="card" style="display: none;">
+    <!-- Full-Screen Completed Audit Summary (Directs to 🏆 Tab) -->
+    <div id="audit-done-card" class="prev-intro-card" style="display: none; padding-top: 24px; text-align: center;">
+      <div>
+        <div class="prev-shield" style="margin: 0 auto 12px;">🌲</div>
+        <div class="prev-h" id="aud-done-h">Audit complété !</div>
+        <div class="prev-p" id="aud-done-p">Votre score de protection est enregistré. Consultez vos missions terrain et votre classement dans l'onglet Défis.</div>
+      </div>
+      <div>
+        <button class="prev-cta" onclick="switchTab('rank')" id="aud-goto-rank-btn">🏆 Voir mes défis &amp; classement →</button>
+        <button onclick="retakeFireAudit()" id="aud-retake-link2" style="width: 100%; background: none; border: none; color: #94a3b8; font-size: 12px; font-weight: 700; margin-top: 12px; cursor: pointer;">
+          🔄 Refaire l'audit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: 🏆 Missions, Quiz du Jour & 10 km Leaderboard -->
+  <div id="tab-rank" class="page">
+    <div id="audit-result" class="card">
       <div class="hub-header">
         <span class="card-title" id="aud-res-title" style="margin: 0;">🏡 Ma Protection</span>
         <div style="display: flex; align-items: center; gap: 8px;">
           <span class="tip-streak-pill" id="aud-xp-pill">⭐ 0 XP</span>
-          <button class="hub-retake-link" onclick="retakeFireAudit()" id="aud-retake-btn">Refaire</button>
+          <button class="hub-retake-link" onclick="switchTab('prev'); retakeFireAudit();" id="aud-retake-btn">Refaire</button>
         </div>
       </div>
 
@@ -1010,7 +1057,6 @@
       <input type="file" id="aud-cam-input" accept="image/*" capture="environment" style="display: none;" onchange="handleMissionPhoto(this)" />
     </div>
 
-    <!-- Card 2: Unified Community Hub (Segmented Toggle: Leaderboard vs. Daily Quiz) -->
     <div id="lb-card" class="card">
       <div class="seg-tabs">
         <button class="seg-btn active" id="seg-btn-lb" onclick="switchPrevSubTab('lb')">
@@ -1022,7 +1068,6 @@
         </button>
       </div>
 
-      <!-- Sub-View 1: 10 km Neighborhood Leaderboard -->
       <div id="prev-view-lb">
         <div class="lb-stats" style="margin-top: 0;">
           <div class="lb-stat-pill">
@@ -1040,7 +1085,6 @@
         </button>
       </div>
 
-      <!-- Sub-View 2: Daily Vrai ou Faux Trivia (+20 XP) -->
       <div id="prev-view-quiz" style="display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
           <span style="font-size: 12px; font-weight: 800; color: var(--hint);" id="triv-title">Vrai ou Faux ?</span>
@@ -1056,26 +1100,15 @@
     </div>
   </div>
 
-
-
+  <!-- 5-Item Bottom Navigation Bar -->
   <div class="nav">
-    <button class="nav-item active" id="nav-btn-home" onclick="switchTab('home', this)">
-      <span class="ico">🏠</span>
-      <span id="nav-home">Accueil</span>
-    </button>
-    <button class="nav-item" id="nav-btn-map" onclick="switchTab('map', this)">
-      <span class="ico">🗺️</span>
-      <span id="nav-map">Carte</span>
-    </button>
-    <button class="nav-item" id="nav-btn-report" onclick="switchTab('report', this)">
-      <span class="ico">🔥</span>
-      <span id="nav-rep">Signaler</span>
-    </button>
-    <button class="nav-item" id="nav-btn-prev" onclick="switchTab('prev', this)">
-      <span class="ico">🛡️</span>
-      <span id="nav-prev">Prévention</span>
-    </button>
+    <div class="nav-item active" onclick="switchTab('home')" id="nav-home"><span>🏠</span><div id="n-home">Accueil</div></div>
+    <div class="nav-item" onclick="switchTab('map')" id="nav-map"><span>🗺️</span><div id="n-map">Carte</div></div>
+    <div class="nav-item" onclick="switchTab('rep')" id="nav-rep"><span>🔥</span><div id="n-rep">Signaler</div></div>
+    <div class="nav-item" onclick="switchTab('prev')" id="nav-prev"><span>🛡️</span><div id="n-prev">Prévention</div></div>
+    <div class="nav-item" onclick="switchTab('rank')" id="nav-rank"><span>🏆</span><div id="n-rank">Défis</div></div>
   </div>
+
 
   <script>
     const BASE_WEBHOOK = "https://n8n.safahatt." + "com/webhook/";
@@ -2086,7 +2119,19 @@
       document.getElementById("aud-opt-part").textContent = isAr ? "🟠 جزئياً" : "🟠 Partiellement";
       document.getElementById("aud-opt-no").textContent = isAr ? "❌ لا، ليس بعد" : "❌ Non, pas encore";
 
-      if (Object.keys(auditAnswers).length >= AUDIT_QUESTIONS.length) {
+           const done = Object.keys(auditAnswers).length >= AUDIT_QUESTIONS.length;
+      document.getElementById("audit-intro").style.display = done ? "none" : "flex";
+      document.getElementById("audit-quiz").style.display = "none";
+      document.getElementById("audit-done-card").style.display = done ? "flex" : "none";
+      document.getElementById("aud-done-h").textContent = isAr ? "تم إكمال التقييم!" : "Audit complété !";
+      document.getElementById("aud-done-p").textContent = isAr
+        ? "تم حفظ نتيجتك. تفقد التحديات الميدانية وترتيبك في تبويب التحديات."
+        : "Votre score est enregistré. Retrouvez vos défis terrain et votre classement dans l'onglet Défis.";
+      document.getElementById("aud-goto-rank-btn").textContent = isAr ? "🏆 عرض التحديات والترتيب ←" : "🏆 Voir mes défis & classement →";
+      document.getElementById("aud-retake-link2").textContent = isAr ? "🔄 إعادة التقييم" : "🔄 Refaire l'audit";
+      renderAuditResult();
+      renderLeaderboard();
+ {
         renderAuditResult();
       } else {
         document.getElementById("audit-intro").style.display = "block";
@@ -2102,7 +2147,7 @@
       auditAnswers = {};
       document.getElementById("audit-intro").style.display = "none";
       document.getElementById("audit-result").style.display = "none";
-      document.getElementById("audit-quiz").style.display = "block";
+      document.getElementById("audit-quiz").style.display = "flex";
       renderAuditQuestion();
     }
 
@@ -2141,15 +2186,17 @@
       setTimeout(function() {
         if (auditStep < AUDIT_QUESTIONS.length) {
           renderAuditQuestion();
-        } else {
-          saveAuditState();
-          const finalScore = computeAuditScore();
-          syncAuditScoreToSheet(finalScore);
-          haptic("success");
-          renderAuditResult();
-        }
-      }, 160);
-    }
+             } else {
+        saveAuditState();
+        const finalScore = computeAuditScore();
+        syncAuditScoreToSheet(finalScore);
+        haptic("success");
+        document.getElementById("audit-quiz").style.display = "none";
+        document.getElementById("audit-done-card").style.display = "flex";
+        renderAuditResult();
+        renderDailyTipCard();
+      }
+
 
      // --- Daily Vrai ou Faux Wildfire Trivia (+20 XP) ---
     const TRIVIA_BANK = [
@@ -2304,10 +2351,7 @@
     }
 
     function renderAuditResult() {
-      document.getElementById("audit-intro").style.display = "none";
-      document.getElementById("audit-quiz").style.display = "none";
-      document.getElementById("audit-result").style.display = "block";
-
+     
       const isAr = lang === "ar";
       const score = computeAuditScore();
       const stats = getCivicStats();
