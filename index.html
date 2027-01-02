@@ -1943,8 +1943,7 @@
       return Math.round(total);
     }
 
-       function syncAuditScoreToSheet(score) {
-      // Immediately reflect the user's new score in the local leaderboard UI
+          function syncAuditScoreToSheet(score) {
       if (!latestLeaderboard || !Array.isArray(latestLeaderboard.top5)) {
         latestLeaderboard = { avg_score: score, total_neighbors: 1, user_rank: 1, top5: [] };
       }
@@ -1963,7 +1962,7 @@
       );
       renderLeaderboard();
 
-           fetch(API_SUB_URL, {
+      fetch(API_SUB_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -1978,11 +1977,8 @@
       }).then(function() {
         setTimeout(loadDashboard, 3000);
       }).catch(function() {});
-
-      }).then(function() {
-        setTimeout(loadDashboard, 3000);
-      }).catch(function() {});
     }
+
     // --- Daily Protection Civile & DGF Micro-Tips (Continuous Calendar Rotation) ---
     const DAILY_TIPS = [
       {
