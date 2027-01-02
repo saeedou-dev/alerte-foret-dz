@@ -1615,10 +1615,13 @@
       document.getElementById("emerg-title").textContent = t.emergTitle;
       document.getElementById("call-pc").textContent = t.callPc;
       document.getElementById("call-df").textContent = t.callDf;
-      document.getElementById("nav-home").textContent = t.navHome;
-      document.getElementById("nav-map").textContent = t.navMap;
-      document.getElementById("nav-rep").textContent = t.navRep;
-      document.getElementById("nav-prev").textContent = t.navPrev;
+            document.getElementById("n-home").textContent = t.navHome;
+      document.getElementById("n-map").textContent = t.navMap;
+      document.getElementById("n-rep").textContent = t.navRep;
+      document.getElementById("n-prev").textContent = t.navPrev;
+      const nRank = document.getElementById("n-rank");
+      if (nRank) nRank.textContent = (lang === "ar") ? "التحديات" : "Défis";
+
       updatePinDist();
       renderZoneStatus();
      if (typeof initFireAudit === "function") initFireAudit();
