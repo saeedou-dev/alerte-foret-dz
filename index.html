@@ -1966,15 +1966,11 @@
       fetch(API_SUB_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+              body: JSON.stringify({
           chat_id: chatId,
-          name: userName,
-          lat: userLat,
-          lon: userLon,
-          radius_km: userRadius,
-          lang: lang,
           safety_score: score
         })
+
       }).then(function() {
         setTimeout(loadDashboard, 3000);
       }).catch(function() {});
