@@ -2131,14 +2131,7 @@
       document.getElementById("aud-retake-link2").textContent = isAr ? "🔄 إعادة التقييم" : "🔄 Refaire l'audit";
       renderAuditResult();
       renderLeaderboard();
- {
-        renderAuditResult();
-      } else {
-        document.getElementById("audit-intro").style.display = "block";
-        document.getElementById("audit-quiz").style.display = "none";
-        document.getElementById("audit-result").style.display = "none";
-      }
-      renderLeaderboard();
+ 
     }
 
     function startFireAudit() {
